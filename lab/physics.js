@@ -58,7 +58,7 @@
     return {drag,magnus,seam,gravity,total:add(gravity,add(drag,add(magnus,seam)))};
   }
   function validate(p){
-    const ranges={speed:[40,180],rpm:[0,5000],axis:[-180,180],gyro:[-90,90],phase:[0,360],rx:[-2,2],ry:[.5,3],extension:[0,3],tx:[-2,2],ty:[.1,3],drag:[0,.7],seam:[0,.2]};
+    const ranges={speed:[38,189],rpm:[0,5500],axis:[-180,180],gyro:[-90,90],phase:[0,360],rx:[-2,2],ry:[.5,3],extension:[0,3],tx:[-4,4],ty:[-1,5],drag:[0,.7],seam:[0,.2]};
     for(const [key,[min,max]] of Object.entries(ranges))if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)throw Error('입력 범위 오류 · '+key);
     if(typeof p.seamOn!=='boolean')throw Error('실밥 ON/OFF 입력 오류');
     if(p.gravity!==undefined&&(!Number.isFinite(p.gravity)||p.gravity<0||p.gravity>20))throw Error('중력 입력 오류');

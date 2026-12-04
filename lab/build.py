@@ -3,11 +3,11 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 html = (root / 'index.html').read_text()
-for name in ('physics.js', 'renderer-cpu.js', 'renderer.js', 'app.js'):
+for name in ('physics.js', 'renderer-cpu.js', 'renderer.js', 'human.js', 'app.js'):
     source = (root / name).read_text()
     if '</script' in source.lower():
         raise ValueError(f'Unsafe inline script terminator in {name}')
     html = html.replace(f'<script src="{name}"></script>', '<script>\n' + source + '\n</script>')
-for name in ('실험실.html', '실험실-v4.html'):
+for name in ('실험실.html', '실험실-v5.2.html'):
     (root / name).write_text(html)
 print('Built standalone HTML,', len(html.encode()), 'bytes')

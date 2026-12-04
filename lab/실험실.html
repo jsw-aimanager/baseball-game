@@ -1,14 +1,14 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>야구공 비행 실험실 v4</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>야구공 비행 실험실 v5.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101b1e;color:#edf4ef;font:16px system-ui,sans-serif}main{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}aside{height:100vh;overflow:auto;padding:22px;background:#19292b;border-right:1px solid #3b5050}h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:22px 0 12px}p,small{color:#b8c9c5;line-height:1.6}small{display:block;font-size:13px}label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;margin:9px 0}input[type=number],select{width:105px;background:#0c1d20;color:white;border:1px solid #526b6a;border-radius:5px;padding:7px;font:inherit}select.wide{width:145px}button{padding:10px 13px;border:1px solid transparent;border-radius:6px;background:#ccf58b;color:#15231c;font:inherit;cursor:pointer}button.secondary{background:#2c4346;color:#ecf3ee;border-color:#506869}button:disabled{opacity:.4;cursor:wait}input[type=file]{width:100%;font-size:13px}.workspace{min-width:0;min-height:100vh;height:auto;display:grid;grid-template-rows:auto minmax(380px,52vh) auto auto;gap:12px;padding:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar label{margin:0 0 0 8px}.view{position:relative;overflow:hidden;border:1px solid #405856;border-radius:10px;background:#243b3b}#scene{width:100%;height:100%;display:block;touch-action:none}.caption{position:absolute;top:14px;left:16px;color:#c5d7cd;font-size:14px;pointer-events:none}.inspection{position:absolute;top:12px;right:12px;width:310px;background:#102024e8;border:1px solid #4e6b65;border-radius:9px;padding:8px}#inspect{width:290px;height:260px;display:block}.inspection small{text-align:center;font-size:12px}#video{display:none;position:absolute;bottom:12px;right:12px;width:180px;height:135px;object-fit:contain;background:black}.metrics{background:#192b2e;border-radius:8px;padding:12px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:7px 9px;border-bottom:1px solid #354e50;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#aac5b9;font-weight:500}#status{min-height:28px;font-size:14px;line-height:1.5;color:#d7edba}#forces{font-size:13px;line-height:1.6;color:#bdcec9}.plots{display:flex;gap:10px}.plotBox{flex:1;min-width:0;background:#172a2c;border-radius:8px;padding:8px;font-size:13px;color:#c3d5cc}.plotBox canvas{width:100%;height:100px;display:block}details{font-size:14px;margin:18px 0}summary{cursor:pointer;color:#c9e997}a{color:#d1f7a1}.error{color:#ffbe9f!important}@media(max-width:1000px){.inspection{width:160px}#inspect{width:140px;height:140px}.workspace{padding:10px}main{grid-template-columns:280px 1fr}}@media(max-width:740px){main{display:block}aside{height:auto;max-height:48vh}.workspace{height:90vh}.toolbar{font-size:14px}.inspection{width:125px}#inspect{width:105px;height:110px}}
-</style></head><body><main><aside><h1>비행 실험실 v4</h1><small>공 자세 → 실밥 힘 → 실제 비행 적분<br>두 패널·교차 봉제 근사 · 공력 미보정</small>
-<h2>기준구 설정</h2><div id="fields"></div><label>실밥 방향<select id="preset"><option value="four">포심 배치</option><option value="two">투심 배치</option></select></label><label>실밥 공력<input id="seamOn" type="checkbox" checked></label><button id="calibrate">기준구 목표점 계산</button>
-<h2>한 변수 비교</h2><label>변경할 변수<select id="variable" class="wide"><option value="preset">실밥 방향</option><option value="phase">초기 위상</option><option value="rpm">RPM</option><option value="axis">회전축</option><option value="gyro">자이로 기울기</option><option value="pitch">발사 고도각 (속력 고정)</option><option value="seamOn">실밥 공력 ON/OFF</option></select></label><div id="comparisonInput"></div><small>계산한 기준구의 릴리스·초속·발사각과 나머지 조건을 고정합니다.</small>
-<details><summary>자료 대조 · 모델 정확도 한계</summary><button id="referenceCheck" class="secondary">문헌 평균력 대조</button><small id="referenceResult">Lyu et al. Table 1의 34.9m/s, 횡백스핀 조건 8개와 비교합니다. 이 값으로 비행 계수를 보정하지 않습니다.</small><a href="https://baseball.physics.illinois.edu/LyuDragLiftSpin.pdf#page=6" target="_blank" rel="noopener">조건과 원문</a></details><h2>사람 시점</h2><label>눈높이 m<input id="eyeHeight" type="number" value="1.55" min="0.5" max="2.2" step="0.05"></label><label>수직 FOV °<input id="fov" type="number" value="55" min="35" max="100" step="5"></label><label>눈 앞 종료 거리 m<input id="endEye" type="number" value="0.3" min="0.25" max="0.6" step="0.05"></label><small>눈은 홈 뒤 0.8m. 홈 통과 후 관찰 종료면까지 비행합니다. 종료 거리는 눈에서 평면까지의 광축 기준 거리이며 실제 공 중심 거리와 다를 수 있습니다. 충돌·포구 판정은 없습니다.</small><button id="lookTarget" class="secondary">종료면 목표 방향 보기</button><details><summary>120FPS 성능 진단</summary><button id="diagnose" class="secondary">5초 프레임 진단</button><small id="diagnostics">목표 예산 8.33ms/frame. 표시 간격과 JS/GL 제출 비용을 각각 측정합니다. 물리 계산은 별도 Worker에서 수행합니다.</small></details><h2>관찰</h2><label>재생 속도<select id="rate"><option value="1">실시간</option><option value="0.25">¼ 배속</option><option value="0.1">⅒ 배속</option><option value="0.01">1/100 배속</option></select></label><label>실시간 외관<select id="visualMode" class="wide"><option value="auto">자동 전환</option><option value="detail">개별 실밥</option><option value="bands">회전 평균 띠</option></select></label><small>평균 띠는 같은 접합선의 색 밀도 근사입니다. 정지·느린 재생·확대 검사에서는 개별 봉제를 표시합니다.</small><label>지나온 궤적선<input id="trail" type="checkbox" checked></label><label>확대 검사 뷰<input id="inspection" type="checkbox" checked></label><label>검사 방향<select id="inspectPreset"><option value="0">정면</option><option value="90">측면</option><option value="35" selected>비스듬히</option></select></label><label>검사 시야각 (°)<input id="inspectAngle" type="number" value="35" min="-180" max="180" step="5"></label><small>화면 드래그로 시선 이동, 더블클릭으로 정면 복원. 확대 뷰는 같은 자세의 별도 관찰 화면입니다.</small>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#101b1e;color:#edf4ef;font:16px system-ui,sans-serif}main{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}aside{height:100vh;overflow:auto;padding:22px;background:#19292b;border-right:1px solid #3b5050}h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:22px 0 12px}p,small{color:#b8c9c5;line-height:1.6}small{display:block;font-size:13px}label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;margin:9px 0}input[type=number],input[type=text],select{width:105px;background:#0c1d20;color:white;border:1px solid #526b6a;border-radius:5px;padding:7px;font:inherit}select.wide{width:145px}button{padding:10px 13px;border:1px solid transparent;border-radius:6px;background:#ccf58b;color:#15231c;font:inherit;cursor:pointer}button.secondary{background:#2c4346;color:#ecf3ee;border-color:#506869}button:disabled{opacity:.4;cursor:wait}input[type=file]{width:100%;font-size:13px}.workspace{min-width:0;min-height:100vh;height:auto;display:grid;grid-template-rows:auto minmax(380px,52vh) auto auto;gap:12px;padding:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar label{margin:0 0 0 8px}.view{position:relative;overflow:hidden;border:1px solid #405856;border-radius:10px;background:#243b3b}#scene{width:100%;height:100%;display:block;touch-action:none}.caption{position:absolute;top:14px;left:16px;color:#c5d7cd;font-size:14px;pointer-events:none}.inspection{position:absolute;top:12px;right:12px;width:310px;background:#102024e8;border:1px solid #4e6b65;border-radius:9px;padding:8px}#inspect{width:290px;height:260px;display:block}.inspection small{text-align:center;font-size:12px}#video{display:none;position:absolute;bottom:12px;right:12px;width:180px;height:135px;object-fit:contain;background:black}.metrics{background:#192b2e;border-radius:8px;padding:12px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:7px 9px;border-bottom:1px solid #354e50;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#aac5b9;font-weight:500}#status{min-height:28px;font-size:14px;line-height:1.5;color:#d7edba}#forces{font-size:13px;line-height:1.6;color:#bdcec9}.plots{display:flex;gap:10px}.plotBox{flex:1;min-width:0;background:#172a2c;border-radius:8px;padding:8px;font-size:13px;color:#c3d5cc}.plotBox canvas{width:100%;height:100px;display:block}details{font-size:14px;margin:18px 0}summary{cursor:pointer;color:#c9e997}a{color:#d1f7a1}.error{color:#ffbe9f!important}@media(max-width:1000px){.inspection{width:160px}#inspect{width:140px;height:140px}.workspace{padding:10px}main{grid-template-columns:280px 1fr}}@media(max-width:740px){main{display:block}aside{height:auto;max-height:48vh}.workspace{height:90vh}.toolbar{font-size:14px}.inspection{width:125px}#inspect{width:105px;height:110px}}
+</style></head><body><main><aside><h1>비행 실험실 v5.2</h1><small>공 자세 → 실밥 힘 → 실제 비행 적분<br>두 패널·교차 봉제 근사 · 공력 미보정</small>
+<h2>투구 모드</h2><label>모드<select id="mode" class="wide"><option value="experiment">재현 실험 · A/B</option><option value="human">사람 투구 · 3구 준비</option></select></label><section id="humanPanel" hidden><label>구속 최대 편차 ±%<input id="spread" type="number" value="5" min="0" max="5" step="0.5"></label><label>RPM 최대 편차 ±RPM<input id="rpmSpread" type="number" value="165" min="0" max="500" step="5"></label><small>각 변수는 중앙 가중 삼각분포. 저회전의 RPM 유효폭은 min(설정폭, 계획RPM×25%), 계획 0RPM은 0입니다.</small><label>재현 시드<input id="seed" type="text" value="catchball-1" maxlength="64" style="width:145px"></label><label>제구 gain %<input id="accuracyGain" type="number" value="0" min="0" max="100" step="5"></label><label>최대 반장축 m<input id="accuracyMajor" type="number" value="0.52" min="0.01" max="1" step="0.01"></label><label>최대 반단축 m<input id="accuracyMinor" type="number" value="0.27" min="0.01" max="1" step="0.01"></label><label>장축 기울기 °<input id="accuracyAngle" type="number" value="90" min="-180" max="180" step="5"></label><label>탄착군·탄착점 표시<input id="showDispersion" type="checkbox" checked></label><label>십자 이동 모드<input id="aimEdit" type="checkbox"></label><small>십자 이동 ON: 화면 클릭/드래그 또는 화면에 포커스 후 방향키(Shift=10cm, 기본 2cm). OFF: 기존 시선 드래그. 위쪽은 높은 목표. gain 100%=제구 오차 0. 중앙 밀도가 높은 잘린 정규분포이며 경계에 값을 몰아넣지 않습니다. 최대 범위는 연구의 90% 타원을 게임용 상한으로 바꾼 예시입니다. 초록 십자=조준, 파랑=최대 영역, 주황 원=계산된 홈 통과. 조준 변화는 비행 중인 공을 바꾸지 않습니다.</small><button id="humanReset" class="secondary">시드 처음부터 준비</button><small>계획 구속·RPM에 별도 폭의 중심 가중 변동. 릴리스 위치·회전축·위상은 고정. 실제 탄착에서 발사 방향을 역산합니다. 시드 재시작 외에는 다음 순번 난수를 유지합니다. 이미 정한 공은 비행 중 변하지 않습니다.</small><p id="humanNotice" role="status">다음 공 준비 중입니다.</p><p id="queueStatus" role="status"></p><div id="queueList" style="font-size:13px;line-height:1.6"></div><small>8초는 투구 후 준비 예산이며 강제 대기 시간이 아닙니다. 유휴 시간에 바로 다음 3구를 채웁니다.</small></section><h2>기준구 설정</h2><div id="fields"></div><label>실밥 방향<select id="preset"><option value="four">포심 배치</option><option value="two">투심 배치</option></select></label><label>실밥 공력<input id="seamOn" type="checkbox" checked></label><button id="calibrate">기준구 목표점 계산</button>
+<section id="experimentControls"><h2>한 변수 비교</h2><label>변경할 변수<select id="variable" class="wide"><option value="preset">실밥 방향</option><option value="phase">초기 위상</option><option value="rpm">RPM</option><option value="axis">회전축</option><option value="gyro">자이로 기울기</option><option value="pitch">발사 고도각 (속력 고정)</option><option value="seamOn">실밥 공력 ON/OFF</option></select></label><div id="comparisonInput"></div><small>계산한 기준구의 릴리스·초속·발사각과 나머지 조건을 고정합니다.</small>
+</section><details><summary>자료 대조 · 모델 정확도 한계</summary><button id="referenceCheck" class="secondary">문헌 평균력 대조</button><small id="referenceResult">Lyu et al. Table 1의 34.9m/s, 횡백스핀 조건 8개와 비교합니다. 이 값으로 비행 계수를 보정하지 않습니다.</small><a href="https://baseball.physics.illinois.edu/LyuDragLiftSpin.pdf#page=6" target="_blank" rel="noopener">조건과 원문</a></details><h2>사람 시점</h2><label>눈높이 m<input id="eyeHeight" type="number" value="1.55" min="0.5" max="2.2" step="0.05"></label><label>수직 FOV °<input id="fov" type="number" value="55" min="35" max="100" step="5"></label><label>눈 앞 종료 거리 m<input id="endEye" type="number" value="0.3" min="0.25" max="0.6" step="0.05"></label><small>눈은 홈 뒤 0.8m. 홈 통과 후 관찰 종료면까지 비행합니다. 종료 거리는 눈에서 평면까지의 광축 기준 거리이며 실제 공 중심 거리와 다를 수 있습니다. 충돌·포구 판정은 없습니다.</small><button id="lookTarget" class="secondary">종료면 목표 방향 보기</button><details><summary>120FPS 성능 진단</summary><button id="diagnose" class="secondary">5초 프레임 진단</button><small id="diagnostics">목표 예산 8.33ms/frame. 표시 간격과 JS/GL 제출 비용을 각각 측정합니다. 물리 계산은 별도 Worker에서 수행합니다.</small></details><h2>관찰</h2><label>재생 속도<select id="rate"><option value="1">실시간</option><option value="0.25">¼ 배속</option><option value="0.1">⅒ 배속</option><option value="0.01">1/100 배속</option></select></label><label>실시간 외관<select id="visualMode" class="wide"><option value="auto">자동 전환</option><option value="detail">개별 실밥</option><option value="bands">회전 평균 띠</option></select></label><small>평균 띠는 같은 접합선의 색 밀도 근사입니다. 정지·느린 재생·확대 검사에서는 개별 봉제를 표시합니다.</small><label>지나온 궤적선<input id="trail" type="checkbox" checked></label><label>확대 검사 뷰<input id="inspection" type="checkbox" checked></label><label>검사 방향<select id="inspectPreset"><option value="0">정면</option><option value="90">측면</option><option value="35" selected>비스듬히</option></select></label><label>검사 시야각 (°)<input id="inspectAngle" type="number" value="35" min="-180" max="180" step="5"></label><small>화면 드래그로 시선 이동, 더블클릭으로 정면 복원. 확대 뷰는 같은 자세의 별도 관찰 화면입니다.</small>
 <details><summary>송구 영상 · 로컬 파일</summary><input id="file" type="file" accept="video/*"><label>릴리스 시각 (s)<input id="release" type="number" min="0" step="0.01" value="1"></label><small id="videoStatus">선택한 파일은 기기에서만 재생됩니다. 영상 손끝의 공간 정렬은 미구현입니다.</small></details>
 <details><summary>모델과 검증 범위</summary><small>직경 73.2mm, 질량 145g. 실물 일치 검증은 미완입니다. 네 반원으로 이루어진 두 패널 접합선, 홈·가죽 가장자리·교차 실·바늘 구멍을 만든 예시 형상이며 스캔·실측 자산이 아닙니다. 96개 실밥 표본의 순간 자세와 유입 방향으로 횡력 반응을 계산합니다. CFD·실측 공력 모델은 아닙니다. 0.25ms RK4 적분과 평면 교차 근 찾기, 일정 각속도. 항력 Cd는 일정한 가설이며 실제 회전 의존 항력은 아직 미반영입니다. 평균 힘은 해당 비행 시간의 평균입니다. 실시간 고속 회전은 프레임 앨리어싱이 생길 수 있으므로 1/100 배속으로 검사하세요. 포구·충돌·집중 기능은 후속입니다. 평면 화면은 양안 입체 단서를 완전히 재현하지 못합니다.</small><p><a href="https://github.com/jsw-aimanager/baseball-game/blob/main/docs/야구공-실밥-회전-시뮬레이션.md" target="_blank" rel="noopener">연구와 설계 근거</a></p></details></aside>
-<div class="workspace"><div><div class="toolbar"><button id="base">기준구 투구</button><button id="compare">비교구 투구</button><button id="pause" class="secondary">일시정지</button><button id="replay" class="secondary">재투구</button></div><p id="status" role="status">기준구 준비 중</p></div>
-<div class="view"><canvas id="scene" aria-label="받는 사람 시점의 공 비행"></canvas><canvas id="ballScene" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div class="caption">받는 사람 시점 · 실물 크기 · 18.44m 기준</div><div class="inspection"><canvas id="inspect" aria-label="동일 자세의 3D 실밥 확대 검사"></canvas><small>동일 q(t) · 확대 형상 검사</small><small id="rotation"></small></div><video id="video" muted playsinline></video></div>
+<div class="workspace"><div><div class="toolbar"><button id="humanThrow" hidden>다음 사람 투구</button><button id="base">기준구 투구</button><button id="compare">비교구 투구</button><button id="pause" class="secondary">일시정지</button><button id="replay" class="secondary">재투구</button></div><p id="humanCurrent" hidden style="color:#d4f9a2"></p><p id="status" role="status">기준구 준비 중</p></div>
+<div class="view"><canvas tabindex="0" id="scene" aria-label="받는 사람 시점의 공 비행"></canvas><canvas id="ballScene" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div class="caption">받는 사람 시점 · 실물 크기 · 18.44m 기준</div><div class="inspection"><canvas id="inspect" aria-label="동일 자세의 3D 실밥 확대 검사"></canvas><small>동일 q(t) · 확대 형상 검사</small><small id="rotation"></small></div><video id="video" muted playsinline></video></div>
 <div class="metrics"><table><thead><tr><th>홈 z=0 기준</th><th>기준구</th><th>비교구</th><th>차이 B−A</th></tr></thead><tbody id="metrics"></tbody></table><small id="timingNote"></small><div id="forces"></div><div id="optics" style="font-size:13px;color:#c7ddc5;margin-top:7px"></div></div>
 <div class="plots"><div class="plotBox">측면 · 가로 거리 m / 세로 높이 m<canvas id="side"></canvas></div><div class="plotBox">상면 · 가로 거리 m / 세로 좌우 m<canvas id="top"></canvas></div></div></div></main><script>
 /* Experimental seam-response model v4. SI units, world x right/y up/z toward rubber. */
@@ -71,7 +71,7 @@
     return {drag,magnus,seam,gravity,total:add(gravity,add(drag,add(magnus,seam)))};
   }
   function validate(p){
-    const ranges={speed:[40,180],rpm:[0,5000],axis:[-180,180],gyro:[-90,90],phase:[0,360],rx:[-2,2],ry:[.5,3],extension:[0,3],tx:[-2,2],ty:[.1,3],drag:[0,.7],seam:[0,.2]};
+    const ranges={speed:[38,189],rpm:[0,5500],axis:[-180,180],gyro:[-90,90],phase:[0,360],rx:[-2,2],ry:[.5,3],extension:[0,3],tx:[-4,4],ty:[-1,5],drag:[0,.7],seam:[0,.2]};
     for(const [key,[min,max]] of Object.entries(ranges))if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)throw Error('입력 범위 오류 · '+key);
     if(typeof p.seamOn!=='boolean')throw Error('실밥 ON/OFF 입력 오류');
     if(p.gravity!==undefined&&(!Number.isFinite(p.gravity)||p.gravity<0||p.gravity>20))throw Error('중력 입력 오류');
@@ -349,6 +349,73 @@
 })(window);
 
 </script><script>
+/* Seeded, bounded pitch plans and a three-pitch background queue. No render/physics time RNG. */
+(function(root){
+  'use strict';
+  function check(seed,spread,sequence){
+    if(typeof seed!=='string'||!seed.trim()||seed.length>64)throw Error('시드는 1~64자의 문자열이어야 합니다.');
+    if(!Number.isFinite(spread)||spread<0||spread>5)throw Error('변동 폭은 0~5% 범위여야 합니다.');
+    if(!Number.isSafeInteger(sequence)||sequence<1||sequence>1e9)throw Error('투구 순번 범위 오류');
+  }
+  function random(seed,sequence,channel){
+    let h=2166136261;const key=seed+'\u0000'+sequence+'\u0000'+channel;
+    for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619);
+    h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);
+    return ((h^(h>>>16))>>>0)/4294967295;
+  }
+  function triangular(u){return u<.5?Math.sqrt(2*u)-1:1-Math.sqrt(2*(1-u));}
+  function bounded(base,spread,u){
+    if(!Number.isFinite(base)||base<0||!Number.isFinite(spread)||spread<0||spread>5||!Number.isFinite(u)||u<0||u>1)throw Error('변동 입력 오류');
+    return Math.max(base*(1-spread/100),Math.min(base*(1+spread/100),base*(1+triangular(u)*spread/100)));
+  }
+  function accuracySettings(a={major:.52,minor:.27,angle:90,gain:0}){
+    for(const [key,min,max] of [['major',.01,1],['minor',.01,1],['angle',-180,180],['gain',0,100]])if(!Number.isFinite(a[key])||a[key]<min||a[key]>max)throw Error('제구 입력 범위 오류 · '+key);
+    if(a.minor>a.major)throw Error('반단축은 반장축보다 클 수 없습니다.');return {...a};
+  }
+  function standard(seed,sequence){
+    const u=random(seed,sequence,'landing-radius'),theta=2*Math.PI*random(seed,sequence,'landing-angle');
+    const radius=Math.sqrt(-2*Math.log(1-.9*u))/Math.sqrt(-2*Math.log(.1));
+    return {x:radius*Math.cos(theta),y:radius*Math.sin(theta),radius};
+  }
+  function landing(standard,a){
+    a=accuracySettings(a);if(a.gain===100)return {x:0,y:0};const scale=(100-a.gain)/100,c=Math.cos(a.angle*Math.PI/180),s=Math.sin(a.angle*Math.PI/180),x=a.major*standard.x*scale,y=a.minor*standard.y*scale;
+    return {x:c*x-s*y,y:s*x+c*y};
+  }
+  function plan(p,seed,spread,sequence,accuracy,rpmSpread=165){
+    check(seed,spread,sequence);
+    if(!Number.isFinite(rpmSpread)||rpmSpread<0||rpmSpread>500)throw Error('RPM 편차는 0~500RPM이어야 합니다.');
+    const speedU=random(seed,sequence,'speed'),rpmU=random(seed,sequence,'rpm'),effectiveRpmWidth=Math.min(rpmSpread,p.rpm*.25);
+    const standardized=standard(seed,sequence),offset=accuracy?landing(standardized,accuracy):{x:0,y:0};
+    return {sequence,seed,spread,rpmSpread,effectiveRpmWidth,noise:{speedU,rpmU},standardized,offset,aim:{x:p.tx,y:p.ty},nominalSpeed:p.speed,nominalRpm:p.rpm,p:{...p,tx:p.tx+offset.x,ty:p.ty+offset.y,speed:bounded(p.speed,spread,speedU),rpm:p.rpm+effectiveRpmWidth*triangular(rpmU)}};
+  }
+  class Queue{
+    constructor(compute,onchange=()=>{}){this.compute=compute;this.onchange=onchange;this.generation=0;this.entries=[];this.next=1;this.pending=null;this.active=false;}
+    clear(){this.generation++;this.active=false;this.entries=[];this.pending=null;this.started=null;this.lastReadyMs=null;this.initialReadyMs=null;this.firstReadyMs=null;this.onchange();}
+    start(p,angles,seed,spread,endZ,accuracy,firstSequence=1,rpmSpread=165){
+      check(seed,spread,firstSequence);if(!Number.isFinite(rpmSpread)||rpmSpread<0||rpmSpread>500)throw Error('RPM 편차 범위 오류');if(accuracy)accuracySettings(accuracy);this.clear();this.active=true;this.config={p:{...p},angles:[...angles],seed,spread,rpmSpread,endZ,accuracy:accuracy?{...accuracy}:undefined};this.next=firstSequence;this.started=performance.now();this.fill();
+    }
+    async fill(){
+      if(!this.active||this.pending||this.entries.length>=3)return;
+      const generation=this.generation,c=this.config,item=plan(c.p,c.seed,c.spread,this.next++,c.accuracy,c.rpmSpread),start=performance.now();
+      this.pending=item;this.onchange();
+      try{
+        const result=await this.compute(item,c);
+        if(generation!==this.generation||!this.active)return;
+        this.entries.push({...item,result,readyMs:performance.now()-start});
+      }catch(error){if(generation!==this.generation||!this.active)return;this.entries.push({...item,error:error.message,readyMs:performance.now()-start});}
+      if(generation!==this.generation||!this.active)return;
+      this.pending=null;this.lastReadyMs=performance.now()-start;
+      if(this.firstReadyMs===null&&this.entries.some(item=>!item.error))this.firstReadyMs=performance.now()-this.started;
+      if(this.entries.length===3&&this.entries.every(item=>!item.error)&&this.initialReadyMs===null)this.initialReadyMs=performance.now()-this.started;
+      this.onchange();this.fill();
+    }
+    take(){const item=this.entries.shift()||null;if(item){this.onchange();this.fill();}return item;}
+    snapshot(){return {generation:this.generation,active:this.active,next:this.next,ready:this.entries.map(({result,...item})=>({...item,homeTime:result?.home.end.t})),pending:this.pending?{...this.pending}:null,firstReadyMs:this.firstReadyMs,initialReadyMs:this.initialReadyMs,lastReadyMs:this.lastReadyMs};}
+  }
+  root.HumanPitch={random,triangular,bounded,plan,standard,landing,accuracySettings,Queue};
+})(typeof window==='undefined'?globalThis:window);
+
+</script><script>
 'use strict';
 const P=BallPhysics,$=id=>document.getElementById(id);
 const fields=[['speed','초속 km/h',140,40,180,1],['rpm','회전수 RPM',2400,0,5000,100],['axis','회전축 기울기 °',0,-180,180,1],['gyro','자이로 기울기 °',0,-90,90,1],['phase','초기 위상 °',0,0,360,5],['rx','릴리스 좌우 m',-.5,-2,2,.05],['ry','릴리스 높이 m',1.8,.5,3,.05],['extension','투구판 앞 릴리스 m',1.5,0,3,.05],['tx','목표 좌우 m',0,-2,2,.05],['ty','목표 높이 m',1.2,.1,3,.05],['drag','항력 계수 · 가설',.35,0,.7,.01],['seam','실밥 계수 · 가설',.08,0,.2,.01]];
@@ -356,6 +423,66 @@ $('fields').innerHTML=fields.map(([id,label,value,min,max,step])=>`<label>${labe
 let baseline=null,comparison=null,flight=null,homeShot=null,lastShot=null,elapsed=0,playing=false,paused=false,previous=null,yaw=0,pitch=0,drag=null,videoURL=null,waiting=false,generation=0,videoFrame=0;
 let physicsWorker=null,workerReject=null,operationGeneration=0,computeMs=null;
 const viewCache=new WeakMap();
+let humanWorker=null,humanReject=null,humanTimer=null,humanPrepareStart=null,humanInitialTotalMs=null,humanLast=null,humanNextSequence=1,humanAim=null;
+const isHuman=()=>$('mode').value==='human';
+function cancelHumanWorker(){const reject=humanReject;humanReject=null;if(humanWorker)humanWorker.terminate();humanWorker=null;reject?.(Error('준비 요청 대체'));}
+function humanJob(item,config){
+  return new Promise((resolve,reject)=>{
+    humanReject=reject;
+    try{
+      const url=URL.createObjectURL(new Blob([P.workerSource,workerHandler],{type:'text/javascript'}));
+      const worker=new Worker(url);URL.revokeObjectURL(url);humanWorker=worker;
+      const finish=()=>{worker.terminate();if(humanWorker===worker){humanWorker=null;humanReject=null;}};
+      worker.onmessage=event=>{if(humanWorker!==worker)return;const r=event.data;finish();r.error?reject(Error(r.error)):!r.view?reject(Error('홈 뒤 관찰면 미도달: '+r.viewError)):resolve(r);};
+      worker.onerror=()=>{if(humanWorker!==worker)return;finish();reject(Error('사람 투구 Worker 실행 실패 · Chrome에서 HTML을 다시 여세요.'));};
+      worker.postMessage({p:item.p,calibrate:true,endZ:config.endZ});
+    }catch(error){if(humanWorker)humanWorker.terminate();humanWorker=null;humanReject=null;reject(Error('오프라인 Worker를 시작할 수 없습니다. '+error.message));}
+  });
+}
+const humanQueue=new HumanPitch.Queue(humanJob,updateHuman);
+function updateHuman(){
+  const q=humanQueue.snapshot();
+  const ready=q.ready.filter(item=>!item.error).length;
+  $('humanNotice').textContent=ready?'준비된 최신 조준 공을 던질 수 있습니다.':'다음 공 준비 중 · 최신 위치 계산이 끝나면 투구하세요.';
+  if(q.initialReadyMs!==null&&humanInitialTotalMs===null)humanInitialTotalMs=performance.now()-humanPrepareStart;
+  const total=humanInitialTotalMs;
+  $('queueStatus').textContent=`준비 ${ready}/3 · 실패 ${q.ready.length-ready} · ${q.pending?'#'+q.pending.sequence+' 계산 중':q.active?'준비 대기':'설정 적용 대기'}`+(q.firstReadyMs===null?'':` · 첫 공 ${q.firstReadyMs.toFixed(0)}ms`)+(q.initialReadyMs===null?'':` · 첫 3구 ${q.initialReadyMs.toFixed(0)}ms (조준 포함 ${total.toFixed(0)}ms)`)+(q.lastReadyMs===null?'':` · 최근 1구 ${q.lastReadyMs.toFixed(0)}ms / 8000ms ${q.lastReadyMs<=8000?'예산 내':'초과'}`);
+  // All displayed plan values are bounded numeric values, never interpolated seed text.
+  $('queueList').textContent=[...q.ready.map(item=>`#${item.sequence} ${item.p.speed.toFixed(3)}km/h · ${item.p.rpm.toFixed(2)}RPM · ${item.error?'실패: '+item.error:'준비됨'}`),...(q.pending?[`#${q.pending.sequence} ${q.pending.p.speed.toFixed(3)}km/h · ${q.pending.p.rpm.toFixed(2)}RPM · 계산 중`]:[])].join(' / ');
+}
+function clearHuman(preserveFlight=false){humanQueue.clear();cancelHumanWorker();humanPrepareStart=null;humanInitialTotalMs=null;if(!preserveFlight){humanLast=null;$('humanCurrent').textContent='';}}
+function invalidateHuman(){
+  clearTimeout(humanTimer);++operationGeneration;
+  if(physicsWorker){const reject=workerReject;physicsWorker.terminate();physicsWorker=null;workerReject=null;reject?.(Error('요청 대체'));}
+  clearHuman();stopPlayback();baseline=null;comparison=null;busy(false);updateMetrics();
+}
+function scheduleHuman(){
+  if(!isHuman())return;clearTimeout(humanTimer);clearHuman(true);
+  try{const p=inputs();humanAim={x:p.tx,y:p.ty};}catch(_){}
+  status('조준/설정 변경 · 다음 순번 난수 유지 · 최신 궤적 준비 대기');humanTimer=setTimeout(prepareHuman,250);
+}
+function accuracyInputs(){for(const id of ['accuracyMajor','accuracyMinor','accuracyAngle','accuracyGain'])if($(id).value.trim()==='')throw Error('빈 제구 입력 · '+id);return HumanPitch.accuracySettings({major:Number($('accuracyMajor').value),minor:Number($('accuracyMinor').value),angle:Number($('accuracyAngle').value),gain:Number($('accuracyGain').value)});}
+function prepareHuman(){
+  if(!isHuman())return;clearTimeout(humanTimer);clearHuman(true);humanPrepareStart=performance.now();
+  try{const p=inputs(),settings=humanSettings(),accuracy=accuracyInputs();humanAim={x:p.tx,y:p.ty};humanQueue.start(p,[],settings.seed,settings.spread,-.8+observation().endEye,accuracy,humanNextSequence,settings.rpmSpread);status('사람 투구 · 최신 조준 위치에서 첫 공부터 백그라운드 계산 중');}
+  catch(error){$('humanNotice').textContent=error.message;status(error.message,true);}
+}
+function humanSettings(){const rpmRaw=$('rpmSpread').value;if(rpmRaw.trim()==='')throw Error('RPM 편차를 입력하세요.');const rpmSpread=Number(rpmRaw);const raw=$('spread').value;if(raw.trim()==='')throw Error('변동 폭을 입력하세요.');const spread=Number(raw),seed=$('seed').value;HumanPitch.plan({speed:100,rpm:0},seed,spread,1,undefined,rpmSpread);return {seed,spread,rpmSpread};}
+function modeUI(){const human=isHuman();$('humanPanel').hidden=!human;$('experimentControls').hidden=human;$('humanThrow').hidden=!human;$('humanCurrent').hidden=!human;$('base').hidden=human;$('compare').hidden=human;$('calibrate').textContent=human?'최신 조준·3구 준비':'기준구 목표점 계산';document.querySelector('.metrics table').hidden=human;$('timingNote').hidden=human;}
+$('mode').onchange=()=>{invalidateHuman();humanNextSequence=1;humanAim=null;modeUI();calibrate();};
+$('seed').oninput=()=>{humanNextSequence=1;scheduleHuman();};$('spread').oninput=$('rpmSpread').oninput=scheduleHuman;
+for(const id of ['accuracyGain','accuracyMajor','accuracyMinor','accuracyAngle'])$(id).oninput=scheduleHuman;
+$('humanReset').onclick=()=>{humanNextSequence=1;prepareHuman();};
+$('humanThrow').onclick=()=>{
+  if(!isHuman())return;
+  const item=humanQueue.take();if(!item){$('humanNotice').textContent='다음 공 준비 중 · 이전 위치로 던지지 않습니다. 큐가 채워지면 다시 누르세요.';status('다음 공 준비 중 · 큐가 채워지면 다시 누르세요.');return;}
+  humanNextSequence=item.sequence+1;
+  if(item.error){$('humanNotice').textContent=`#${item.sequence} 계산 실패: ${item.error}`;status(`#${item.sequence} 도달 계산 실패 · ${item.error} · 다음 공을 선택하세요.`,true);return;}
+  const shot=remember(item.result);humanLast={sequence:item.sequence,seed:item.seed,spread:item.spread,rpmSpread:item.rpmSpread,effectiveRpmWidth:item.effectiveRpmWidth,noise:{...item.noise},nominalSpeed:item.nominalSpeed,nominalRpm:item.nominalRpm,actualSpeed:item.p.speed,actualRpm:item.p.rpm,standardized:{...item.standardized},offset:{...item.offset},aim:{...item.aim},target:{x:item.p.tx,y:item.p.ty},actualHome:[...shot.end.p],homeTime:shot.end.t};
+  $('humanCurrent').textContent=`사람 #${item.sequence} · 계획 ${item.nominalSpeed.toFixed(3)}km/h / ${item.nominalRpm.toFixed(2)}RPM → 실제 ${item.p.speed.toFixed(3)}km/h / ${item.p.rpm.toFixed(2)}RPM · 홈 ${(shot.end.t*1000).toFixed(6)}ms · 실제 통과 x=${shot.end.p[0].toFixed(4)} y=${shot.end.p[1].toFixed(4)}m`;
+  launch(shot,`사람 #${item.sequence}`);drawPlots();
+};
+modeUI();
 function busy(value){for(const id of ['calibrate','base','compare','replay'])$(id).disabled=value;}
 const workerHandler=`self.onmessage=function(event){try{const request=event.data,start=performance.now(),P=self.BallPhysics;const angles=request.calibrate?P.solve(request.p):request.angles;const home=P.simulate(request.p,angles);let view=null,viewError=null;try{view=P.simulate(request.p,angles,home.dt,false,request.endZ);}catch(error){viewError=error.message;}self.postMessage({home,view,viewError,computeMs:performance.now()-start});}catch(error){self.postMessage({error:error.message});}};`;
 function physicsJob(p,angles,calibrate=false){
@@ -378,13 +505,14 @@ function stopPlayback(){cancelVideo();playing=false;paused=false;flight=null;hom
 const video=$('video');
 let statusError=false;
 function status(message,error=false,fromFrame=false){if(fromFrame&&statusError)return;statusError=error;$('status').textContent=message;$('status').classList.toggle('error',error);}
-function inputs(){const p={preset:$('preset').value,seamOn:$('seamOn').checked};for(const [id] of fields){if($(id).value.trim()==='')throw Error('빈 입력 · '+id);p[id]=Number($(id).value);}P.validate(p);return p;}
+function inputs(){const p={preset:$('preset').value,seamOn:$('seamOn').checked};for(const [id] of fields){if($(id).value.trim()==='')throw Error('빈 입력 · '+id);p[id]=Number($(id).value);const spec=fields.find(f=>f[0]===id);if(!Number.isFinite(p[id])||p[id]<spec[3]||p[id]>spec[4])throw Error('계획 입력 범위 오류 · '+id);}P.validate(p);return p;}
 function comparisonInput(){const key=$('variable').value;if(key==='preset')$('comparisonInput').innerHTML='<label>비교구 방향<select id="compareValue"><option value="two">투심 배치</option><option value="four">포심 배치</option></select></label>';else if(key==='seamOn')$('comparisonInput').innerHTML='<label>비교구 실밥 공력<select id="compareValue"><option value="false">OFF</option><option value="true">ON</option></select></label>';else if(key==='pitch')$('comparisonInput').innerHTML='<label>발사 고도각 변화 °<input id="compareValue" type="number" min="-30" max="30" step="1" value="5"></label>';else{const item=fields.find(f=>f[0]===key);const value=key==='rpm'?3000:90;$('comparisonInput').innerHTML=`<label>비교구 값<input id="compareValue" type="number" min="${item[3]}" max="${item[4]}" step="${item[5]}" value="${value}"></label>`;}}
 $('variable').onchange=comparisonInput;comparisonInput();
 function cancelVideo(){generation++;if(videoFrame&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(videoFrame);videoFrame=0;video.pause();waiting=false;}
 async function calibrate(){
-  const token=++operationGeneration;stopPlayback();baseline=null;comparison=null;updateMetrics();busy(true);status('목표점 계산 중 · 물리 Worker');
-  try{const p=inputs(),result=await physicsJob(p,null,true);if(token!==operationGeneration)return;baseline=remember(result);status(`기준구 계산 완료 · 물리 ${computeMs.toFixed(1)}ms (백그라운드)`);updateMetrics();}
+  if(isHuman()){prepareHuman();return;}
+  const token=++operationGeneration;clearTimeout(humanTimer);clearHuman();humanPrepareStart=performance.now();stopPlayback();baseline=null;comparison=null;updateMetrics();busy(true);status('목표점 계산 중 · 물리 Worker');
+  try{const settings=isHuman()?humanSettings():null,p=inputs(),result=await physicsJob(p,null,true);if(token!==operationGeneration)return;baseline=remember(result);status(`기준구 계산 완료 · 물리 ${computeMs.toFixed(1)}ms (백그라운드)`);updateMetrics();if(settings&&isHuman())humanQueue.start(baseline.p,baseline.angles,settings.seed,settings.spread,-.8+observation().endEye);}
   catch(e){if(token===operationGeneration)status(e.message,true);}
   finally{if(token===operationGeneration)busy(false);}
 }
@@ -395,7 +523,7 @@ async function createComparison(){
   if(raw==='')throw Error('비교 값을 입력하세요.');
   const angles=[...baseline.angles];
   if(key==='pitch')angles[1]+=Number(raw)*Math.PI/180;
-  else p[key]=key==='preset'?raw:key==='seamOn'?raw==='true':Number(raw);
+  else {p[key]=key==='preset'?raw:key==='seamOn'?raw==='true':Number(raw);const spec=fields.find(f=>f[0]===key);if(spec&&(!Number.isFinite(p[key])||p[key]<spec[3]||p[key]>spec[4]))throw Error('비교 입력 범위 오류 · '+key);}
   P.validate(p);busy(true);status('비교구 계산 중 · 물리 Worker');
   try{const result=await physicsJob(p,angles);if(token!==operationGeneration)return null;comparison=remember(result);updateMetrics();return comparison;}
   finally{if(token===operationGeneration)busy(false);}
@@ -429,19 +557,36 @@ $('pause').onclick=()=>{if(!playing)return;paused=!paused;$('pause').textContent
 $('file').onchange=()=>{cancelVideo();playing=false;if(videoURL)URL.revokeObjectURL(videoURL);videoURL=null;const file=$('file').files[0];if(file){videoURL=URL.createObjectURL(file);video.src=videoURL;video.style.display='block';$('videoStatus').textContent=video.requestVideoFrameCallback?'프레임 콜백 동기화 · 손끝 위치 정렬 미구현':'currentTime 대체 동기화 · 낮은 시간 정밀도';}else{video.removeAttribute('src');video.style.display='none';}};
 video.onerror=()=>{cancelVideo();playing=false;status('영상 형식을 재생할 수 없습니다.',true);};
 video.onended=()=>{if(waiting){cancelVideo();playing=false;status('영상이 릴리스 시각에 도달하지 못했습니다.',true);}};
-for(const [id] of fields)$(id).oninput=()=>status('기준구 입력 변경 · 적용하려면 목표점 계산을 누르세요. 비교구는 저장된 기준구를 사용합니다.');
+for(const [id] of fields)$(id).oninput=()=>{if(isHuman())scheduleHuman();else status('기준구 입력 변경 · 적용하려면 목표점 계산을 누르세요. 비교구는 저장된 기준구를 사용합니다.');};
+$('preset').onchange=$('seamOn').onchange=()=>{if(isHuman())scheduleHuman();else status('기준구 설정 변경 · 목표점 계산을 눌러 적용하세요.');};
 function setupCanvas(id){const c=$(id),dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w,h};}
 function observation(){
   const read=(id,min,max,fallback)=>{const value=Number($(id).value);return Number.isFinite(value)&&$(id).value!==''?Math.max(min,Math.min(max,value)):fallback;};
   return {eyeHeight:read('eyeHeight',.5,2.2,1.55),fov:read('fov',35,100,55),endEye:read('endEye',.25,.6,.3)};
 }
 $('inspectPreset').onchange=()=>{$('inspectAngle').value=$('inspectPreset').value;};
-$('lookTarget').onclick=()=>{const p=baseline?.p;if(!p)return;const eye=observation();yaw=Math.atan2(p.tx,eye.endEye);pitch=Math.atan2(p.ty-eye.eyeHeight,Math.hypot(p.tx,eye.endEye));};
-$('endEye').onchange=()=>{if(lastShot)launch(lastShot.shot,lastShot.label);};
+$('lookTarget').onclick=()=>{const p=isHuman()?inputs():baseline?.p;if(!p)return;const eye=observation();yaw=Math.atan2(p.tx,eye.endEye);pitch=Math.atan2(p.ty-eye.eyeHeight,Math.hypot(p.tx,eye.endEye));};
+$('endEye').onchange=()=>{if(isHuman()){scheduleHuman();return;}if(lastShot)launch(lastShot.shot,lastShot.label);};
 function camera(v){const x=v[0],y=v[1],z=v[2],xx=x*Math.cos(yaw)-z*Math.sin(yaw),zz=x*Math.sin(yaw)+z*Math.cos(yaw);return [xx,y*Math.cos(pitch)-zz*Math.sin(pitch),y*Math.sin(pitch)+zz*Math.cos(pitch)];}
 function project(p,w,h){const v=camera([p[0],p[1]-observation().eyeHeight,p[2]+.8]);if(v[2]<.04)return null;const focal=h/(2*Math.tan(observation().fov*Math.PI/360));return [w/2+v[0]*focal/v[2],h/2-v[1]*focal/v[2],focal/v[2]];}
 function segment(ctx,a,b,w,h,color,width=1){const p=project(a,w,h),q=project(b,w,h);if(!p||!q)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
-const scene=$('scene');scene.onpointerdown=e=>{drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId);};scene.onpointerup=scene.onpointercancel=()=>drag=null;scene.onpointermove=e=>{if(!drag)return;yaw=Math.max(-1,Math.min(1,yaw+(e.clientX-drag[0])*.002));pitch=Math.max(-.7,Math.min(.7,pitch-(e.clientY-drag[1])*.002));drag=[e.clientX,e.clientY];};scene.ondblclick=()=>{yaw=0;pitch=0;};
+const scene=$('scene');
+function aimAtPixel(clientX,clientY){
+  const rect=scene.getBoundingClientRect(),focal=rect.height/(2*Math.tan(observation().fov*Math.PI/360));
+  const cx=(clientX-rect.left-rect.width/2)/focal,cy=-(clientY-rect.top-rect.height/2)/focal;
+  // Invert exactly the same pitch/yaw camera matrix used by project().
+  const y=cy*Math.cos(pitch)+Math.sin(pitch),z=-cy*Math.sin(pitch)+Math.cos(pitch);
+  const ray=[cx*Math.cos(yaw)+z*Math.sin(yaw),y,-cx*Math.sin(yaw)+z*Math.cos(yaw)];
+  if(ray[2]<=1e-6)return;const t=.8/ray[2];setAim(ray[0]*t,observation().eyeHeight+ray[1]*t);
+}
+function setAim(x,y){
+  $('tx').value=Math.max(-2,Math.min(2,x)).toFixed(4);$('ty').value=Math.max(.1,Math.min(3,y)).toFixed(4);scheduleHuman();
+}
+scene.onpointerdown=e=>{scene.focus();drag=[e.clientX,e.clientY];scene.setPointerCapture(e.pointerId);if(isHuman()&&$('aimEdit').checked)aimAtPixel(e.clientX,e.clientY);};
+scene.onpointerup=scene.onpointercancel=()=>{drag=null;if(isHuman()&&$('aimEdit').checked){clearTimeout(humanTimer);prepareHuman();}};
+scene.onpointermove=e=>{if(!drag)return;if(isHuman()&&$('aimEdit').checked)aimAtPixel(e.clientX,e.clientY);else{yaw=Math.max(-1,Math.min(1,yaw+(e.clientX-drag[0])*.002));pitch=Math.max(-.7,Math.min(.7,pitch-(e.clientY-drag[1])*.002));drag=[e.clientX,e.clientY];}};
+scene.onkeydown=e=>{if(!isHuman()||!$('aimEdit').checked||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const step=e.shiftKey?.1:.02;setAim(Number($('tx').value)+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),Number($('ty').value)+(e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0));};
+scene.ondblclick=()=>{if(!(isHuman()&&$('aimEdit').checked)){yaw=0;pitch=0;}};
 function updateMetrics(){
   if(!baseline){$('metrics').innerHTML='';$('forces').textContent='';$('optics').textContent='';drawPlots();return;}
   const a=baseline.end,b=comparison?.end;
@@ -465,7 +610,7 @@ function updateMetrics(){
 }
 function drawPlots(){for(const [id,coordinate] of [['side',1],['top',0]]){
   const {ctx,w,h}=setupCanvas(id);ctx.clearRect(0,0,w,h);
-  const flights=[baseline,comparison].filter(Boolean);if(!flights.length)continue;
+  const flights=(isHuman()?[homeShot]:[baseline,comparison]).filter(Boolean);if(!flights.length)continue;
   let min=Infinity,max=-Infinity;for(const f of flights)for(const s of f.samples){min=Math.min(min,s.p[coordinate]);max=Math.max(max,s.p[coordinate]);}const pad=Math.max(.2,(max-min)*.15);min-=pad;max+=pad;
   ctx.strokeStyle='#3d5757';ctx.strokeRect(32,8,w-42,h-28);ctx.font='11px system-ui';ctx.fillStyle='#b7cbc2';ctx.fillText(max.toFixed(2),0,14);ctx.fillText(min.toFixed(2),0,h-20);ctx.fillText('0',30,h-3);ctx.fillText('18.44',w-40,h-3);
   for(const [i,f] of flights.entries()){ctx.strokeStyle=i?'#ffb47f':'#d0f68c';ctx.lineWidth=2;ctx.beginPath();for(let j=0;j<f.samples.length;j+=8){const s=f.samples[j],x=32+s.p[2]/18.44*(w-42),y=8+(max-s.p[coordinate])/(max-min)*(h-28);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
@@ -484,7 +629,11 @@ function frame(now){
   const {ctx,w,h}=setupCanvas('scene');ctx.fillStyle='#243b3b';ctx.fillRect(0,0,w,h);
   for(let z=0;z<=24;z+=2)segment(ctx,[-8,0,z],[8,0,z],w,h,'#40584f');for(let x=-8;x<=8;x+=2)segment(ctx,[x,0,0],[x,0,24],w,h,'#40584f');
   segment(ctx,[-.3,.01,18.44],[.3,.01,18.44],w,h,'#cbd8cd',4);segment(ctx,[-.216,.01,0],[.216,.01,0],w,h,'#cbd8cd',4);
-  if(baseline){const p=baseline.p;segment(ctx,[p.tx-.06,p.ty,0],[p.tx+.06,p.ty,0],w,h,'#cff98c',2);segment(ctx,[p.tx,p.ty-.06,0],[p.tx,p.ty+.06,0],w,h,'#cff98c',2);}
+  if(baseline||humanAim){const p=isHuman()&&humanAim?{tx:humanAim.x,ty:humanAim.y}:baseline.p;segment(ctx,[p.tx-.06,p.ty,0],[p.tx+.06,p.ty,0],w,h,'#cff98c',2);segment(ctx,[p.tx,p.ty-.06,0],[p.tx,p.ty+.06,0],w,h,'#cff98c',2);}
+  if(isHuman()&&humanAim){
+    if($('showDispersion').checked){try{const a=accuracyInputs(),scale=(100-a.gain)/100,c=Math.cos(a.angle*Math.PI/180),s=Math.sin(a.angle*Math.PI/180);for(let i=0;i<64;i++){const point=t=>{const x=a.major*Math.cos(t)*scale,y=a.minor*Math.sin(t)*scale;return [humanAim.x+c*x-s*y,humanAim.y+s*x+c*y,0];};segment(ctx,point(i*Math.PI/32),point((i+1)*Math.PI/32),w,h,'#82a4b1');}}catch(_){}}
+    if($('showDispersion').checked&&humanLast){const p=project(humanLast.actualHome,w,h);if(p){ctx.strokeStyle='#ffb47f';ctx.beginPath();ctx.arc(p[0],p[1],5,0,Math.PI*2);ctx.stroke();}}
+  }
   if(flight&&$('trail').checked&&!waiting){const samples=flight.samples;for(let i=8;i<samples.length&&samples[i].t<=elapsed;i+=8)segment(ctx,samples[i-8].p,samples[i].p,w,h,homeShot===baseline?'#ccef92':'#ffa779',2);}
   if(observed&&!waiting){
     const eye=observation(),center=camera([observed.p[0],observed.p[1]-eye.eyeHeight,observed.p[2]+.8]);
@@ -499,7 +648,7 @@ function frame(now){
   }
   if(!observed||waiting)BallRenderer.clear($('ballScene'));
   document.querySelector('.inspection').style.display=$('inspection').checked?'block':'none';
-  if(observed&&$('inspection').checked){const inspect=$('inspect'),iw=inspect.clientWidth,ih=inspect.clientHeight;const a=Number($('inspectAngle').value)*Math.PI/180||0;const view=v=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],-v[0]*Math.sin(a)+v[2]*Math.cos(a)];BallRenderer.draw(inspect,observed.q,view,{scale:Math.min(iw,ih)*.42/P.R});if(updateHud)$('rotation').textContent=`${(flight||baseline).p.rpm} RPM · t=${(observed.t*1000).toFixed(3)}ms`;}
+  if(observed&&$('inspection').checked){const inspect=$('inspect'),iw=inspect.clientWidth,ih=inspect.clientHeight;const a=Number($('inspectAngle').value)*Math.PI/180||0;const view=v=>[v[0]*Math.cos(a)+v[2]*Math.sin(a),v[1],-v[0]*Math.sin(a)+v[2]*Math.cos(a)];BallRenderer.draw(inspect,observed.q,view,{scale:Math.min(iw,ih)*.42/P.R});if(updateHud)$('rotation').textContent=`${(flight||baseline).p.rpm.toFixed(2)} RPM · t=${(observed.t*1000).toFixed(3)}ms`;}
   if(observed){const current=homeShot||baseline,mean=cachedMean(current);if(updateHud)$('forces').textContent=`순시 힘 N (x,y,z) · 항력 [${formatVector(observed.f.drag)}] · Magnus [${formatVector(observed.f.magnus)}] · 실밥 [${formatVector(observed.f.seam)}] / 비행 평균 실밥 [${formatVector(mean)}]`;
     if(flight){const name=lastShot?.label||'투구';if(updateHud||playing&&elapsed>=flight.end.t)status(`${name} · ${waiting?'영상 릴리스 대기':(observed.t*1000).toFixed(3)+' / '+(flight.end.t*1000).toFixed(3)+' ms · 홈 '+(homeShot.end.t*1000).toFixed(6)+' ms'} · ${paused?'정지':elapsed>=flight.end.t?'관찰 종료 (포구 판정 없음)':'재생'} · 실제 공 직경 73.2mm`,false,true);if(elapsed>=flight.end.t){playing=false;video.pause();}}
   }
@@ -507,7 +656,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 // Read-only debugging snapshot also supports reproducible verification without changing the simulation.
-window.Lab={get computeMs(){return computeMs;},get appearance(){return lastAppearance;},get rendererBackend(){return rendererBackend;},get flight(){return flight;},get baseline(){return baseline;},get comparison(){return comparison;},get elapsed(){return elapsed;},get playing(){return playing;},get paused(){return paused;}};
+window.Lab={get human(){return {...humanQueue.snapshot(),nextSequence:humanNextSequence,aim:humanAim?{...humanAim}:null,last:humanLast?{...humanLast}:null};},get computeMs(){return computeMs;},get appearance(){return lastAppearance;},get rendererBackend(){return rendererBackend;},get flight(){return flight;},get baseline(){return baseline;},get comparison(){return comparison;},get elapsed(){return elapsed;},get playing(){return playing;},get paused(){return paused;}};
 const observationCache=new WeakMap();
 function observedAt(f,t){const cached=observationCache.get(f);if(cached?.t===t)return cached.value;const value=P.at(f,t);observationCache.set(f,{t,value});return value;}
 let rendererBackend='초기화 중',diagnosis=null,lastDiagnosis=null;
