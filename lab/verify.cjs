@@ -1,0 +1,52 @@
+const assert = require('node:assert/strict');
+require('./physics.js');
+const P = globalThis.BallPhysics;
+const p = {speed:140,rpm:2400,axis:0,gyro:0,phase:0,rx:-.5,ry:1.8,extension:1.5,tx:0,ty:1.2,drag:.35,seam:.08,preset:'four',seamOn:true};
+const distance = (a,b) => Math.hypot(...a.map((v,i)=>v-b[i]));
+for(let i=0;i<=200;i++)assert(Math.abs(P.length(P.seamPoint(i*2*Math.PI/200))-1)<1e-12);
+assert(distance(P.seamPoint(0),P.seamPoint(2*Math.PI))<1e-12);
+for(const join of [0,Math.PI/2,Math.PI,Math.PI*1.5])assert(distance(P.seamPoint(join-1e-7),P.seamPoint(join+1e-7))<1e-6);
+const angles = P.solve(p);
+const base = P.simulate(p,angles);
+const seam = P.simulate({...p,preset:'two'},angles);
+const rpm = P.simulate({...p,rpm:3000},angles);
+const axis = P.simulate({...p,axis:30},angles);
+const targetResidual = distance(base.end.p,[p.tx,p.ty,0]);
+assert(targetResidual<.001);
+const off = P.simulate({...p,seamOn:false},angles);
+const offPhase = P.simulate({...p,seamOn:false,phase:90},angles);
+const offPreset = P.simulate({...p,seamOn:false,preset:'two'},angles);
+assert.deepEqual(off.samples.map(s=>s.p),offPhase.samples.map(s=>s.p));
+assert.deepEqual(off.samples.map(s=>s.p),offPreset.samples.map(s=>s.p));
+assert(distance(base.end.p,seam.end.p)>.0001);
+assert(distance(base.end.p,rpm.end.p)>.01);
+assert(distance(base.end.p,axis.end.p)>.01);
+const forceA = P.at(base,.1).f, forceSeam = P.at(seam,.1).f, forceRpm = P.at(rpm,.1).f;
+assert(distance(forceA.seam,forceSeam.seam)>.00001);
+assert(distance(forceA.magnus,forceRpm.magnus)>.001);
+for(const special of [{rpm:0},{gyro:90},{gyro:-90}]) {
+  const flight=P.simulate({...p,...special},angles);
+  assert(flight.samples.every(s=>[...s.p,...s.v,...s.q].every(Number.isFinite)));
+  if(special.rpm===0)assert(P.length(flight.samples[0].f.magnus)===0);
+}
+assert.throws(()=>P.solve({...p,speed:NaN}));
+assert.throws(()=>P.simulate(p,[NaN,0]));
+assert.throws(()=>P.simulate(p,[1.3,1.3]));
+assert.throws(()=>P.simulate({...p,ry:.5,speed:40},[0,-.8]));
+const coarse=P.simulate(p,angles,.001),medium=P.simulate(p,angles,.0005),fine=P.simulate(p,angles,.000125);
+const convergence = {oneMs:distance(coarse.end.p,fine.end.p),halfMs:distance(medium.end.p,fine.end.p),quarterMs:distance(base.end.p,fine.end.p)};
+assert(convergence.quarterMs<.001);
+assert(convergence.halfMs<convergence.oneMs);
+assert(convergence.quarterMs<convergence.halfMs);
+assert(Math.abs(base.end.t-fine.end.t)<.0001);
+const zero=P.orientation({...p,rpm:0},1);
+assert(distance(zero,P.initial({...p,rpm:0}))<1e-12);
+assert(Math.abs(P.length(P.orientation(p,10))-1)<1e-12);
+const immutableSamples=JSON.stringify(base.samples);
+const fixedObservation=P.at(base,.2);
+for(const fps of [24,60,144]) {
+  for(let i=0;i<fps;i++)P.at(base,base.end.t*i/fps);
+  assert.equal(JSON.stringify(base.samples),immutableSamples);
+  assert.deepEqual(P.at(base,.2),fixedObservation);
+}
+console.log(JSON.stringify({targetResidualM:targetResidual,seamDeltaCm:seam.end.p.map((v,i)=>(v-base.end.p[i])*100),rpmDeltaCm:rpm.end.p.map((v,i)=>(v-base.end.p[i])*100),axisDeltaCm:axis.end.p.map((v,i)=>(v-base.end.p[i])*100),forceAtPointOneSecN:{baseline:forceA,changedSeam:forceSeam,changedRpm:forceRpm},meanSeamN:{baseline:P.meanSeam(base),changed:P.meanSeam(seam)},convergenceM:convergence,offPhaseIdentical:true,offPresetIdentical:true,zeroRpmAndGyroFinite:true},null,2));
