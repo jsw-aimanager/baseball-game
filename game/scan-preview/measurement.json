@@ -1,0 +1,20 @@
+{
+  "sourceSHA256": "46d0fcd1b8b10622b0adde9fe4eb064dcd37dd236af87fc095dfaf1d85419bd7",
+  "vertices": 8194,
+  "faces": 16384,
+  "points": 24177,
+  "sourceCenter": [
+    -0.009934098485017764,
+    -0.04815207858649406,
+    0.03589385194975827
+  ],
+  "bounds": [
+    0.073078,
+    0.073712,
+    0.072563
+  ],
+  "fitRadiusMedian": 0.03649654360948827,
+  "radialResidualRMS": 0.0003347300765730468,
+  "uvRoundtripMaxPx": 6.431098710768743e-13,
+  "unitDirectionMaxError": 7.951446838738718e-07
+}
