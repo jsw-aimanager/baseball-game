@@ -202,6 +202,7 @@ function cachedMean(f){if(!meanCache.has(f))meanCache.set(f,P.meanSeam(f));retur
 function formatVector(v){return v.map(n=>n.toFixed(3)).join(', ');}
 let lastHud=-Infinity,lastAppearance='';
 function frame(now){
+  if(window.ThrowLab?.active())return ThrowLab.frame(now);
   const updateHud=now-lastHud>=100;if(updateHud)lastHud=now;
   const frameStart=performance.now();
   const delta=previous===null?0:(now-previous)/1000;previous=now;

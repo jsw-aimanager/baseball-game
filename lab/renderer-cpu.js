@@ -65,7 +65,7 @@
     }else for(let i=0;i<=80;i++)outline.push([cx+R*pixelsPerMeter*Math.cos(i*2*Math.PI/80),cy+R*pixelsPerMeter*Math.sin(i*2*Math.PI/80)]);
     const xs=outline.map(p=>p[0]),ys=outline.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys),radius=(right-left)/2;
     const gradient=ctx.createRadialGradient((left+right)/2-radius*.3,(top+bottom)/2-radius*.3,Math.max(.0001,radius*.03),(left+right)/2,(top+bottom)/2,Math.max(.001,radius));
-    gradient.addColorStop(0,'#fffef2');gradient.addColorStop(.75,'#e4dfca');gradient.addColorStop(1,'#8a9686');
+    gradient.addColorStop(0,'#fffef7');gradient.addColorStop(.75,'#f3f0e5');gradient.addColorStop(1,'#b9b8ad');
     ctx.fillStyle=gradient;ctx.beginPath();outline.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();
     const eyeDirection=center?unit(center):[0,0,1],horizon=center?-R/optical.distance:0;
     if(radius<3)return {width:right-left,height:bottom-top,optical};
