@@ -28,6 +28,7 @@
     return {n,weight:length(add(seamPoint(t+.001),scale(seamPoint(t-.001),-1)))/.002};
   });
   const totalWeight=seamSamples.reduce((s,n)=>s+n.weight,0);
+  const olb3Samples=Array.isArray(root.OLB3ForceSamples)?root.OLB3ForceSamples:null;
   function spin(p){const a=radians(p.axis),g=radians(p.gyro);return scale([Math.cos(a)*Math.cos(g),Math.sin(a)*Math.cos(g),Math.sin(g)],p.rpm*2*Math.PI/60);}
   function initial(p){const preset=rotation([0,1,0],p.preset==='four'?Math.PI/2:0);const axis=length(spin(p))>0?unit(spin(p)):[1,0,0];return multiply(rotation(axis,radians(p.phase)),preset);}
   function advance(q,omega,dt){return unitQuaternion(multiply(rotation(omega,length(omega)*dt),q));}
@@ -41,19 +42,23 @@
     const liftCoefficient=Math.min(.35,1.1*R*omegaLength/Math.max(speed,1e-9))*efficiency;
     const magnus=scale(unit(transverse),pressure*liftCoefficient);
     let response=[0,0,0];
-    if(p.seamOn){
+    const experiment=p.seamExperiment===true;
+    const heightFactor=experiment?p.seamHeightMm/.7874:1;
+    const samples=experiment?olb3Samples:seamSamples;
+    if(p.seamOn&&heightFactor!==0){
+      if(!samples)throw Error('OLB3 실밥 표본이 없어 돌출 공력 실험을 실행할 수 없습니다.');
       const localDirection=rotate([-q[0],-q[1],-q[2],q[3]],direction);
       let x=0,y=0,z=0;
-      for(const sample of seamSamples){
-        const n=sample.n,alignment=dot(n,localDirection);
-        const weight=Math.exp(-Math.pow((alignment-.2)/.25,2))*sample.weight/totalWeight;
+      for(const sample of samples){
+        const n=experiment?sample:sample.n,alignment=dot(n,localDirection);
+        const weight=experiment?Math.exp(-Math.pow((alignment-.2)/.25,2))/samples.length:Math.exp(-Math.pow((alignment-.2)/.25,2))*sample.weight/totalWeight;
         x+=(n[0]-alignment*localDirection[0])*weight;
         y+=(n[1]-alignment*localDirection[1])*weight;
         z+=(n[2]-alignment*localDirection[2])*weight;
       }
       response=rotate(q,[x,y,z]);
     }
-    const seam=scale(response,pressure*p.seam*4);
+    const seam=scale(response,pressure*p.seam*4*heightFactor);
     const gravity=[0,-MASS*(p.gravity===undefined?9.80665:p.gravity),0];
     return {drag,magnus,seam,gravity,total:add(gravity,add(drag,add(magnus,seam)))};
   }
@@ -61,6 +66,9 @@
     const ranges={speed:[38,189],rpm:[0,5500],axis:[-180,180],gyro:[-90,90],phase:[0,360],rx:[-2,2],ry:[.5,3],extension:[0,3],tx:[-4,4],ty:[-1,5],drag:[0,.7],seam:[0,.2]};
     for(const [key,[min,max]] of Object.entries(ranges))if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)throw Error('입력 범위 오류 · '+key);
     if(typeof p.seamOn!=='boolean')throw Error('실밥 ON/OFF 입력 오류');
+    if(p.seamExperiment!==undefined&&typeof p.seamExperiment!=='boolean')throw Error('돌출 공력 실험 입력 오류');
+    if(p.seamExperiment&&(!Number.isFinite(p.seamHeightMm)||p.seamHeightMm<0||p.seamHeightMm>2))throw Error('실밥 돌출 높이는 0~2mm 범위입니다.');
+    if(p.seamExperiment&&!olb3Samples)throw Error('OLB3 실밥 표본이 없어 돌출 공력 실험을 실행할 수 없습니다.');
     if(p.gravity!==undefined&&(!Number.isFinite(p.gravity)||p.gravity<0||p.gravity>20))throw Error('중력 입력 오류');
     if(!['four','two'].includes(p.preset))throw Error('실밥 프리셋 오류');
   }
@@ -154,5 +162,5 @@
     return {rows,mae:absolute/rows.length,normalizedAgreement:100*Math.max(0,1-absolute/referenceTotal)};
   }
   root.BallPhysics={R,MASS,seamPoint,seamSamples,rotate,orientation,spin,initial,advance,forces,validate,simulate,solve,at,meanSeam,step,homeFlight,referenceLift,length,add,scale,cross,dot,unit};
-  root.BallPhysics.workerSource='('+initialize.toString()+')(self);';
+  root.BallPhysics.workerSource=(olb3Samples?'self.OLB3ForceSamples='+JSON.stringify(olb3Samples)+';':'')+'('+initialize.toString()+')(self);';
 })(typeof window==='undefined'?globalThis:window);
