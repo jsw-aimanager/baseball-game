@@ -91,23 +91,74 @@
     }
     return step(state,(lo+hi)/2,p);
   }
-  function simulate(p,angles,dt=.00025,allowGround=false,endZ=0,initialState=null){
+  function solveAim(p,start,target,guess,offset=[0,0]){
+    if(!Array.isArray(start.position)||!Array.isArray(start.velocity)||!Array.isArray(target)||!Array.isArray(guess)||!Array.isArray(offset)||
+       start.position.length!==3||start.velocity.length!==3||target.length!==3||guess.length!==2||offset.length!==2||
+       ![...start.position,...start.velocity,...target,...guess,...offset].every(Number.isFinite)||start.position[2]<=target[2])throw Error('조준 궤적 입력 오류');
+    const speed=length(start.velocity),q=start.q||initial(p),h=.004;
+    function at(angles){
+      let state={t:0,p:[...start.position],v:[speed*Math.sin(angles[0])*Math.cos(angles[1]),speed*Math.sin(angles[1]),-speed*Math.cos(angles[0])*Math.cos(angles[1])],q:[...q],distance:0};
+      for(let i=0;i<Math.ceil(4/h);i++){
+        const next=step(state,h,p);
+        if(next.p[2]<=target[2]){
+          const fraction=Math.max(0,Math.min(1,(state.p[2]-target[2])/(state.p[2]-next.p[2])));
+          return step(state,h*fraction,p).p;
+        }
+        state=next;
+      }
+      return null;
+    }
+    const clampAngle=x=>Math.max(-1.25,Math.min(1.25,x));
+    let angles=[guess[0]-offset[0],guess[1]-offset[1]],best=[...angles],bestError=Infinity;
+    let end=at(angles);
+    if(!end){
+      for(const delta of [.12,-.12,.24,-.24,.4,-.4]){
+        const candidate=[angles[0],clampAngle(angles[1]+delta)],point=at(candidate);
+        if(point){angles=candidate;end=point;break}
+      }
+    }
+    for(let i=0;i<10&&end;i++){
+      const error=[end[0]-target[0],end[1]-target[1]],magnitude=Math.hypot(...error);
+      if(magnitude<bestError){bestError=magnitude;best=[...angles]}
+      if(magnitude<.01)return [angles[0]+offset[0],angles[1]+offset[1]];
+      const epsilon=.001,horizontal=at([angles[0]+epsilon,angles[1]]),vertical=at([angles[0],angles[1]+epsilon]);
+      if(!horizontal||!vertical)break;
+      const a=(horizontal[0]-end[0])/epsilon,b=(vertical[0]-end[0])/epsilon,c=(horizontal[1]-end[1])/epsilon,d=(vertical[1]-end[1])/epsilon,det=a*d-b*c;
+      if(Math.abs(det)<1e-8)break;
+      let dyaw=(d*error[0]-b*error[1])/det,dpitch=(-c*error[0]+a*error[1])/det;
+      const step=Math.max(1,Math.abs(dyaw)/.12,Math.abs(dpitch)/.12);
+      dyaw/=step;dpitch/=step;
+      let improved=false;
+      for(const scale of [1,.5,.25,.125]){
+        const candidate=[clampAngle(angles[0]-dyaw*scale),clampAngle(angles[1]-dpitch*scale)],point=at(candidate);
+        if(!point)continue;
+        const candidateError=Math.hypot(point[0]-target[0],point[1]-target[1]);
+        if(candidateError<magnitude){angles=candidate;end=point;improved=true;break}
+      }
+      if(!improved)break;
+    }
+    return [best[0]+offset[0],best[1]+offset[1]];
+  }
+  function simulate(p,angles,dt=.00025,allowGround=false,endZ=0,initialState=null,homeZ=0){
     validate(p);
-    if(!Number.isFinite(endZ)||endZ>0||endZ<-.7)throw Error('관찰 종료면 범위 오류');
+    if(!Number.isFinite(endZ)||endZ>0||endZ< -12)throw Error('관찰 종료면 범위 오류');
+    if(!Number.isFinite(homeZ)||homeZ< -4||homeZ>4)throw Error('목표 깊이 범위 오류');
     if(!Number.isFinite(dt)||dt<=0||dt>.01)throw Error('적분 간격 오류');
     if(!Array.isArray(angles)||angles.length!==2||angles.some(a=>!Number.isFinite(a)||Math.abs(a)>1.3))throw Error('발사각 범위 초과');
     const [yaw,pitch]=angles,speed=p.speed/3.6;
     let state={t:0,p:[p.rx,p.ry,18.44-p.extension],v:[speed*Math.sin(yaw)*Math.cos(pitch),speed*Math.sin(pitch),-speed*Math.cos(yaw)*Math.cos(pitch)],q:initial(p),distance:0};
     if(initialState){
-      if(!Array.isArray(initialState.position)||!Array.isArray(initialState.velocity)||initialState.position.length!==3||initialState.velocity.length!==3||![...initialState.position,...initialState.velocity].every(Number.isFinite)||initialState.position[2]<=0||initialState.velocity[2]>=0)throw Error('초기 상태 입력 오류');
+      if(!Array.isArray(initialState.position)||!Array.isArray(initialState.velocity)||initialState.position.length!==3||initialState.velocity.length!==3||![...initialState.position,...initialState.velocity].every(Number.isFinite)||initialState.position[2]<=0||initialState.velocity[2]>=0||
+         initialState.q!==undefined&&(!Array.isArray(initialState.q)||initialState.q.length!==4||!initialState.q.every(Number.isFinite)||length(initialState.q)<1e-12))throw Error('초기 상태 입력 오류');
       state.p=[...initialState.position];state.v=[...initialState.velocity];
+      if(initialState.q)state.q=unitQuaternion([...initialState.q]);
     }
     const samples=[sample(state,p)];let home=null;
     for(let i=0;i<Math.ceil(4/dt);i++){
       const h=Math.min(dt,4-state.t);
       const next=step(state,h,p);
       if(![...next.p,...next.v,next.distance].every(Number.isFinite))throw Error('비행 계산 실패');
-      if(!home&&next.p[2]<=0)home=sample(crossing(state,h,p,0),p);
+      if(!home&&next.p[2]<=homeZ)home=sample(crossing(state,h,p,homeZ),p);
       if(next.p[2]<=endZ){
         const event=crossing(state,h,p,endZ);
         if(!allowGround&&event.p[1]<R)throw Error('목표면 도달 전 지면 접촉');
@@ -161,6 +212,6 @@
     const absolute=rows.reduce((s,r)=>s+Math.abs(r.error),0),referenceTotal=rows.reduce((s,r)=>s+Math.abs(r.observed),0);
     return {rows,mae:absolute/rows.length,normalizedAgreement:100*Math.max(0,1-absolute/referenceTotal)};
   }
-  root.BallPhysics={R,MASS,seamPoint,seamSamples,rotate,orientation,spin,initial,advance,forces,validate,simulate,solve,at,meanSeam,step,homeFlight,referenceLift,length,add,scale,cross,dot,unit};
+  root.BallPhysics={R,MASS,seamPoint,seamSamples,rotate,orientation,spin,initial,advance,forces,validate,simulate,solve,solveAim,at,meanSeam,step,homeFlight,referenceLift,length,add,scale,cross,dot,unit};
   root.BallPhysics.workerSource=(olb3Samples?'self.OLB3ForceSamples='+JSON.stringify(olb3Samples)+';':'')+'('+initialize.toString()+')(self);';
 })(typeof window==='undefined'?globalThis:window);

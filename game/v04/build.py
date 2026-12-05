@@ -2,14 +2,9 @@ from pathlib import Path
 import json
 
 d = Path(__file__).resolve().parent
-html = (d / 'index.in').read_text()
+html = (d / 'index.in').read_text(encoding='utf-8')
 html = html.replace('<title>캐치볼 · 오후 훈련장</title>', '<title>캐치볼 · 오후 훈련장 0.4</title>')
-html = html.replace(
-    '포구 후 클릭하면 되던집니다.',
-    '송구할 때 상대의 글러브나 몸을 보고 클릭 위치로 조준합니다. 마우스를 누른 시간으로 세기를 조절하고 놓으면 송구하며, 최대 1초 유지하면 최대 세기입니다. 환경설정에서 거리를 12~30m로 바꾸고 상대 반응시간을 조절할 수 있습니다. 손 전환 중 누르면 빠른 송구입니다. Space는 받는 중 스쿱에만 씁니다.',
-)
-
-data = json.loads((d.parent / 'scan-preview' / 'olb3-red.json').read_text())
+data = json.loads((d.parent / 'scan-preview' / 'olb3-red.json').read_text(encoding='utf-8'))
 points = data['points']
 sample_count = 512
 state = 0x0B13
@@ -44,12 +39,12 @@ anchor = '<script>/*GAME*/</script>'
 if html.count(anchor) != 1:
     raise ValueError('Expected exactly one game script insertion point')
 scripts = ''.join(
-    '<script id="' + name + '">' + (d / path).read_text() + '</script>'
+    '<script id="' + name + '">' + (d / path).read_text(encoding='utf-8') + '</script>'
     for name, path in throw_sources
 )
 html = html.replace(anchor, scripts + anchor)
 for key, path in [('PHYSICS', '../../lab/physics.js'), ('CPU', '../../lab/renderer-cpu.js'), ('GPU', '../../lab/renderer.js'), ('MODEL', 'model.js'), ('GAME', 'game.js')]:
-    source = (d / path).read_text()
+    source = (d / path).read_text(encoding='utf-8')
     if key == 'PHYSICS':
         # Specialize only the game's air-force input, including the Worker copy.
         entry = 'function forces(v,q,p){'
@@ -64,11 +59,16 @@ for key, path in [('PHYSICS', '../../lab/physics.js'), ('CPU', '../../lab/render
     let lo=0,hi=h;
     for(let i=0;i<16;i++){const mid=(lo+hi)/2;if(airStep(state,mid,p).p[1]>R)lo=mid;else hi=mid}
     const hit=airStep(state,hi,p);hit.p[1]=R;
+    if(Math.abs(hit.v[1])<.8){
+      const end=airStep({...hit,v:[hit.v[0],0,hit.v[2]]},h-hi,p);
+      end.p[1]=R;end.v[1]=0;
+      const friction=Math.exp(-1.8*(h-hi));end.v[0]*=friction;end.v[2]*=friction;
+      return end;
+    }
     hit.v=[hit.v[0]*.84,-hit.v[1]*.48,hit.v[2]*.84];
     return airStep(hit,h-hi,p);
   }
   function airStep(state,h,p){""")
-        source = source.replace('endZ<-.7', 'endZ< -1.12')
     if key == 'GPU':
         # Recenter the projected mesh inside the small compositing canvas.
         for axis in 'xy':
@@ -76,4 +76,4 @@ for key, path in [('PHYSICS', '../../lab/physics.js'), ('CPU', '../../lab/render
             assert source.count(term) == 1
             source = source.replace(term, 'focal*(point.'+axis+'-center.'+axis+'/center.z*point.z)')
     html = html.replace('/*' + key + '*/', source)
-(d.parent / '캐치볼-0.4.html').write_text(html)
+(d.parent / '캐치볼-0.4.html').write_text(html, encoding='utf-8')

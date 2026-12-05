@@ -15,21 +15,68 @@ function pose(phase,aim){
 function release(p,aim,strength,stepMs,releaseMs){
  if(![aim.yaw,aim.pitch,strength,stepMs,releaseMs].every(Number.isFinite)||strength<.4||strength>1||Math.abs(aim.yaw)>.75||Math.abs(aim.pitch)>.65)throw Error('송구 입력 범위 오류');
  const phase=(releaseMs-stepMs)/420;if(phase<.2||phase>1)throw Error('가속 구간 밖에서 놓아 취소했습니다.');
- const hand=pose(phase,aim),v=P.scale(hand.velocity,7*strength);if(v[2]>=-.1||P.length(v)<1)throw Error('앞으로 던질 속도가 없어 취소했습니다.');
+ const hand=pose(phase,aim),v=P.scale(hand.velocity,7*strength),speed=P.length(v);
+ if(speed<1)throw Error('릴리스 속도가 부족합니다.');
+ if(v[2]>=-.1){const c=Math.cos(aim.pitch),s=Math.sin(aim.pitch);v[0]=speed*Math.sin(aim.yaw)*c;v[1]=speed*s;v[2]=-speed*Math.cos(aim.yaw)*c}
  const omega=rotate(P.spin(p),aim),n=P.length(omega),params={...p,axis:n?Math.atan2(omega[1],omega[0])*180/Math.PI:0,gyro:n?Math.asin(clamp(omega[2]/n,-1,1))*180/Math.PI:0,speed:P.length(v)*3.6};
  const qAim=multiply([0,Math.sin(-aim.yaw/2),0,Math.cos(aim.yaw/2)],[Math.sin(aim.pitch/2),0,0,Math.cos(aim.pitch/2)]);
  return {releaseMs,stepMs,phase,strength,aim:{...aim},params,angularVelocity:omega,reference:{x:p.tx,y:p.ty},initial:{t:0,p:[...hand.hand],v,q:multiply(qAim,P.initial(p)),distance:0}};
 }
 function runner(snapshot){
- let state=JSON.parse(JSON.stringify(snapshot.initial)),samples=[{...state,f:P.forces(state.v,state.q,snapshot.params)}],reason=null;
- function event(h,coordinate,value){let lo=0,hi=h;for(let i=0;i<35;i++){const mid=(lo+hi)/2;if(P.step(state,mid,snapshot.params).p[coordinate]>value)lo=mid;else hi=mid;}return P.step(state,(lo+hi)/2,snapshot.params);}
+ const params={...snapshot.params,ground:false},backWall=Number.isFinite(snapshot.params.distance)?Math.min(-8,snapshot.params.distance-27):-8,walls=[[-2,0], [2,0],[backWall,2]];
+ let state=JSON.parse(JSON.stringify(snapshot.initial)),samples=[{...state,f:P.forces(state.v,state.q,params)}],reason=null,arrival=null,contact=null,grounded=false;
+ function event(h,coordinate,value,positive){
+  let lo=0,hi=h;for(let i=0;i<35;i++){const mid=(lo+hi)/2,pos=P.step(state,mid,params).p[coordinate];if(positive?pos<value:pos>value)lo=mid;else hi=mid;}
+  return P.step(state,(lo+hi)/2,params);
+ }
+ function rolling(from,dt){
+  const decay=Math.exp(-2.8*dt),vx=from.v[0]*decay,vz=from.v[2]*decay;
+  const v=[vx,0,vz],p=[from.p[0]+(from.v[0]+vx)*dt/2,P.R,from.p[2]+(from.v[2]+vz)*dt/2];
+  return {t:from.t+dt,p,v,q:P.advance(from.q,P.spin(params),dt),distance:from.distance+P.length([from.v[0],0,from.v[2]])*dt};
+ }
  function tick(target){
-  while(!reason&&state.t+DT<=Math.min(target,4)+1e-12){const next=P.step(state,DT,snapshot.params);let end=next;
-   if(next.p[2]<=0){end=event(DT,2,0);reason='home';}
-   if(next.p[1]<=P.R){const ground=event(DT,1,P.R);if(!reason||ground.t<end.t){end=ground;reason='ground';}}
-   state=end;samples.push({...state,f:P.forces(state.v,state.q,snapshot.params)});if(state.t>=4-DT/2&&!reason)reason='timeout';
+  while(!reason&&state.t+DT<=Math.min(target,4)+1e-12){
+   if(grounded){
+    state=rolling(state,DT);
+    for(const [value,axis] of walls){
+     const side=state.v[axis]>0?1:-1;
+     if(axis===0?(state.p[0]-value)*side>=0:state.p[2]<=value){
+      state.p[axis]=value-side*1e-6;state.v[axis]*=-.62;
+      state.v[axis===0?2:0]*=.86;break;
+     }
+    }
+    if(P.length(state.v)<.08){state.v=[0,0,0];reason='settled';}
+    else if(state.t>=4-DT/2)reason='timeout';
+    samples.push({...state,f:P.forces(state.v,state.q,params)});
+    continue;
+   }
+   const next=P.step(state,DT,params),candidates=[];
+   if(state.p[1]>P.R&&next.p[1]<=P.R)candidates.push({axis:1,value:P.R,positive:false,type:'ground'});
+   for(const [value,axis] of walls)if(axis===0){
+    if(state.p[0]<value&&next.p[0]>=value)candidates.push({axis,value,positive:true,type:'wall'});
+    if(state.p[0]>value&&next.p[0]<=value)candidates.push({axis,value,positive:false,type:'wall'});
+   }else if(state.p[2]>value&&next.p[2]<=value)candidates.push({axis,value,positive:false,type:'wall'});
+   if(arrival===null&&state.p[2]>0&&next.p[2]<=0){const hit=event(DT,2,0,false);arrival=hit.t;contact=hit.p;}
+   if(candidates.length){
+    const hitTimes=candidates.map(c=>({c,s:event(DT,c.axis,c.value,c.positive)})).sort((a,b)=>a.s.t-b.s.t);
+    const {c,s:hit}=hitTimes[0],remaining=DT-(hit.t-state.t);
+    hit.p[c.axis]=c.value;
+    if(c.type==='ground'){
+     const impact=Math.abs(hit.v[1]);
+     if(impact<.85){hit.v[1]=0;hit.v[0]*=.82;hit.v[2]*=.82;grounded=true;state=rolling(hit,remaining);}
+     else{hit.v=[hit.v[0]*.84,-hit.v[1]*.48,hit.v[2]*.84];state=P.step(hit,remaining,params);}
+    }else{
+     hit.v[c.axis]*=-.62;
+     const lateral=c.axis===0?2:0;hit.v[lateral]*=.86;
+     state=P.step(hit,remaining,params);
+     state.p[c.axis]=c.value+(state.v[c.axis]>0?1:-1)*1e-6;
+    }
+   }else state=next;
+   if(arrival===null&&state.p[2]<=0){arrival=state.t;contact=state.p;}
+   if(!reason&&state.t>=4-DT/2)reason='timeout';
+   samples.push({...state,f:P.forces(state.v,state.q,params)});
   }
-  return {samples,p:snapshot.params,angles:[snapshot.aim.yaw,snapshot.aim.pitch],dt:DT,end:samples[samples.length-1],reason};
+  return {samples,p:snapshot.params,angles:[snapshot.aim.yaw,snapshot.aim.pitch],dt:DT,end:samples[samples.length-1],arrival,contact,reason};
  }
  return {tick};
 }
