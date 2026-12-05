@@ -430,6 +430,21 @@ const queue=[],worker=new Worker(URL.createObjectURL(new Blob([BallPhysics.worke
 let sessionSeed=crypto.getRandomValues(new Uint32Array(1))[0];
 let pitchIndex=0,running=false,active=null,releaseAt=0,nextAt=0,hits=0,total=0;
 let hand={x:-.10,y:1.32},w,h,focal,lastCost=0;
+const uiStyle=document.createElement('style');
+uiStyle.textContent='#menu article{max-height:min(86dvh,720px);overflow:auto}#menu button,#menu input{min-height:44px}#menu button:focus-visible,#menu input:focus-visible{outline:3px solid #fff1b7;outline-offset:2px}.settings-note{padding:10px 12px;border-left:3px solid #edbd72;background:#102c26;border-radius:4px;font-size:14px}#cfg label{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}#cfg input{grid-column:1/-1}#cfg output{font-variant-numeric:tabular-nums}#cfgBack,#fovReset{min-height:44px}@media(max-width:480px){article{padding:22px!important}article h2{font-size:27px!important;margin-bottom:16px!important}}';
+document.head.append(uiStyle);
+const homeSetupNote=document.createElement('p');
+homeSetupNote.className='settings-note';
+homeSetupNote.textContent='훈련 거리와 투수·포수 특성은 현재 기본값으로 진행됩니다. 환경설정에서 실제 적용되는 시야각을 조절할 수 있습니다.';
+document.getElementById('home').insertBefore(homeSetupNote,button);
+const fovReset=document.createElement('button');
+fovReset.id='fovReset';fovReset.type='button';fovReset.textContent='시야각 기본값 복원 (42°)';
+document.getElementById('cfg').insertBefore(fovReset,document.getElementById('cfgBack'));
+fovReset.onclick=()=>{fov.value='42';fov.dispatchEvent(new Event('input',{bubbles:true}));};
+const configNote=document.createElement('p');
+configNote.className='settings-note';
+configNote.textContent='현재 설정이 게임 시점에 직접 반영됩니다. 플레이 거리와 양쪽 선수 특성은 아직 사용자 설정 기능이 없습니다.';
+document.getElementById('cfg').insertBefore(configNote,fovReset);
 function resize(){w=innerWidth;h=innerHeight;focal=h/(2*Math.tan(Number(fov.value)*Math.PI/360));const d=Math.min(devicePixelRatio,1.5);canvas.width=w*d;canvas.height=h*d;scene.setTransform(d,0,0,d,0,0);gloveLayer.width=canvas.width;gloveLayer.height=canvas.height;front.setTransform(d,0,0,d,0,0)}
 onresize=resize;resize();fov.oninput=()=>{document.querySelector("output").value=fov.value+"°";if(menuState==='play')resize()};
 function schedule(){worker.postMessage({session:sessionSeed,index:pitchIndex++})}

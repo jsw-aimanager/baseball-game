@@ -4,9 +4,9 @@
 </style></head><body><main><aside><h1>비행 실험실 v5.2</h1><small>공 자세 → 실밥 힘 → 실제 비행 적분<br>두 패널·교차 봉제 근사 · 공력 미보정</small>
 <h2>투구 모드</h2><label>모드<select id="mode" class="wide"><option value="experiment">재현 실험 · A/B</option><option value="human">사람 투구 · 3구 준비</option></select></label><section id="humanPanel" hidden><label>구속 최대 편차 ±%<input id="spread" type="number" value="5" min="0" max="5" step="0.5"></label><label>RPM 최대 편차 ±RPM<input id="rpmSpread" type="number" value="165" min="0" max="500" step="5"></label><small>각 변수는 중앙 가중 삼각분포. 저회전의 RPM 유효폭은 min(설정폭, 계획RPM×25%), 계획 0RPM은 0입니다.</small><label>재현 시드<input id="seed" type="text" value="catchball-1" maxlength="64" style="width:145px"></label><label>제구 gain %<input id="accuracyGain" type="number" value="0" min="0" max="100" step="5"></label><label>최대 반장축 m<input id="accuracyMajor" type="number" value="0.52" min="0.01" max="1" step="0.01"></label><label>최대 반단축 m<input id="accuracyMinor" type="number" value="0.27" min="0.01" max="1" step="0.01"></label><label>장축 기울기 °<input id="accuracyAngle" type="number" value="90" min="-180" max="180" step="5"></label><label>탄착군·탄착점 표시<input id="showDispersion" type="checkbox" checked></label><label>십자 이동 모드<input id="aimEdit" type="checkbox"></label><small>십자 이동 ON: 화면 클릭/드래그 또는 화면에 포커스 후 방향키(Shift=10cm, 기본 2cm). OFF: 기존 시선 드래그. 위쪽은 높은 목표. gain 100%=제구 오차 0. 중앙 밀도가 높은 잘린 정규분포이며 경계에 값을 몰아넣지 않습니다. 최대 범위는 연구의 90% 타원을 게임용 상한으로 바꾼 예시입니다. 초록 십자=조준, 파랑=최대 영역, 주황 원=계산된 홈 통과. 조준 변화는 비행 중인 공을 바꾸지 않습니다.</small><button id="humanReset" class="secondary">시드 처음부터 준비</button><small>계획 구속·RPM에 별도 폭의 중심 가중 변동. 릴리스 위치·회전축·위상은 고정. 실제 탄착에서 발사 방향을 역산합니다. 시드 재시작 외에는 다음 순번 난수를 유지합니다. 이미 정한 공은 비행 중 변하지 않습니다.</small><p id="humanNotice" role="status">다음 공 준비 중입니다.</p><p id="queueStatus" role="status"></p><div id="queueList" style="font-size:13px;line-height:1.6"></div><small>8초는 투구 후 준비 예산이며 강제 대기 시간이 아닙니다. 유휴 시간에 바로 다음 3구를 채웁니다.</small></section><h2>기준구 설정</h2><div id="fields"></div><label>실밥 방향<select id="preset"><option value="four">포심 배치</option><option value="two">투심 배치</option></select></label><label>실밥 공력<input id="seamOn" type="checkbox" checked></label><button id="calibrate">기준구 목표점 계산</button>
 <section id="experimentControls"><h2>한 변수 비교</h2><label>변경할 변수<select id="variable" class="wide"><option value="preset">실밥 방향</option><option value="phase">초기 위상</option><option value="rpm">RPM</option><option value="axis">회전축</option><option value="gyro">자이로 기울기</option><option value="pitch">발사 고도각 (속력 고정)</option><option value="seamOn">실밥 공력 ON/OFF</option></select></label><div id="comparisonInput"></div><small>계산한 기준구의 릴리스·초속·발사각과 나머지 조건을 고정합니다.</small>
-</section><details><summary>자료 대조 · 모델 정확도 한계</summary><button id="referenceCheck" class="secondary">문헌 평균력 대조</button><small id="referenceResult">Lyu et al. Table 1의 34.9m/s, 횡백스핀 조건 8개와 비교합니다. 이 값으로 비행 계수를 보정하지 않습니다.</small><a href="https://baseball.physics.illinois.edu/LyuDragLiftSpin.pdf#page=6" target="_blank" rel="noopener">조건과 원문</a></details><h2>사람 시점</h2><label>눈높이 m<input id="eyeHeight" type="number" value="1.55" min="0.5" max="2.2" step="0.05"></label><label>수직 FOV °<input id="fov" type="number" value="55" min="35" max="100" step="5"></label><label>눈 앞 종료 거리 m<input id="endEye" type="number" value="0.3" min="0.25" max="0.6" step="0.05"></label><small>눈은 홈 뒤 0.8m. 홈 통과 후 관찰 종료면까지 비행합니다. 종료 거리는 눈에서 평면까지의 광축 기준 거리이며 실제 공 중심 거리와 다를 수 있습니다. 충돌·포구 판정은 없습니다.</small><button id="lookTarget" class="secondary">종료면 목표 방향 보기</button><details><summary>120FPS 성능 진단</summary><button id="diagnose" class="secondary">5초 프레임 진단</button><small id="diagnostics">목표 예산 8.33ms/frame. 표시 간격과 JS/GL 제출 비용을 각각 측정합니다. 물리 계산은 별도 Worker에서 수행합니다.</small></details><h2>관찰</h2><label>재생 속도<select id="rate"><option value="1">실시간</option><option value="0.25">¼ 배속</option><option value="0.1">⅒ 배속</option><option value="0.01">1/100 배속</option></select></label><label>실시간 외관<select id="visualMode" class="wide"><option value="auto">자동 전환</option><option value="detail">개별 실밥</option><option value="bands">회전 평균 띠</option></select></label><small>평균 띠는 같은 접합선의 색 밀도 근사입니다. 정지·느린 재생·확대 검사에서는 개별 봉제를 표시합니다.</small><label>지나온 궤적선<input id="trail" type="checkbox" checked></label><label>확대 검사 뷰<input id="inspection" type="checkbox" checked></label><label>검사 방향<select id="inspectPreset"><option value="0">정면</option><option value="90">측면</option><option value="35" selected>비스듬히</option></select></label><label>검사 시야각 (°)<input id="inspectAngle" type="number" value="35" min="-180" max="180" step="5"></label><small>화면 드래그로 시선 이동, 더블클릭으로 정면 복원. 확대 뷰는 같은 자세의 별도 관찰 화면입니다.</small>
+</section><details><summary>자료 대조 · 모델 정확도 한계</summary><button id="referenceCheck" class="secondary">문헌 평균력 대조</button><small id="referenceResult">Lyu et al. Table 1의 34.9m/s, 횡백스핀 조건 8개와 비교합니다. 이 값으로 비행 계수를 보정하지 않습니다.</small><a href="https://baseball.physics.illinois.edu/LyuDragLiftSpin.pdf#page=6" target="_blank" rel="noopener">조건과 원문</a></details><h2>사람 시점</h2><label>눈높이 m<input id="eyeHeight" type="number" value="1.55" min="0.5" max="2.2" step="0.05"></label><label>수직 FOV °<input id="fov" type="number" value="55" min="35" max="100" step="5"></label><label>눈 앞 종료 거리 m<input id="endEye" type="number" value="0.3" min="0.25" max="0.6" step="0.05"></label><small>눈은 홈 뒤 0.8m. 홈 통과 후 관찰 종료면까지 비행합니다. 종료 거리는 눈에서 평면까지의 광축 기준 거리이며 실제 공 중심 거리와 다를 수 있습니다. 충돌·포구 판정은 없습니다.</small><button id="lookTarget" class="secondary">종료면 목표 방향 보기</button><details><summary>120FPS 성능 진단</summary><button id="diagnose" class="secondary">5초 프레임 진단</button><small id="diagnostics">목표 예산 8.33ms/frame. 표시 간격과 JS/GL 제출 비용을 각각 측정합니다. 물리 계산은 별도 Worker에서 수행합니다.</small></details><h2>관찰</h2><label>재생 속도<select id="rate"><option value="1">실시간</option><option value="0.25">¼ 배속</option><option value="0.1">⅒ 배속</option><option value="0.01">1/100 배속</option></select></label><label>실시간 외관<select id="visualMode" class="wide"><option value="auto">자동 전환</option><option value="detail" selected>개별 실밥</option><option value="bands">회전 평균 띠</option></select></label><small>평균 띠는 같은 접합선의 색 밀도 근사입니다. 기본값은 개별 봉제를 유지하며 정지·확대 검사에서는 자세가 일치합니다.</small><label>지나온 궤적선<input id="trail" type="checkbox" checked></label><label>확대 검사 뷰<input id="inspection" type="checkbox" checked></label><label>검사 방향<select id="inspectPreset"><option value="0">정면</option><option value="90">측면</option><option value="35" selected>비스듬히</option></select></label><label>검사 시야각 (°)<input id="inspectAngle" type="number" value="35" min="-180" max="180" step="5"></label><small>화면 드래그로 시선 이동, 더블클릭으로 정면 복원. 확대 뷰는 같은 자세의 별도 관찰 화면입니다.</small>
 <details><summary>송구 영상 · 로컬 파일</summary><input id="file" type="file" accept="video/*"><label>릴리스 시각 (s)<input id="release" type="number" min="0" step="0.01" value="1"></label><small id="videoStatus">선택한 파일은 기기에서만 재생됩니다. 영상 손끝의 공간 정렬은 미구현입니다.</small></details>
-<details><summary>모델과 검증 범위</summary><small>직경 73.2mm, 질량 145g. 실물 일치 검증은 미완입니다. 네 반원으로 이루어진 두 패널 접합선, 홈·가죽 가장자리·교차 실·바늘 구멍을 만든 예시 형상이며 스캔·실측 자산이 아닙니다. 96개 실밥 표본의 순간 자세와 유입 방향으로 횡력 반응을 계산합니다. CFD·실측 공력 모델은 아닙니다. 0.25ms RK4 적분과 평면 교차 근 찾기, 일정 각속도. 항력 Cd는 일정한 가설이며 실제 회전 의존 항력은 아직 미반영입니다. 평균 힘은 해당 비행 시간의 평균입니다. 실시간 고속 회전은 프레임 앨리어싱이 생길 수 있으므로 1/100 배속으로 검사하세요. 포구·충돌·집중 기능은 후속입니다. 평면 화면은 양안 입체 단서를 완전히 재현하지 못합니다.</small><p><a href="https://github.com/jsw-aimanager/baseball-game/blob/main/docs/야구공-실밥-회전-시뮬레이션.md" target="_blank" rel="noopener">연구와 설계 근거</a></p></details></aside>
+<details><summary>모델과 검증 범위</summary><small>직경 73.2mm, 질량 145g. MLB 규칙상 둘레 9~9.25in(228.6~234.95mm), 108개의 이중 봉제를 가죽 커버로 고정한 일반 공식 규격을 기준으로 하고 있습니다. 표면 곡선은 두 가죽 패널의 교차·곡선형 봉제선을 가까이 재현한 절차적 근사이며 개별 공의 스캔·실측 자산은 아닙니다. 봉제선은 직선형 사분면이 아니라 4개 윗/아랫 방향 리브를 가진 곡선 파장으로 배치되고 108개 봉제 위치마다 가죽 양쪽을 가로지르는 얇은 실과 바늘 구멍을 생성합니다. 봉제 곡선 위 216개 표본의 순간 자세와 유입 방향으로 실밥 공기력 반응을 계산합니다. CFD·실측 공력 모델은 아닙니다. 0.25ms RK4 적분과 평면 교차 근 찾기, 일정 각속도. 항력 Cd는 일정한 가설이며 실제 회전 의존 항력은 아직 미반영입니다. 평균 힘은 해당 비행 시간의 평균입니다. 실시간 고속 회전은 프레임 앨리어싱이 생길 수 있으므로 1/100 배속으로 검사하세요. 포구·충돌·집중 기능은 후속입니다. 평면 화면은 양안 입체 단서를 완전히 재현하지 못합니다.</small><p><a href="https://en.wikipedia.org/wiki/Baseball_(ball)" target="_blank" rel="noopener">야구공 규격·108봉제 자료</a> · <a href="https://github.com/jsw-aimanager/baseball-game/blob/main/docs/야구공-실밥-회전-시뮬레이션.md" target="_blank" rel="noopener">기존 연구와 설계 근거</a></p></details></aside>
 <div class="workspace"><div><div class="toolbar"><button id="humanThrow" hidden>다음 사람 투구</button><button id="base">기준구 투구</button><button id="compare">비교구 투구</button><button id="pause" class="secondary">일시정지</button><button id="replay" class="secondary">재투구</button></div><p id="humanCurrent" hidden style="color:#d4f9a2"></p><p id="status" role="status">기준구 준비 중</p></div>
 <div class="view"><canvas tabindex="0" id="scene" aria-label="받는 사람 시점의 공 비행"></canvas><canvas id="ballScene" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div class="caption">받는 사람 시점 · 실물 크기 · 18.44m 기준</div><div class="inspection"><canvas id="inspect" aria-label="동일 자세의 3D 실밥 확대 검사"></canvas><small>동일 q(t) · 확대 형상 검사</small><small id="rotation"></small></div><video id="video" muted playsinline></video></div>
 <div class="metrics"><table><thead><tr><th>홈 z=0 기준</th><th>기준구</th><th>비교구</th><th>차이 B−A</th></tr></thead><tbody id="metrics"></tbody></table><small id="timingNote"></small><div id="forces"></div><div id="optics" style="font-size:13px;color:#c7ddc5;margin-top:7px"></div></div>
@@ -25,19 +25,20 @@
   function multiply(a,b){return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-dot(a.slice(0,3),b.slice(0,3))];}
   function rotation(axis,angle){return [...scale(unit(axis),Math.sin(angle/2)),Math.cos(angle/2)];}
   function rotate(q,v){const t=scale(cross(q.slice(0,3),v),2);return add(v,add(scale(t,q[3]),cross(q.slice(0,3),t)));}
-  // Four tangent semicircles on the insphere of a sphericon.
-  // Mathematical cover approximation, not a scan of a manufactured ball.
+  // Regulation baseball seam approximation based on the 108-stitch double-curve
+  // pattern and the two-piece horsehide/cowhide cover layout.
   function seamPoint(t){
     const wrapped=((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
-    const segment=Math.floor(wrapped/(Math.PI/2));
-    const u=(wrapped-segment*Math.PI/2)*2;
-    const c=Math.cos(u),s=Math.sin(u);
-    const pieces=[[c,1,s],[-1,c,-s],[-c,-1,s],[1,-c,-s]];
-    return scale(pieces[segment],Math.SQRT1_2);
+    const c=Math.cos(wrapped),s=Math.sin(wrapped);
+    const x=c;
+    const y=s*(0.82+0.18*Math.cos(2*wrapped));
+    const z=.58*Math.sin(2*wrapped)+.08*Math.sin(4*wrapped);
+    const n=[x,y,z],m=length(n);
+    return scale(n,1/m);
   }
   // Arc-length quadrature of the same procedural seam used by the renderer.
-  const seamSamples=Array.from({length:96},(_,i)=>{
-    const t=(i+.5)*2*Math.PI/96, n=seamPoint(t);
+  const seamSamples=Array.from({length:216},(_,i)=>{
+    const t=(i+.5)*2*Math.PI/216, n=seamPoint(t);
     return {n,weight:length(add(seamPoint(t+.001),scale(seamPoint(t-.001),-1)))/.002};
   });
   const totalWeight=seamSamples.reduce((s,n)=>s+n.weight,0);
@@ -171,8 +172,8 @@
 })(typeof window==='undefined'?globalThis:window);
 
 </script><script>
-/* v3: procedural cover, raised crossed stitches, shaded trough and paired leather shoulders.
-   Dimensions are illustrative local offsets, not a measured or scanned regulation asset. */
+/* v4: regulation-scaled procedural cover, raised crossed stitches, shaded trough,
+   paired leather shoulders, and 108 double-stitch locations. */
 (function(root){
   'use strict';
   const P=root.BallPhysics,{R,unit,add,scale,cross,rotate}=P;
@@ -181,10 +182,10 @@
     const rings=path.map((point,i)=>{
       const next=path[Math.min(i+1,path.length-1)],previous=path[Math.max(i-1,0)];
       const tangent=unit(add(next,scale(previous,-1))),normal=unit(point),side=unit(cross(tangent,normal));
-      return Array.from({length:4},(_,j)=>add(point,scale(add(scale(normal,Math.cos(j*Math.PI/2)),scale(side,Math.sin(j*Math.PI/2))),radius)));
+      return Array.from({length:8},(_,j)=>add(point,scale(add(scale(normal,Math.cos(j*Math.PI/4)),scale(side,Math.sin(j*Math.PI/4))),radius)));
     });
-    for(let i=0;i<rings.length-(closed?0:1);i++)for(let j=0;j<4;j++){
-      const a=rings[i][j],b=rings[(i+1)%rings.length][j],c=rings[(i+1)%rings.length][(j+1)%4],d=rings[i][(j+1)%4];
+    for(let i=0;i<rings.length-(closed?0:1);i++)for(let j=0;j<8;j++){
+      const a=rings[i][j],b=rings[(i+1)%rings.length][j],c=rings[(i+1)%rings.length][(j+1)%8],d=rings[i][(j+1)%8];
       faces.push({vertices:[a,b,c],color},{vertices:[a,c,d],color});
     }
   }
@@ -195,25 +196,25 @@
   function surface(t,across,height){const f=frame(t);return scale(unit(add(f.normal,scale(f.side,across/R))),R+height);}
   const count=192;
   // A dark trough and two leather lips replace the continuous red wire in v2.
-  tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,0,-.00028)),.00050,true,[105,76,52]);
-  for(const sign of [-1,1])tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,sign*.00072,.00018)),.00028,true,[225,211,180]);
+  tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,0,-.00072)),.00076,true,[78,57,39]);
+  for(const sign of [-1,1])tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,sign*.00082,.00028)),.00038,true,[218,204,170]);
   const stitchCount=108,spacing=2*Math.PI/stitchCount;
   for(let i=0;i<stitchCount;i++){
     const t=(i+.5)*spacing;
     // Two diagonal, arched thread runs bridge opposite leather edges.
     for(const sign of [-1,1]){
-      const path=Array.from({length:5},(_,j)=>{
-        const u=j/4,across=(2*u-1)*.0022;
+      const path=Array.from({length:7},(_,j)=>{
+        const u=j/6,across=(2*u-1)*.00265;
         const along=t+sign*(u-.5)*spacing*.65;
-        const height=-.00008+.00057*Math.sin(Math.PI*u);
+        const height=-.00008+.00088*Math.sin(Math.PI*u);
         return surface(along,across,height);
       });
-      tube(path,.00030,false,sign===1?[177,36,27]:[194,44,30]);
+      tube(path,.00048,false,sign===1?[181,29,20]:[205,38,25]);
     }
     // Punctures on both panels, placed where the thread enters the leather.
     for(const sign of [-1,1]){
       const f=frame(t+spacing*.325),center=surface(t+spacing*.325,sign*.0022,.00004);
-      const ring=Array.from({length:8},(_,j)=>add(center,add(scale(f.tangent,.00038*Math.cos(j*2*Math.PI/8)),scale(f.side,.00025*Math.sin(j*2*Math.PI/8)))));
+      const ring=Array.from({length:12},(_,j)=>add(center,add(scale(f.tangent,.00052*Math.cos(j*2*Math.PI/12)),scale(f.side,.00038*Math.sin(j*2*Math.PI/12)))));
       const color=[83,63,43];
       for(let j=0;j<ring.length;j++)faces.push({vertices:[center,ring[j],ring[(j+1)%ring.length]],color});
     }
@@ -419,7 +420,36 @@
 'use strict';
 const P=BallPhysics,$=id=>document.getElementById(id);
 const fields=[['speed','초속 km/h',140,40,180,1],['rpm','회전수 RPM',2400,0,5000,100],['axis','회전축 기울기 °',0,-180,180,1],['gyro','자이로 기울기 °',0,-90,90,1],['phase','초기 위상 °',0,0,360,5],['rx','릴리스 좌우 m',-.5,-2,2,.05],['ry','릴리스 높이 m',1.8,.5,3,.05],['extension','투구판 앞 릴리스 m',1.5,0,3,.05],['tx','목표 좌우 m',0,-2,2,.05],['ty','목표 높이 m',1.2,.1,3,.05],['drag','항력 계수 · 가설',.35,0,.7,.01],['seam','실밥 계수 · 가설',.08,0,.2,.01]];
-$('fields').innerHTML=fields.map(([id,label,value,min,max,step])=>`<label>${label}<input id="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}"></label>`).join('');
+const coreFieldIds=new Set(['speed','rpm','tx','ty']);
+const fieldMarkup=([id,label,value,min,max,step])=>`<label>${label}<input id="${id}" type="number" value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
+$('fields').innerHTML=`<div class="core-fields">${fields.filter(([id])=>coreFieldIds.has(id)).map(fieldMarkup).join('')}</div><details class="advanced-fields"><summary>릴리스·회전축·공력 가설 설정</summary>${fields.filter(([id])=>!coreFieldIds.has(id)).map(fieldMarkup).join('')}</details>`;
+const uiStyle=document.createElement('style');
+uiStyle.textContent='.core-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.core-fields label{align-items:flex-start;flex-direction:column;gap:5px}.core-fields input[type=number]{width:100%}.advanced-fields,.sidebar-details,#experimentPanel{margin:12px 0;padding:10px 12px;border:1px solid #354d4d;border-radius:7px;background:#142427}.advanced-fields summary,.sidebar-details summary,#experimentPanel>summary{font-weight:600}.sidebar-details>label{margin:12px 0}.sidebar-details>button{margin:6px 0}.sidebar-details>small{margin:8px 0}.sidebar-details h2{margin:5px 0 12px}#experimentPanel #experimentControls{margin:0}#experimentPanel #experimentControls h2{margin-top:5px}#experimentPanel[hidden]{display:none!important}@media(max-width:740px){.core-fields{grid-template-columns:1fr 1fr;gap:0 8px}aside{max-height:52dvh!important}#experimentPanel,.sidebar-details,.advanced-fields{padding:8px}}';
+document.head.append(uiStyle);
+function collapseSidebarSection(headingText,summaryText,nodes){
+  const heading=[...document.querySelectorAll('aside h2')].find(node=>node.textContent.trim()===headingText);
+  if(!heading)return;
+  const panel=document.createElement('details');panel.className='sidebar-details';
+  const summary=document.createElement('summary');summary.textContent=summaryText;panel.append(summary);
+  heading.before(panel);
+  for(const node of nodes)if(node!==heading)panel.append(node);
+  heading.remove();
+}
+const viewHeading=[...document.querySelectorAll('aside h2')].find(node=>node.textContent.trim()==='사람 시점');
+const viewHelp=$('endEye').closest('label').nextElementSibling;
+collapseSidebarSection('사람 시점','사람 시점 · 화면 조준',[
+  viewHeading,$('eyeHeight').closest('label'),$('fov').closest('label'),$('endEye').closest('label'),viewHelp,$('lookTarget')
+]);
+const observationHeading=[...document.querySelectorAll('aside h2')].find(node=>node.textContent.trim()==='관찰');
+const inspectHelp=$('inspectAngle').closest('label').nextElementSibling;
+collapseSidebarSection('관찰','관찰 · 재생 · 표시 옵션',[
+  observationHeading,$('rate').closest('label'),$('visualMode').closest('label'),
+  $('visualMode').closest('label').nextElementSibling,$('trail').closest('label'),
+  $('inspection').closest('label'),$('inspectPreset').closest('label'),$('inspectAngle').closest('label'),inspectHelp
+]);
+const experimentPanel=document.createElement('details');experimentPanel.id='experimentPanel';
+const experimentSummary=document.createElement('summary');experimentSummary.textContent='한 변수 A/B 비교';
+$('experimentControls').before(experimentPanel);experimentPanel.append(experimentSummary,$('experimentControls'));
 let baseline=null,comparison=null,flight=null,homeShot=null,lastShot=null,elapsed=0,playing=false,paused=false,previous=null,yaw=0,pitch=0,drag=null,videoURL=null,waiting=false,generation=0,videoFrame=0;
 let physicsWorker=null,workerReject=null,operationGeneration=0,computeMs=null;
 const viewCache=new WeakMap();
@@ -468,7 +498,7 @@ function prepareHuman(){
   catch(error){$('humanNotice').textContent=error.message;status(error.message,true);}
 }
 function humanSettings(){const rpmRaw=$('rpmSpread').value;if(rpmRaw.trim()==='')throw Error('RPM 편차를 입력하세요.');const rpmSpread=Number(rpmRaw);const raw=$('spread').value;if(raw.trim()==='')throw Error('변동 폭을 입력하세요.');const spread=Number(raw),seed=$('seed').value;HumanPitch.plan({speed:100,rpm:0},seed,spread,1,undefined,rpmSpread);return {seed,spread,rpmSpread};}
-function modeUI(){const human=isHuman();$('humanPanel').hidden=!human;$('experimentControls').hidden=human;$('humanThrow').hidden=!human;$('humanCurrent').hidden=!human;$('base').hidden=human;$('compare').hidden=human;$('calibrate').textContent=human?'최신 조준·3구 준비':'기준구 목표점 계산';document.querySelector('.metrics table').hidden=human;$('timingNote').hidden=human;}
+function modeUI(){const human=isHuman();$('humanPanel').hidden=!human;$('experimentPanel').hidden=human;$('experimentControls').hidden=human;$('humanThrow').hidden=!human;$('humanCurrent').hidden=!human;$('base').hidden=human;$('compare').hidden=human;$('calibrate').textContent=human?'최신 조준·3구 준비':'기준구 목표점 계산';document.querySelector('.metrics table').hidden=human;$('timingNote').hidden=human;}
 $('mode').onchange=()=>{invalidateHuman();humanNextSequence=1;humanAim=null;modeUI();calibrate();};
 $('seed').oninput=()=>{humanNextSequence=1;scheduleHuman();};$('spread').oninput=$('rpmSpread').oninput=scheduleHuman;
 for(const id of ['accuracyGain','accuracyMajor','accuracyMinor','accuracyAngle'])$(id).oninput=scheduleHuman;

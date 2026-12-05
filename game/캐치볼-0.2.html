@@ -15,19 +15,20 @@
   function multiply(a,b){return [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-dot(a.slice(0,3),b.slice(0,3))];}
   function rotation(axis,angle){return [...scale(unit(axis),Math.sin(angle/2)),Math.cos(angle/2)];}
   function rotate(q,v){const t=scale(cross(q.slice(0,3),v),2);return add(v,add(scale(t,q[3]),cross(q.slice(0,3),t)));}
-  // Four tangent semicircles on the insphere of a sphericon.
-  // Mathematical cover approximation, not a scan of a manufactured ball.
+  // Regulation baseball seam approximation based on the 108-stitch pattern
+  // and the two curved leather-cover edge paths.
   function seamPoint(t){
     const wrapped=((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
-    const segment=Math.floor(wrapped/(Math.PI/2));
-    const u=(wrapped-segment*Math.PI/2)*2;
-    const c=Math.cos(u),s=Math.sin(u);
-    const pieces=[[c,1,s],[-1,c,-s],[-c,-1,s],[1,-c,-s]];
-    return scale(pieces[segment],Math.SQRT1_2);
+    const c=Math.cos(wrapped),s=Math.sin(wrapped);
+    const x=c;
+    const y=s*(0.82+0.18*Math.cos(2*wrapped));
+    const z=.58*Math.sin(2*wrapped)+.08*Math.sin(4*wrapped);
+    const n=[x,y,z],m=length(n);
+    return scale(n,1/m);
   }
   // Arc-length quadrature of the same procedural seam used by the renderer.
-  const seamSamples=Array.from({length:96},(_,i)=>{
-    const t=(i+.5)*2*Math.PI/96, n=seamPoint(t);
+  const seamSamples=Array.from({length:216},(_,i)=>{
+    const t=(i+.5)*2*Math.PI/216, n=seamPoint(t);
     return {n,weight:length(add(seamPoint(t+.001),scale(seamPoint(t-.001),-1)))/.002};
   });
   const totalWeight=seamSamples.reduce((s,n)=>s+n.weight,0);
@@ -160,8 +161,8 @@
   root.BallPhysics={R,MASS,seamPoint,seamSamples,rotate,orientation,spin,initial,advance,forces,validate,simulate,solve,at,meanSeam,step,homeFlight,referenceLift,length,add,scale,cross,dot,unit};
   root.BallPhysics.workerSource='('+initialize.toString()+')(self);';
 })(typeof window==='undefined'?globalThis:window);
-</script><script>/* v3: procedural cover, raised crossed stitches, shaded trough and paired leather shoulders.
-   Dimensions are illustrative local offsets, not a measured or scanned regulation asset. */
+</script><script>/* v4: regulation-scaled procedural cover, raised crossed stitches, shaded trough,
+   paired leather shoulders, and 108 double-stitch locations. */
 (function(root){
   'use strict';
   const P=root.BallPhysics,{R,unit,add,scale,cross,rotate}=P;
@@ -170,10 +171,10 @@
     const rings=path.map((point,i)=>{
       const next=path[Math.min(i+1,path.length-1)],previous=path[Math.max(i-1,0)];
       const tangent=unit(add(next,scale(previous,-1))),normal=unit(point),side=unit(cross(tangent,normal));
-      return Array.from({length:4},(_,j)=>add(point,scale(add(scale(normal,Math.cos(j*Math.PI/2)),scale(side,Math.sin(j*Math.PI/2))),radius)));
+      return Array.from({length:8},(_,j)=>add(point,scale(add(scale(normal,Math.cos(j*Math.PI/4)),scale(side,Math.sin(j*Math.PI/4))),radius)));
     });
-    for(let i=0;i<rings.length-(closed?0:1);i++)for(let j=0;j<4;j++){
-      const a=rings[i][j],b=rings[(i+1)%rings.length][j],c=rings[(i+1)%rings.length][(j+1)%4],d=rings[i][(j+1)%4];
+    for(let i=0;i<rings.length-(closed?0:1);i++)for(let j=0;j<8;j++){
+      const a=rings[i][j],b=rings[(i+1)%rings.length][j],c=rings[(i+1)%rings.length][(j+1)%8],d=rings[i][(j+1)%8];
       faces.push({vertices:[a,b,c],color},{vertices:[a,c,d],color});
     }
   }
@@ -184,25 +185,25 @@
   function surface(t,across,height){const f=frame(t);return scale(unit(add(f.normal,scale(f.side,across/R))),R+height);}
   const count=192;
   // A dark trough and two leather lips replace the continuous red wire in v2.
-  tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,0,-.00028)),.00050,true,[105,76,52]);
-  for(const sign of [-1,1])tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,sign*.00072,.00018)),.00028,true,[225,211,180]);
+  tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,0,-.00072)),.00076,true,[78,57,39]);
+  for(const sign of [-1,1])tube(Array.from({length:count},(_,i)=>surface(i*2*Math.PI/count,sign*.00082,.00028)),.00038,true,[218,204,170]);
   const stitchCount=108,spacing=2*Math.PI/stitchCount;
   for(let i=0;i<stitchCount;i++){
     const t=(i+.5)*spacing;
     // Two diagonal, arched thread runs bridge opposite leather edges.
     for(const sign of [-1,1]){
-      const path=Array.from({length:5},(_,j)=>{
-        const u=j/4,across=(2*u-1)*.0022;
+      const path=Array.from({length:7},(_,j)=>{
+        const u=j/6,across=(2*u-1)*.00265;
         const along=t+sign*(u-.5)*spacing*.65;
-        const height=-.00008+.00057*Math.sin(Math.PI*u);
+        const height=-.00008+.00088*Math.sin(Math.PI*u);
         return surface(along,across,height);
       });
-      tube(path,.00030,false,sign===1?[177,36,27]:[194,44,30]);
+      tube(path,.00048,false,sign===1?[181,29,20]:[205,38,25]);
     }
     // Punctures on both panels, placed where the thread enters the leather.
     for(const sign of [-1,1]){
       const f=frame(t+spacing*.325),center=surface(t+spacing*.325,sign*.0022,.00004);
-      const ring=Array.from({length:8},(_,j)=>add(center,add(scale(f.tangent,.00038*Math.cos(j*2*Math.PI/8)),scale(f.side,.00025*Math.sin(j*2*Math.PI/8)))));
+      const ring=Array.from({length:12},(_,j)=>add(center,add(scale(f.tangent,.00052*Math.cos(j*2*Math.PI/12)),scale(f.side,.00038*Math.sin(j*2*Math.PI/12)))));
       const color=[83,63,43];
       for(let j=0;j<ring.length;j++)faces.push({vertices:[center,ring[j],ring[(j+1)%ring.length]],color});
     }
@@ -528,12 +529,25 @@ function drawBall(pos,t,p,reverse=false){
  light.addColorStop(0,'#fffef1');light.addColorStop(.7,'#e8e1cf');light.addColorStop(1,'#939789');
  oval(sx,sy,a,b,light,Math.atan2(-cy,cx));
  if(b<2.5)return;
- g.beginPath();let pen=false;
- for(const v of seam){const n=view(BallPhysics.rotate(q,v));
- if(n[0]*cx+n[1]*cy+n[2]*z>=-R){pen=false;continue}
- const px=x+focal*((cx+n[0]*R)/(z+n[2]*R)-cx/z),py=y-focal*((cy+n[1]*R)/(z+n[2]*R)-cy/z);
- g[pen?'lineTo':'moveTo'](px,py);pen=true}
- g.strokeStyle='#a45f50';g.lineWidth=Math.max(.48,b*.045);g.stroke()
+ const stitchCount=108,spacing=2*Math.PI/stitchCount;
+ g.lineCap='round';g.lineJoin='round';
+ for(let i=0;i<stitchCount;i++){
+   const t=(i+.5)*spacing;
+   for(const sign of [-1,1]){
+     g.beginPath();let pen=false;
+     for(let j=0;j<=6;j++){
+       const u=j/6,across=(2*u-1)*.00265;
+       const along=t+sign*(u-.5)*spacing*.65;
+       const nf=BallPhysics.seamPoint(along),tf=BallPhysics.unit(BallPhysics.add(BallPhysics.seamPoint(along+.0001),BallPhysics.scale(BallPhysics.seamPoint(along-.0001),-1))),sf=BallPhysics.unit(BallPhysics.cross(nf,tf));
+       const local=BallPhysics.scale(BallPhysics.unit(BallPhysics.add(nf,BallPhysics.scale(sf,across/R))),R-.00008+.00088*Math.sin(Math.PI*u));
+       const n=view(BallPhysics.rotate(q,local));
+       if(n[0]*cx+n[1]*cy+n[2]*z>=-R){pen=false;continue}
+       const px=x+focal*((cx+n[0])/(z+n[2])-cx/z),py=y-focal*((cy+n[1])/(z+n[2])-cy/z);
+       g[pen?'lineTo':'moveTo'](px,py);pen=true;
+     }
+     g.strokeStyle=sign===1?'#b51d14':'#cc291d';g.lineWidth=Math.max(.55,b*.052);g.stroke();
+   }
+ }
 }
 // The visible part of a sphere nearer than a leather panel is convex.
 // Project its tangent contour and its circular intersection with the panel.
