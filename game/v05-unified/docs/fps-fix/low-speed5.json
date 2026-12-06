@@ -1,0 +1,50 @@
+[
+  {
+    "speed": 40,
+    "z": -5,
+    "actual": 36.26907996081581,
+    "finite": true
+  },
+  {
+    "speed": 40,
+    "z": 5,
+    "actual": 36.26907996081581,
+    "finite": true
+  },
+  {
+    "speed": 40,
+    "z": 9,
+    "actual": 36.26907996081581,
+    "finite": true
+  },
+  {
+    "speed": 40,
+    "z": 30,
+    "actual": 36.26907996081581,
+    "finite": true
+  },
+  {
+    "speed": 180,
+    "z": -5,
+    "actual": 163.21085982367114,
+    "finite": true
+  },
+  {
+    "speed": 180,
+    "z": 5,
+    "actual": 163.21085982367114,
+    "finite": true
+  },
+  {
+    "speed": 180,
+    "z": 9,
+    "actual": 163.21085982367114,
+    "finite": true
+  },
+  {
+    "speed": 180,
+    "z": 30,
+    "actual": 163.21085982367114,
+    "finite": true
+  }
+]

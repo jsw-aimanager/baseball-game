@@ -1,0 +1,54 @@
+{
+  "snapshots": {
+    "player": {
+      "speed": 69.23076922999999,
+      "rpm": 1800,
+      "axis": 35,
+      "gyro": 25,
+      "phase": 80,
+      "preset": "two",
+      "skill": 0.6,
+      "error": 3,
+      "drag": 0.34,
+      "seam": 0.07,
+      "seamOn": true,
+      "useOLB3": true,
+      "seamExperiment": false,
+      "seed": 20261206,
+      "sequence": 2,
+      "yawError": 0.14229937288910152,
+      "pitchError": 0.6302213665097953,
+      "wind": [
+        0,
+        0,
+        0
+      ]
+    },
+    "partner": {
+      "speed": 100,
+      "rpm": 1800,
+      "axis": 35,
+      "gyro": 25,
+      "phase": 80,
+      "preset": "two",
+      "skill": 0.6,
+      "error": 3,
+      "drag": 0.34,
+      "seam": 0.07,
+      "seamOn": true,
+      "useOLB3": true,
+      "seamExperiment": false,
+      "seed": 20261206,
+      "sequence": 3,
+      "yawError": 0.19469328448176387,
+      "pitchError": 0.40591514278203256,
+      "wind": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "reproducible": true,
+  "errors": []
+}

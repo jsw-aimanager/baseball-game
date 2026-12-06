@@ -1,0 +1,70 @@
+{
+  "inputAngle": {
+    "cameraYaw": 0.159,
+    "cameraLookTarget": 0.45,
+    "under": "<canvas tabindex=\"-1\" style=\"position:fixed;inset:0;z-index:0\" width=\"960\" height=\"640\"></canvas>"
+  },
+  "receive": {
+    "stage": "transfer",
+    "clock": 3187.2000000001863,
+    "feet": {
+      "x": 0,
+      "z": 0
+    },
+    "pose": {
+      "armSpeed": 0.20094043109191478,
+      "x": 0.16120790520608674,
+      "y": 1.0582820615117687,
+      "z": 0.06658779075876696,
+      "body": 0,
+      "roll": 0.5878904503960504,
+      "normal": [
+        -0.03767435991091961,
+        0.2244725652077786,
+        0.9737518729503641
+      ],
+      "open": 0.9054174989973021,
+      "scooping": false,
+      "look": 0
+    },
+    "settings": {
+      "player": {
+        "speed": 100,
+        "rpm": 1080,
+        "axis": 7,
+        "gyro": 10,
+        "phase": 180,
+        "rx": -0.28,
+        "ry": 1.72,
+        "extension": 1.25,
+        "drag": 0.34,
+        "seam": 0.07,
+        "preset": "four"
+      },
+      "partner": {
+        "speed": 64.8,
+        "rpm": 1080,
+        "axis": 7,
+        "gyro": 10,
+        "phase": 180,
+        "rx": -0.28,
+        "ry": 1.72,
+        "extension": 1.25,
+        "drag": 0.34,
+        "seam": 0.07,
+        "preset": "four"
+      }
+    },
+    "seed": 12345,
+    "loose": null
+  },
+  "return": {
+    "stage": "receive",
+    "partnerCaught": false,
+    "returnResolved": false,
+    "tries": 1,
+    "returns": 1
+  },
+  "trace": [],
+  "errors": []
+}

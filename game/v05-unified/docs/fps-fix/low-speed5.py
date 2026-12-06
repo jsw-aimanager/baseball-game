@@ -1,0 +1,5 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']);page=b.new_page(offline=True);page.set_content(Path('/workspace/baseball-game/game/캐치볼-0.5-FPS시점수정.html').read_text());page.wait_for_function('window.Unified');out=page.evaluate('''()=>{let rows=[];for(const speed of [40,180])for(const z of [-5,5,9,30]){const p=pitchConditions(12345,0,false,true,{speed,rpm:1080,axis:7,gyro:10,phase:180,rx:-.28,ry:1.72,extension:1.25,drag:.34,seam:.07,distance:17.2});p.targetZ=z;p.aimTarget=[0,1.4,z];try{const f=prepare(p);rows.push({speed,z,actual:p.speed,finite:[...f.xyz].every(Number.isFinite)})}catch(e){rows.push({speed,z,error:e.message})}}return rows}''');assert all('error' not in r and r['finite'] for r in out),out;print(out);Path('/workspace/scratch/low-speed5.json').write_text(json.dumps(out,indent=2));b.close()

@@ -1,0 +1,5 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']);ctx=b.new_context(viewport={'width':960,'height':640},record_video_dir='/workspace/scratch/legacy-adapter-live');page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto('http://localhost:3002/game/v05-legacy-adapter/');page.wait_for_function('window.Legacy3DProbe');page.click('#startBtn');page.mouse.move(480,320);page.mouse.move(500,330);page.keyboard.down('a');page.wait_for_timeout(200);page.keyboard.up('a');page.keyboard.press('Shift');page.keyboard.press('Space');page.wait_for_timeout(1500);page.screenshot(path='/workspace/scratch/legacy-adapter-live.png');page.keyboard.press('Escape');out=page.evaluate('Legacy3DProbe.snapshot');out['errors']=errors;Path('/workspace/scratch/legacy-adapter-live.json').write_text(json.dumps(out,indent=2));print(out);ctx.close();b.close()
