@@ -1,0 +1,80 @@
+{
+  "entry": "00-절대지침.md",
+  "renderer": "markdown-it-py 4.3.0 commonmark+table, temporary HTML",
+  "scope": "document entry/navigation only; not game playback",
+  "pages": [
+    {
+      "id": "01",
+      "h1": "01. 공력과 공 모델",
+      "bodyCharacters": 4409,
+      "tables": 2
+    },
+    {
+      "id": "02",
+      "h1": "02. 사람 모션과 디자인",
+      "bodyCharacters": 6442,
+      "tables": 1
+    },
+    {
+      "id": "03",
+      "h1": "03. AI와 공 회수",
+      "bodyCharacters": 4241,
+      "tables": 0
+    },
+    {
+      "id": "04",
+      "h1": "04. 1인칭과 입력",
+      "bodyCharacters": 4396,
+      "tables": 0
+    },
+    {
+      "id": "05",
+      "h1": "05. 글러브",
+      "bodyCharacters": 3298,
+      "tables": 0
+    },
+    {
+      "id": "06",
+      "h1": "06. 총괄 기술 디렉션",
+      "bodyCharacters": 3801,
+      "tables": 2
+    },
+    {
+      "id": "07",
+      "h1": "07. 사실적 그래픽",
+      "bodyCharacters": 3473,
+      "tables": 0
+    },
+    {
+      "id": "08",
+      "h1": "08. 엔진과 검증",
+      "bodyCharacters": 6343,
+      "tables": 2
+    },
+    {
+      "id": "09",
+      "h1": "09. 공통 계약과 통합 인수",
+      "bodyCharacters": 12533,
+      "tables": 5
+    },
+    {
+      "id": "10",
+      "h1": "10. 상세 모션 사전",
+      "bodyCharacters": 16893,
+      "tables": 7
+    },
+    {
+      "id": "11",
+      "h1": "11. 외부 모션·라이브러리·에셋 도입 매트릭스",
+      "bodyCharacters": 4464,
+      "tables": 1
+    },
+    {
+      "id": "12",
+      "h1": "12. 인터뷰 결정과 사이클 검증 — v2",
+      "bodyCharacters": 3875,
+      "tables": 2
+    }
+  ],
+  "errors": []
+}

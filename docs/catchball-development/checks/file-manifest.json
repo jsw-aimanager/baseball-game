@@ -1,0 +1,91 @@
+{
+  "baselineSHA": "953ed9193511ad426e89c57aa8bf0d1865a38f7f",
+  "scope": "docs-only",
+  "entries": {
+    "00-절대지침.md": {
+      "sha256": "0e5e9bc94cf5fe93083afc3982617300bb07e99cd72701165af841c49565aef6",
+      "bytes": 15070
+    },
+    "01-공력과공모델.md": {
+      "sha256": "08e44c52b6e42656a4420aeea7fff9fa59b9691018bc9645f4218c062970b68b",
+      "bytes": 10505
+    },
+    "02-사람모션과디자인.md": {
+      "sha256": "b7d22b1d992f14c8c8c243e1168a6057952cb72387076da8c3ea36234f44e6d6",
+      "bytes": 15129
+    },
+    "03-AI와회수.md": {
+      "sha256": "1c706ed24143c6ba94aaca60a7b246f27e64eba72face25fa50ac29ca74abd89",
+      "bytes": 9577
+    },
+    "04-1인칭과입력.md": {
+      "sha256": "0e80c9612be6a03f36114e8ec2086708679082aa39cbdd93ae11fac3337ac7b4",
+      "bytes": 9375
+    },
+    "05-글러브.md": {
+      "sha256": "3e3e77bb5d5e577855a56b5aadf4ac52eef5bcbfd292d464037628841929aa49",
+      "bytes": 7783
+    },
+    "06-총괄기술디렉션.md": {
+      "sha256": "4aa45d03808ec2e4c93a095ffc6ada61d5baa40b22af164623deac7438cbd0e9",
+      "bytes": 9390
+    },
+    "07-사실적그래픽.md": {
+      "sha256": "c8c16b46791f3a7e297c64e25cf4504a07d7d9b47ce08d26853a61314c36322b",
+      "bytes": 7729
+    },
+    "08-엔진과검증.md": {
+      "sha256": "1809b6546d72e37aa1fd5ac09a67294c8d2c5b9d2f3026621d73e4f2865a6a79",
+      "bytes": 13134
+    },
+    "09-공통계약과통합인수.md": {
+      "sha256": "4d22195c08204cf6abaee3e4a848bf1e41f5684af23066bf5eb16c9556f81e5b",
+      "bytes": 24823
+    },
+    "10-상세모션사전.md": {
+      "sha256": "b7c420d17bbda4ad6e9248f5b71b9e95c018f37b45343c42f7ac62a2ab2ab433",
+      "bytes": 35484
+    },
+    "11-외부모션과라이브러리도입.md": {
+      "sha256": "e906ebe2627b58a9b565c4dc68a21249a4b3d64b0f5847483c319867401ec5da",
+      "bytes": 10424
+    },
+    "12-인터뷰결정과사이클검증.md": {
+      "sha256": "6ffa4e3e407332aef0d8e43aca511983003d31e097b98fde32fb92055b5f1576",
+      "bytes": 8675
+    },
+    "checks/browser-entry.json": {
+      "sha256": "64f1597fd9e889009c6c7df23caa1caef53eac3bba82fd37356b16b0457bdbb1",
+      "bytes": 1691
+    },
+    "checks/browser-entry.py": {
+      "sha256": "a66f5b22af636857655e3b7c2c03b76b9a94256b2d9946907c9737e98fba602c",
+      "bytes": 2861
+    },
+    "checks/motion-backlog.json": {
+      "sha256": "0b13c1b9585d3794db9549c26310ac252b52d205666350e97b12db3025117ac0",
+      "bytes": 5017
+    },
+    "checks/sources.json": {
+      "sha256": "4b9fc79ab1b731a4e702ac014b755e9f6011cc2716aaabf17901991f45d1fc09",
+      "bytes": 16752
+    },
+    "checks/timing-reproduction.json": {
+      "sha256": "f7cd165e0a23ac04e0f5bc8b96c8c81a265640c38f7506ee0fb9ed5644b0feba",
+      "bytes": 1763
+    },
+    "checks/timing-reproduction.py": {
+      "sha256": "ea1eadbb7f4a88e02dd3c6ac07ce2876e06e251be4c56f45ee9cd7eec1d29f18",
+      "bytes": 1222
+    },
+    "checks/validate.py": {
+      "sha256": "90b69991df3fb67f0e2be9006f04cddbc08fa50214bc24c4d6e7b4523d64f2c2",
+      "bytes": 4666
+    },
+    "checks/validation.json": {
+      "sha256": "1a8b913e0fd4c8c9b533a530c93e2f8795255ddba74403811c98acdc069e3ade",
+      "bytes": 1865
+    }
+  },
+  "selfExcluded": true
+}

@@ -1,0 +1,328 @@
+{
+  "sources": [
+    {
+      "url": "https://baseball.physics.illinois.edu/AJPFeb08.pdf",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "paper text including abstract and model/measurement scope"
+    },
+    {
+      "url": "https://baseball.physics.illinois.edu/oblique.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://digitalcommons.usu.edu/etd/7903/",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/3d_rendering_limitations.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_using_navigationagents.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationOverview.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://doi.org/10.1177/1754337120961609",
+      "accessDate": "2026-12-06",
+      "status": "opened: publisher abstract",
+      "depth": "restricted full text; no coefficient extraction"
+    },
+    {
+      "url": "https://gafferongames.com/post/fix_your_timestep/",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_020_Skins.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s44245-025-00111-9",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "article text/abstract and model scope; no independent numerical reproduction"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8137765/",
+      "accessDate": "2026-12-06",
+      "status": "direct open returned browser challenge; public article text returned by search tool inspected",
+      "depth": "biomechanics/long-toss sections; no source video frames/measurement dataset"
+    },
+    {
+      "url": "https://threejs.org/docs/pages/AnimationMixer.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://threejs.org/docs/pages/Texture.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://www.khronos.org/gltf/pbr",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://www.khronos.org/ktx/",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://www.ubisoft.com/en-us/studio/laforge/news/6xXL85Q3bF2vEj76xmnmIu/introducing-learned-motion-matching",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/2026-a2000-classics-series-1786-115-infield-baseball-glove-wbw102637",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/spring-2026-a2000-1786-115-infield-baseball-glove-wbw102657",
+      "accessDate": "2026-12-06",
+      "status": "open failed",
+      "depth": "specified SKU not verified; alternate official 1786 page inspected"
+    },
+    {
+      "url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+      "accessDate": "2026-12-06",
+      "status": "opened: relevant text/official overview inspected",
+      "depth": "relevant sections; not complete API/product validation"
+    },
+    {
+      "url": "https://ambientcg.com/faq",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://ffmpeg.org/legal.html",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://gdconf.com/article/learn-the-secrets-of-red-dead-redemption-2-s-player-locomotion-at-gdc/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/dimforge/rapier/blob/master/LICENSE",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/master/LICENSE",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/mrdoob/three.js/blob/r170/LICENSE",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/numpy/numpy/blob/main/LICENSE.txt",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/pmndrs/react-three-rapier/blob/main/LICENSE",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://github.com/scipy/scipy/blob/main/LICENSE.txt",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://mocap.cs.cmu.edu/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://old.keepplayingbaseball.org/the-right-way-to-play-catch-4/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://polyhaven.com/license",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21212502/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://quaternius.com/packs/universalbasecharacters.html",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://threejs.org/docs/pages/module-SkeletonUtils",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.blender.org/about/license/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.mlb.com/dodgers/video/machado-s-slick-barehanded-play-c2457425383",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.mlb.com/video/inside-the-game-perry-hill",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.rapier.rs/docs/",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.rockstargames.com/kr/videos/1ook234t",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    },
+    {
+      "url": "https://www.rockstargames.com/videos?type=game",
+      "accessDate": "2026-12-07",
+      "status": "See 11 matrix: direct official/license overview or explicitly marked inaccessible/parent-supplied reference",
+      "depth": "No source asset downloaded; no video-frame observation claimed; package-specific rights remain gated"
+    }
+  ],
+  "additionalInaccessibleAttempts": [
+    "Blender IK manual URLs",
+    "NASA Pomeroy PDF URL"
+  ],
+  "assetPolicy": "Reference only; no third-party image/model/motion/video was copied. Source text is paraphrased with links.",
+  "existingLibraryGuideline": {
+    "id": "libfile_0ce21ca6d2e0819198cc7b15b1b684b2",
+    "version": 1,
+    "bytes": 34051,
+    "readStatus": "188 lines returned, has_more false"
+  },
+  "revision": "v2 interview; no dependencies installed"
+}

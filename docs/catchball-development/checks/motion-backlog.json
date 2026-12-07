@@ -1,0 +1,287 @@
+{
+  "handedness": "right_glove_left_throw",
+  "mirrorPolicy": "body/motion mirror plus independently verified dominance asymmetry",
+  "scope": "planning only; no implementation claimed",
+  "items": [
+    {
+      "id": "RDY-01",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-TL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-TR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-SL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-SR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-CL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "MOV-CR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "TRK-UP",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "TRK-SL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "TRK-SR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-LH",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-CH",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-RH",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-LM",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-CM",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-RM",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-LL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-CL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-RL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-IMPACT",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "CAT-HOLD",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "XTR-01",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "AVD-01",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "JMP-2",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "JMP-1",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "JMP-LAND",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-L",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-R",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-F",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-LAND",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-ROLL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-PROTECT",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-FAIL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DIV-GETUP",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-W",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-S",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-P",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-MF",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-MB",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-ML",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "THR-MR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-READY",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-FIRST",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-FR",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-FH",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-BH",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-CHG",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "DEF-DROP",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "BNC-LONG",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "BNC-BETWEEN",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "SCP-PRE",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "SCP-SHORT",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "PKP-ROLL",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "PKP-REST",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "PKP-BARE-REST",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "FLD-BARE-SLOW",
+      "status": "planned",
+      "evidence": null
+    }
+  ]
+}

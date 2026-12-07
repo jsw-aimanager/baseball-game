@@ -1,0 +1,48 @@
+{
+  "kind": "code-arithmetic-only",
+  "source": "game/v05-unified/view.js:65 at 953ed91",
+  "runtimeOrDeviceMeasurement": false,
+  "results": {
+    "60Hz": {
+      "inputSeconds": 10.0,
+      "currentSimulatedSeconds": 9.599999999999875,
+      "currentLostSeconds": 0.4000000000001247,
+      "clampDiscardSeconds": 0.0,
+      "proposedAccumulatorSimulatedSeconds": 10.000000000000009,
+      "proposedRemainderSeconds": 0.0
+    },
+    "120Hz": {
+      "inputSeconds": 10.0,
+      "currentSimulatedSeconds": 9.599999999999875,
+      "currentLostSeconds": 0.4000000000001247,
+      "clampDiscardSeconds": 0.0,
+      "proposedAccumulatorSimulatedSeconds": 10.000000000000009,
+      "proposedRemainderSeconds": -3.469446951953614e-16
+    },
+    "144Hz": {
+      "inputSeconds": 10.0,
+      "currentSimulatedSeconds": 8.639999999999555,
+      "currentLostSeconds": 1.3600000000004453,
+      "clampDiscardSeconds": 0.0,
+      "proposedAccumulatorSimulatedSeconds": 10.000000000000009,
+      "proposedRemainderSeconds": -7.632783294297951e-16
+    },
+    "jitter": {
+      "inputSeconds": 9.0,
+      "currentSimulatedSeconds": 8.399999999999475,
+      "currentLostSeconds": 0.6000000000005254,
+      "clampDiscardSeconds": 0.0,
+      "proposedAccumulatorSimulatedSeconds": 8.999999999999675,
+      "proposedRemainderSeconds": 0.0
+    },
+    "spikes": {
+      "inputSeconds": 2.35,
+      "currentSimulatedSeconds": 2.019999999999999,
+      "currentLostSeconds": 0.33000000000000096,
+      "clampDiscardSeconds": 0.15,
+      "proposedAccumulatorSimulatedSeconds": 2.349999999999963,
+      "proposedRemainderSeconds": -3.95516952522712e-16
+    }
+  },
+  "note": "Accumulator comparison is a pure model, not implemented game code. No backlog processing budget is simulated."
+}
