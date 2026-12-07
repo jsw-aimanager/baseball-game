@@ -1,0 +1,103 @@
+{
+  "html_sha256": "6704c692931e022bd37d6a81a115f8a435bc948ff61c8db7d4bf2be7facb2c8b",
+  "entry": "exact standalone bytes via set_content, offline Chromium/SwiftShader",
+  "start": {
+    "id": 1,
+    "owner": "partner",
+    "phase": "held",
+    "attachment": "glove",
+    "p": [
+      -0.03500297046557163,
+      1.4515865623385247,
+      -16.70342543078296
+    ],
+    "v": [
+      0,
+      0,
+      0
+    ],
+    "w": [
+      0,
+      0,
+      0
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "ticks": 366,
+    "sim": 732,
+    "accumulator": 0.0012999999999995099,
+    "stage": "receive",
+    "view": {
+      "yaw": 0,
+      "pitch": 0,
+      "bodyYaw": 0
+    },
+    "feet": {
+      "x": 0,
+      "z": 0
+    },
+    "jobs": 0,
+    "locked": true,
+    "returns": 0,
+    "actions": {
+      "player": null,
+      "partner": null
+    }
+  },
+  "resume": {
+    "id": 1,
+    "owner": "partner",
+    "phase": "held",
+    "attachment": "glove",
+    "p": [
+      -0.03500297046557163,
+      1.4515865623385247,
+      -16.70342543078296
+    ],
+    "v": [
+      0,
+      0,
+      0
+    ],
+    "w": [
+      0,
+      0,
+      0
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "ticks": 366,
+    "sim": 732,
+    "accumulator": 0.0012999999999995099,
+    "stage": "receive",
+    "view": {
+      "yaw": 0,
+      "pitch": 0,
+      "bodyYaw": 0
+    },
+    "feet": {
+      "x": 0,
+      "z": 0
+    },
+    "jobs": 0,
+    "locked": true,
+    "returns": 0,
+    "actions": {
+      "player": null,
+      "partner": null
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "file:// policy and native locked mouse input not tested",
+    "Windows/Mac/120FPS not tested"
+  ]
+}

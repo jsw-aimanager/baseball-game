@@ -1,0 +1,98 @@
+{
+  "basis": "이번 사용자 요청과 12 인터뷰 결정; 외부 인터뷰 원문 신규 조회 없음",
+  "documents": [
+    {
+      "file": "00-절대지침.md",
+      "paragraphsRead": 22,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "01-공력과공모델.md",
+      "paragraphsRead": 26,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "02-사람모션과디자인.md",
+      "paragraphsRead": 39,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "03-AI와회수.md",
+      "paragraphsRead": 22,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "04-1인칭과입력.md",
+      "paragraphsRead": 28,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "05-글러브.md",
+      "paragraphsRead": 24,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "06-총괄기술디렉션.md",
+      "paragraphsRead": 17,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "07-사실적그래픽.md",
+      "paragraphsRead": 27,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "08-엔진과검증.md",
+      "paragraphsRead": 33,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "09-공통계약과통합인수.md",
+      "paragraphsRead": 48,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "10-상세모션사전.md",
+      "paragraphsRead": 44,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "11-외부모션과라이브러리도입.md",
+      "paragraphsRead": 13,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    },
+    {
+      "file": "12-인터뷰결정과사이클검증.md",
+      "paragraphsRead": 27,
+      "scope": "주체/행위/시점 및 규칙 대조 편집; 링크 검사와 별도",
+      "gameExecution": false
+    }
+  ],
+  "resolved": [
+    "보기/접근만으로 회수 우선권 부여 제거",
+    "비슷한 ETA+줍기 입력 사용자 우선; 확실히 빠른 AI 우선",
+    "가시성 1차/실밥 표면 사실화 후속 분리",
+    "일반/집중 송구와 실제 거리 자동 적중 분리",
+    "반복 우선 경고 삭제 및 본문 규칙 교체",
+    "9칸 지지발/몸/손/접점/후속 문장 확장",
+    "미확정 입력/회수 시간 및 폭의 숫자 제거"
+  ],
+  "notVerified": [
+    "실제 게임 입력/모션/물리 복구",
+    "실기 native 잠금/120FPS",
+    "외부 영상 신규 프레임 분석",
+    "후보 라이브러리/에셋 파일 통합"
+  ]
+}

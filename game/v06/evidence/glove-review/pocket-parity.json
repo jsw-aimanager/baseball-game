@@ -1,0 +1,8 @@
+{
+  "type": "isolated legacy pocket parity; not actual play",
+  "frames": 1200,
+  "dt": 0.008,
+  "maxPocketDifferenceMetres": 9.64226240945743e-10,
+  "html_sha256": "6704c692931e022bd37d6a81a115f8a435bc948ff61c8db7d4bf2be7facb2c8b",
+  "rig_sha256": "7be51cc0853325e75be09b12ad8268313d7bf343a3c813648aeecd77fada0b58"
+}

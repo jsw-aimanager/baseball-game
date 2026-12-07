@@ -2,9 +2,9 @@
   "baselineSHA": "953ed9193511ad426e89c57aa8bf0d1865a38f7f",
   "documents": 13,
   "utf8": true,
-  "relativeLinks": 117,
-  "internalDocumentLinks": 76,
-  "externalURLs": 52,
+  "relativeLinks": 61,
+  "internalDocumentLinks": 29,
+  "externalURLs": 51,
   "sharedContracts": [
     "C-CANCEL",
     "C-CONTACT",
@@ -94,8 +94,8 @@
     "FLD-BARE-SLOW"
   ],
   "motionCount": 56,
-  "protectedGameLabFiles": 429,
-  "gameLabUnchanged": true,
+  "protectedGameLabFiles": 973,
+  "gameLabUnchanged": null,
   "errors": [],
   "limitations": [
     "No new game implementation/native playback/real-device performance tested",

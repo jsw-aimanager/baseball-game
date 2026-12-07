@@ -6,74 +6,74 @@
     {
       "id": "01",
       "h1": "01. 공력과 공 모델",
-      "bodyCharacters": 4409,
+      "bodyCharacters": 4512,
       "tables": 2
     },
     {
       "id": "02",
       "h1": "02. 사람 모션과 디자인",
-      "bodyCharacters": 6442,
+      "bodyCharacters": 6584,
       "tables": 1
     },
     {
       "id": "03",
-      "h1": "03. AI와 공 회수",
-      "bodyCharacters": 4241,
-      "tables": 0
+      "h1": "03. 파트너 AI와 회수",
+      "bodyCharacters": 2928,
+      "tables": 1
     },
     {
       "id": "04",
       "h1": "04. 1인칭과 입력",
-      "bodyCharacters": 4396,
+      "bodyCharacters": 4507,
       "tables": 0
     },
     {
       "id": "05",
       "h1": "05. 글러브",
-      "bodyCharacters": 3298,
+      "bodyCharacters": 3362,
       "tables": 0
     },
     {
       "id": "06",
       "h1": "06. 총괄 기술 디렉션",
-      "bodyCharacters": 3898,
-      "tables": 2
+      "bodyCharacters": 2344,
+      "tables": 1
     },
     {
       "id": "07",
       "h1": "07. 사실적 그래픽",
-      "bodyCharacters": 3473,
+      "bodyCharacters": 3616,
       "tables": 0
     },
     {
       "id": "08",
       "h1": "08. 엔진과 검증",
-      "bodyCharacters": 6343,
+      "bodyCharacters": 6363,
       "tables": 2
     },
     {
       "id": "09",
       "h1": "09. 공통 계약과 통합 인수",
-      "bodyCharacters": 12533,
+      "bodyCharacters": 12248,
       "tables": 5
     },
     {
       "id": "10",
       "h1": "10. 상세 모션 사전",
-      "bodyCharacters": 16893,
+      "bodyCharacters": 18029,
       "tables": 7
     },
     {
       "id": "11",
       "h1": "11. 외부 모션·라이브러리·에셋 도입 매트릭스",
-      "bodyCharacters": 4464,
+      "bodyCharacters": 5845,
       "tables": 1
     },
     {
       "id": "12",
       "h1": "12. 인터뷰 결정과 사이클 검증 — v2",
-      "bodyCharacters": 3956,
-      "tables": 2
+      "bodyCharacters": 5450,
+      "tables": 3
     }
   ],
   "errors": []
