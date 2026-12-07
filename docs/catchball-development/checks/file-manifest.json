@@ -3,8 +3,8 @@
   "scope": "docs-only",
   "entries": {
     "00-절대지침.md": {
-      "sha256": "0e5e9bc94cf5fe93083afc3982617300bb07e99cd72701165af841c49565aef6",
-      "bytes": 15070
+      "sha256": "47ee76f45995815c5fa65bb621014e6b3c5ee083d30a1e9952d58053e5c900ed",
+      "bytes": 16017
     },
     "01-공력과공모델.md": {
       "sha256": "08e44c52b6e42656a4420aeea7fff9fa59b9691018bc9645f4218c062970b68b",
@@ -27,8 +27,8 @@
       "bytes": 7783
     },
     "06-총괄기술디렉션.md": {
-      "sha256": "4aa45d03808ec2e4c93a095ffc6ada61d5baa40b22af164623deac7438cbd0e9",
-      "bytes": 9390
+      "sha256": "60fb84efffd4dd56ef9648aa5aa23f00703c0fa96bc6dd6f42452c3f400c06e7",
+      "bytes": 9624
     },
     "07-사실적그래픽.md": {
       "sha256": "c8c16b46791f3a7e297c64e25cf4504a07d7d9b47ce08d26853a61314c36322b",
@@ -51,11 +51,11 @@
       "bytes": 10424
     },
     "12-인터뷰결정과사이클검증.md": {
-      "sha256": "6ffa4e3e407332aef0d8e43aca511983003d31e097b98fde32fb92055b5f1576",
-      "bytes": 8675
+      "sha256": "4b7ef842317238305d30e5b705960dc82f6f9d689db165ad820271795b9cf676",
+      "bytes": 8869
     },
     "checks/browser-entry.json": {
-      "sha256": "64f1597fd9e889009c6c7df23caa1caef53eac3bba82fd37356b16b0457bdbb1",
+      "sha256": "4f2a0b951d1dbf30366eb3cba30f62727e89e5ceac6fb7f4c28cab100f8bb62b",
       "bytes": 1691
     },
     "checks/browser-entry.py": {
