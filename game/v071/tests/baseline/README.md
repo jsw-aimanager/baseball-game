@@ -1,0 +1,1 @@
+The rig-motion-pass.js fixture preserves the earlier delivered 0.7.1 motion rig (HTML SHA-256 4de420193d4e51a6ead92139ca1fbec129ca8d786803b4f05679d9907255b870). It is loaded as text and its Three import is bound to the same installed source module in roll071.py. No network download or external Library access is required for repeat comparison. Do not use it as the production rig.
