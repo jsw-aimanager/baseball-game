@@ -1,0 +1,21 @@
+{
+  "base_commit": "c0bc0365b36ca4b820e50e8e0f566a1c0c969430",
+  "preservation": [
+    {
+      "name": "캐치볼-0.6.html",
+      "unchanged_from_public_c0bc036": true,
+      "sha256": "6704c692931e022bd37d6a81a115f8a435bc948ff61c8db7d4bf2be7facb2c8b"
+    },
+    {
+      "name": "캐치볼-0.7.html",
+      "unchanged_from_public_c0bc036": true,
+      "sha256": "197a973cf38b62626332a8f2850d0c0679a73177329f8aa137fcfed82546593a"
+    }
+  ],
+  "html_sha256": "7a5d001b8f1487b091f29c4acb445090fa5ccf0b8a933b0282165dc4d985859a",
+  "animation_mirror_commit": "1b8fb9d54160215c071c5a29a49b1c36dc01f0df",
+  "animation_sha256": "9585fe028b07a520c5ed9e2f5bf2edca3c77e51d0dae4cb99fcbe916ab8ada3e",
+  "candidate_sha256": "d6f3b64cab629f6ddca9ba063811aeffd3663a8a4e49ade47cd9505dc2bbd70f",
+  "baseline_html_sha256": "4de420193d4e51a6ead92139ca1fbec129ca8d786803b4f05679d9907255b870",
+  "baseline_rig_sha256": "362237232b1d6d7e882d26b2ed48e7e358a1af2aea3e84b7bc4af7dc23575882"
+}
