@@ -45,3 +45,22 @@ body[data-catchball-view=play] footer{max-width:min(46vw,535px)}
   .pitch-head{font-size:9px}
   body[data-catchball-view=play] #scorebug #score{font-size:10px;padding:4px 6px}
 }
+/* The training field stays visible beside the entry and settings panels. */
+#menu{place-items:center start;padding:clamp(12px,5vw,72px);background:#0a142462}
+#menu article{width:min(405px,100%);background:#111d2e;border:1px solid #5a6b80;border-left:4px solid #dfc399;border-radius:2px;box-shadow:0 10px 24px #05101e59}
+#menu article>small{padding-bottom:9px;border-bottom:1px solid #405368;letter-spacing:.105em}
+#menu article button{border-radius:2px}
+#menu #menuTitle{margin-top:12px}
+#cfg details{border-radius:2px}
+body[data-catchball-view=play] header{justify-content:flex-end}
+body[data-catchball-view=play] header>div:first-child{display:none}
+body[data-catchball-view=play] #scorebug #score{border-radius:2px 2px 0 0}
+#pitch-readouts{border-radius:0 0 2px 2px}
+#release-callout{margin-top:3px;display:flex;align-items:baseline;justify-content:flex-end;gap:4px;
+  background:#101e30ef;color:#e4eef9;border-left:3px solid #dfc399;padding:4px 7px;font:500 10px/1.25 system-ui;white-space:nowrap}
+#release-callout>span:first-child{margin-right:auto;color:#f0dfc2;font-weight:700}
+#release-speed{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.025em}
+#release-spin{font-size:11px;margin-left:4px;color:#d2dfed}
+#release-callout small{font-size:8px;color:#aebed2}
+body[data-catchball-view=play] footer{top:clamp(8px,2vw,16px)!important;border-radius:2px;background:#0e1a2cda}
+@media(max-width:500px){#menu{padding:12px}#release-callout{gap:3px;padding:3px 4px}#release-speed{font-size:18px}}

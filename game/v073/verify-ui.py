@@ -55,6 +55,21 @@ with sync_playwright() as api:
             assert page.locator("#score").is_visible()
             assert "8.0 m" in page.locator("#score").inner_text()
         page.screenshot(path=str(args.out / f"{version}-play.png"))
+        sample = page.evaluate("""() => new Promise(resolve=>{
+          const gaps=[];let first=null,prev=null;
+          function tick(ts){
+            if(first===null)first=ts;
+            if(prev!==null)gaps.push(ts-prev);
+            prev=ts;
+            if(ts-first<2200)requestAnimationFrame(tick);
+            else {
+              gaps.sort((a,b)=>a-b);
+              resolve({samples:gaps.length,p50_ms:gaps[Math.floor(gaps.length*.5)],
+                       p95_ms:gaps[Math.floor(gaps.length*.95)]});
+            }
+          }
+          requestAnimationFrame(tick);
+        })""")
         page.evaluate("document.exitPointerLock()")
         page.keyboard.press("Escape")
         page.locator("#resumeBtn").wait_for()
@@ -66,7 +81,7 @@ with sync_playwright() as api:
         page.wait_for_function("!!document.pointerLockElement")
         assert not page.locator("#menu").is_visible()
         assert not errors, errors
-        results[version] = {"file": True, "pointerLock": True, "resume": True, "pageErrors": errors}
+        results[version] = {"file": True, "pointerLock": True, "resume": True, "pageErrors": errors, "softwareFrames": sample}
         page.close()
     # Portrait, keyboard focus and menu scrollability against the release HTML.
     page = browser.new_page(viewport={"width": 390, "height": 640})
@@ -100,6 +115,10 @@ with sync_playwright() as api:
     page.evaluate("document.exitPointerLock()")
     page.wait_for_function("!document.pointerLockElement")
     page.mouse.move(256, 192)
+    callout = page.locator("#release-callout")
+    callout.wait_for(state="visible")
+    assert page.locator("#release-side").inner_text() == "상대 송구"
+    page.screenshot(path=str(args.out / "0.7.3-partner-release.png"))
     page.wait_for_function("V06.snapshot.owner==='player' && V06.snapshot.attachment==='glove'")
     page.wait_for_timeout(350)
     assert readouts.locator("[aria-current=true]").get_attribute("data-pitch-side") == "partner"
@@ -109,6 +128,10 @@ with sync_playwright() as api:
     page.wait_for_timeout(850)
     page.mouse.up()
     page.wait_for_function("V06.trace.some(e=>e.type==='release'&&e.side==='player')")
+    callout.wait_for(state="visible")
+    assert page.locator("#release-side").inner_text() == "내 송구"
+    released_speed = page.locator("#release-speed").inner_text()
+    page.screenshot(path=str(args.out / "0.7.3-player-release.png"))
     page.wait_for_function("V06.snapshot.returns>=1")
     values = page.evaluate("""() => Object.fromEntries(['player','partner'].map(side=>{
       const release=V06.trace.filter(e=>e.type==='release'&&e.side===side).at(-1);
@@ -123,10 +146,13 @@ with sync_playwright() as api:
     }))""")
     assert all(v["expected"] == v["actual"] and v["model"] == "A" for v in values.values()), values
     assert readouts.locator("[aria-current=true]").get_attribute("data-pitch-side") == "player"
+    assert released_speed == values["player"]["expected"][0]
     page.screenshot(path=str(args.out / "0.7.3-8m-scorebug.png"))
     before = fields.all_text_contents()
     page.keyboard.press("Escape")
     page.locator("#resumeBtn").wait_for()
+    assert fields.all_text_contents() == before
+    callout.wait_for(state="hidden",timeout=2500)
     assert fields.all_text_contents() == before
     page.click("#resumeBtn")
     page.locator("#menu").wait_for(state="hidden")
@@ -143,7 +169,7 @@ with sync_playwright() as api:
     assert readouts.locator("[aria-current=true]").count() == 0
     assert not hud_errors, hud_errors
     results["scorebug_8m"] = {
-        "roundTrip": True, "releases": values, "pausePreserves": True, "newSessionResets": True,
+        "roundTrip": True, "releases": values, "pausePreserves": True, "newSessionResets": True, "timedCallout": True,
         "pageErrors": hud_errors,
     }
     browser.close()
