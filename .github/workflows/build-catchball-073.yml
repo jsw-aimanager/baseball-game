@@ -14,11 +14,11 @@ jobs:
         run: |
           python3 game/v073/build.py
           node game/v073/verify-aero.cjs
-          test "$(git hash-object 'game/캐치볼-0.7.3.html')" = 'c8fe54f16a62bfa7febe1cdcc972d958b2cff25c'
-      - name: Store generated HTML on this staging branch
+          test "$(git hash-object 'game/캐치볼-0.7.3.html')" = '04ec41f61bcfd20b1815de3515330af968f52a4e'
+      - name: Store the generated HTML on the staging branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- 'game/캐치볼-0.7.3.html'
-          git commit -m 'Build Catchball 0.7.3 standalone HTML'
+          git commit -m 'Build Catchball 0.7.3 release HUD'
           git push origin HEAD:refs/heads/codex/catchball-073-build

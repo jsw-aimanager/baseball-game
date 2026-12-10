@@ -52,6 +52,18 @@ replace_once("if(side==='player')tries++;else aiReturning=true}",
              "if(side==='player')tries++;else{total++;aiReturning=true}updateScore()}")
 replace_once("if(side==='player')hits++;log(kind,", "if(side==='player')hits++;updateScore();log(kind,")
 replace_once("returns++;aiReturning=true}return}}", "returns++;aiReturning=true;updateScore()}return}}")
+replace_once(
+    '<span id="score">포구　0 / 0</span>',
+    '<div id="scorebug"><span id="score">포구　0 / 0</span>'
+    + (here / "release-hud.html").read_text(encoding="utf-8") + '</div>',
+)
+release_log = "const trace=[];function log(type,data={}){trace.push("
+replace_once(
+    release_log,
+    (here / "release-hud.js").read_text(encoding="utf-8")
+    + "const trace=[];function log(type,data={}){"
+    + "if(type==='start')clearReleaseReadouts();else if(type==='release')showReleaseReadout(data);trace.push(",
+)
 replace_once('<button id="resumeBtn">재개</button>', '<button id="resumeBtn">훈련 계속</button>')
 replace_once('<button id="exitBtn">세션 종료 후 시작 화면</button>', '<button id="exitBtn">훈련 종료</button>')
 source = source.replace("캐치볼 0.7.2.1 · 개발 중 시작", "훈련 시작")
