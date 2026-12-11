@@ -1,0 +1,2 @@
+PASS verifier: 8 clips, 59 independent drift checks, 59 +40mm injected negatives detected; offline browser rendered A/B and used all selector modes; errors=0, external requests=0.
+Motion release gates are separate: see summary.json, not this verifier-pass message.

@@ -1,0 +1,554 @@
+[
+  {
+    "case": "walk",
+    "groups": 8,
+    "before": 55.7,
+    "after": 17.55,
+    "worst_frame": 610,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 7.525763526280556,
+      "pelvis_max_step_mm": 2.2650429600428352,
+      "pelvis_max_second_diff_mm": 1.7505045647756992,
+      "pelvis_need_max_mm": 9.089468688219803,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          540,
+          545,
+          2.07,
+          540
+        ],
+        [
+          "Left",
+          "heel",
+          573,
+          604,
+          19.12,
+          601
+        ],
+        [
+          "Left",
+          "toe",
+          605,
+          625,
+          15.49,
+          610
+        ],
+        [
+          "Left",
+          "heel",
+          652,
+          660,
+          2.46,
+          652
+        ],
+        [
+          "Right",
+          "heel",
+          540,
+          552,
+          1.49,
+          551
+        ],
+        [
+          "Right",
+          "toe",
+          553,
+          585,
+          3.72,
+          563
+        ],
+        [
+          "Right",
+          "heel",
+          613,
+          644,
+          17.84,
+          644
+        ],
+        [
+          "Right",
+          "toe",
+          645,
+          660,
+          13.6,
+          651
+        ]
+      ],
+      "max_marker_height_change_mm": 4.163336342344337e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 7.02,
+      "max_joint_displacement_mm": 56.87,
+      "bone_length_residual_mm": 3.3306690738754696e-13
+    }
+  },
+  {
+    "case": "start",
+    "groups": 6,
+    "before": 49.45,
+    "after": 12.18,
+    "worst_frame": 310,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 5.167010656081241,
+      "pelvis_max_step_mm": 1.8617479711773468,
+      "pelvis_max_second_diff_mm": 1.6459701395544903,
+      "pelvis_need_max_mm": 6.543602911118218,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          210,
+          300,
+          2.31,
+          266
+        ],
+        [
+          "Right",
+          "toe",
+          210,
+          260,
+          5.0,
+          257
+        ],
+        [
+          "Right",
+          "heel",
+          285,
+          310,
+          14.44,
+          310
+        ]
+      ],
+      "max_marker_height_change_mm": 5.186823193170653e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 4.82,
+      "max_joint_displacement_mm": 55.46,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "stop",
+    "groups": 5,
+    "before": 34.9,
+    "after": 3.87,
+    "worst_frame": 6873,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 0.28449792378349575,
+      "pelvis_max_step_mm": 0.01376535812990659,
+      "pelvis_max_second_diff_mm": 0.003914644429524328,
+      "pelvis_need_max_mm": 0.28616745991127956,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          6784,
+          6791,
+          1.98,
+          6791
+        ],
+        [
+          "Left",
+          "toe",
+          6812,
+          6884,
+          5.54,
+          6873
+        ],
+        [
+          "Right",
+          "heel",
+          6784,
+          6829,
+          3.22,
+          6829
+        ],
+        [
+          "Right",
+          "toe",
+          6830,
+          6884,
+          3.24,
+          6833
+        ]
+      ],
+      "max_marker_height_change_mm": 4.579669976578771e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 1.82,
+      "max_joint_displacement_mm": 36.85,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "turn",
+    "groups": 5,
+    "before": 32.4,
+    "after": 11.33,
+    "worst_frame": 4133,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 8.565555858182593,
+      "pelvis_max_step_mm": 2.325715515937004,
+      "pelvis_max_second_diff_mm": 1.5831594587237836,
+      "pelvis_need_max_mm": 9.71089825499205,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          4099,
+          4134,
+          14.32,
+          4133
+        ],
+        [
+          "Right",
+          "toe",
+          4080,
+          4104,
+          2.2,
+          4104
+        ],
+        [
+          "Right",
+          "heel",
+          4105,
+          4107,
+          19.35,
+          4107
+        ],
+        [
+          "Right",
+          "toe",
+          4131,
+          4150,
+          1.64,
+          4136
+        ]
+      ],
+      "max_marker_height_change_mm": 4.579669976578771e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 4.49,
+      "max_joint_displacement_mm": 38.85,
+      "bone_length_residual_mm": 3.3306690738754696e-13
+    }
+  },
+  {
+    "case": "back",
+    "groups": 8,
+    "before": 38.93,
+    "after": 14.3,
+    "worst_frame": 593,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 9.317093112087267,
+      "pelvis_max_step_mm": 2.3670339978162187,
+      "pelvis_max_second_diff_mm": 1.5414607134320015,
+      "pelvis_need_max_mm": 10.3719939650595,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          511,
+          552,
+          9.26,
+          520
+        ],
+        [
+          "Left",
+          "heel",
+          553,
+          556,
+          19.34,
+          553
+        ],
+        [
+          "Left",
+          "toe",
+          585,
+          599,
+          5.64,
+          595
+        ],
+        [
+          "Right",
+          "toe",
+          499,
+          516,
+          1.09,
+          516
+        ],
+        [
+          "Right",
+          "heel",
+          517,
+          521,
+          7.04,
+          520
+        ],
+        [
+          "Right",
+          "toe",
+          547,
+          579,
+          15.87,
+          564
+        ],
+        [
+          "Right",
+          "heel",
+          580,
+          593,
+          19.74,
+          583
+        ]
+      ],
+      "max_marker_height_change_mm": 4.649058915617843e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 12.94,
+      "max_joint_displacement_mm": 35.11,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "side",
+    "groups": 8,
+    "before": 32.03,
+    "after": 13.84,
+    "worst_frame": 5509,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 5.446358873773139,
+      "pelvis_max_step_mm": 1.97184587801277,
+      "pelvis_max_second_diff_mm": 1.7273692493785555,
+      "pelvis_need_max_mm": 7.026269565162835,
+      "phase_windows": [
+        [
+          "Left",
+          "heel",
+          5457,
+          5475,
+          9.14,
+          5472
+        ],
+        [
+          "Left",
+          "heel",
+          5499,
+          5527,
+          3.58,
+          5499
+        ],
+        [
+          "Left",
+          "toe",
+          5528,
+          5552,
+          8.18,
+          5544
+        ],
+        [
+          "Right",
+          "toe",
+          5460,
+          5510,
+          11.12,
+          5510
+        ],
+        [
+          "Right",
+          "toe",
+          5539,
+          5557,
+          8.75,
+          5550
+        ]
+      ],
+      "max_marker_height_change_mm": 4.440892098500626e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 6.55,
+      "max_joint_displacement_mm": 46.69,
+      "bone_length_residual_mm": 3.3306690738754696e-13
+    }
+  },
+  {
+    "case": "run",
+    "groups": 9,
+    "before": 31.72,
+    "after": 4.7,
+    "worst_frame": 514,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 9.398576343688191,
+      "pelvis_max_step_mm": 2.423385240230512,
+      "pelvis_max_second_diff_mm": 1.8750375000000028,
+      "pelvis_need_max_mm": 11.27361384368819,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          461,
+          469,
+          1.19,
+          463
+        ],
+        [
+          "Left",
+          "heel",
+          496,
+          502,
+          9.43,
+          496
+        ],
+        [
+          "Left",
+          "toe",
+          503,
+          517,
+          10.92,
+          507
+        ],
+        [
+          "Left",
+          "heel",
+          544,
+          550,
+          7.05,
+          550
+        ],
+        [
+          "Left",
+          "toe",
+          551,
+          561,
+          10.03,
+          555
+        ],
+        [
+          "Right",
+          "heel",
+          472,
+          473,
+          2.0,
+          472
+        ],
+        [
+          "Right",
+          "toe",
+          474,
+          492,
+          2.16,
+          483
+        ],
+        [
+          "Right",
+          "toe",
+          521,
+          542,
+          4.86,
+          521
+        ]
+      ],
+      "max_marker_height_change_mm": 4.371503159461554e-13,
+      "unclassified_frames": 9,
+      "coverage": 0.911,
+      "max_added_rotation_per_frame_deg": 8.96,
+      "max_joint_displacement_mm": 46.67,
+      "bone_length_residual_mm": 3.885780586188048e-13
+    }
+  },
+  {
+    "case": "mixed",
+    "groups": 10,
+    "before": 40.4,
+    "after": 16.42,
+    "worst_frame": 452,
+    "violations": [],
+    "stats": {
+      "pelvis_max_mm": 8.424531449226436,
+      "pelvis_max_step_mm": 2.342661968548449,
+      "pelvis_max_second_diff_mm": 1.7480265190194955,
+      "pelvis_need_max_mm": 9.982041496775174,
+      "phase_windows": [
+        [
+          "Left",
+          "toe",
+          368,
+          411,
+          8.02,
+          389
+        ],
+        [
+          "Left",
+          "heel",
+          412,
+          414,
+          24.42,
+          412
+        ],
+        [
+          "Left",
+          "toe",
+          442,
+          479,
+          9.43,
+          445
+        ],
+        [
+          "Left",
+          "heel",
+          480,
+          480,
+          32.71,
+          480
+        ],
+        [
+          "Right",
+          "heel",
+          365,
+          377,
+          1.95,
+          375
+        ],
+        [
+          "Right",
+          "toe",
+          405,
+          442,
+          14.07,
+          421
+        ],
+        [
+          "Right",
+          "heel",
+          443,
+          453,
+          14.05,
+          443
+        ],
+        [
+          "Right",
+          "toe",
+          466,
+          485,
+          4.79,
+          485
+        ]
+      ],
+      "max_marker_height_change_mm": 5.325601071248798e-13,
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 3.96,
+      "max_joint_displacement_mm": 39.96,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  }
+]
