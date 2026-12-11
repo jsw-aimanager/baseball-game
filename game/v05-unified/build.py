@@ -45,6 +45,6 @@ h=h.replace('const samples=experiment?olb3Samples:seamSamples;', 'const measured
 h=h.replace('<title>캐치볼 · 오후 훈련장 0.4.1</title>','<title>캐치볼 0.5</title>').replace('<h1>오후 훈련장</h1>','<h1>캐치볼 0.5</h1>').replace('value="42"','value="55"')
 h+='<style>canvas:not(#legacy3d){opacity:0} #menu{z-index:30}</style><script>'+ (p/'seams.js').read_text()+'</script><script>'+(p/'contact.js').read_text()+'</script>'
 def uri(t):return 'data:text/javascript;base64,'+base64.b64encode(t.encode()).decode()
-t=uri((game/'v05-release/vendor/three.module.js').read_text());r=uri((p/'rig.js').read_text().replace('./vendor/three.module.js',t));v=(p/'view.js').read_text().replace('../v05-release/vendor/three.module.js',t).replace('../v05-release/rig.js',r)
+t=uri((game/'v05-release/vendor/three.module.js').read_text());r=uri((p/'rig.js').read_text().replace('../v05-release/vendor/three.module.js',t));v=(p/'view.js').read_text().replace('../v05-release/vendor/three.module.js',t).replace('../v05-release/rig.js',r)
 h+='<script type="module">'+v+'</script>'
 (p/'index.html').write_text(h);(game/'캐치볼-0.5-손소켓수정.html').write_text(h);print(len(h.encode()))

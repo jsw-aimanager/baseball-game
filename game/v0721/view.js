@@ -1,5 +1,5 @@
-import {attachPartnerSkin} from './skin.js';
-import {walkSample,walkSwing} from './walk.js';
+import {attachPartnerSkin} from '../v072/skin.js';
+import {walkSample,walkSwing} from '../v072/walk.js';
 import {makeWalkFeet} from './locomotion0721.js';
 const walkFeet=makeWalkFeet(T,walkSample,__ARM_SWING_0721__);
 import * as T from '../v05-release/vendor/three.module.js';

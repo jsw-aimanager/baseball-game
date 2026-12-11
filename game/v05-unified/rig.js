@@ -1,4 +1,4 @@
-import * as T from './vendor/three.module.js';
+import * as T from '../v05-release/vendor/three.module.js';
 const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.78});
 export function makeRig(color){
  const root=new T.Group(),bones=[],map={},parts=[];

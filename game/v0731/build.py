@@ -1,4 +1,5 @@
-"""Build a standalone candidate alongside the byte-identical public release."""
+"""Build an audit candidate without overwriting the shipped 0.7.3.1 HTML."""
+import argparse
 import base64
 from pathlib import Path
 import re
@@ -16,6 +17,11 @@ def replace(old, new):
         raise ValueError(f"Expected one public integration point: {old[:75]}")
     source = source.replace(old, new, 1)
 
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output',type=Path,default=game/'캐치볼-0.7.3.1-감사후보.html')
+output=parser.parse_args().output
+if output.resolve() in {(game/name).resolve() for name in ('캐치볼-0.7.3.html','캐치볼-0.7.3.1.html')}:
+    parser.error('Refusing to overwrite shipped baseline HTML')
 three = re.findall(r"import \* as T from '([^']+)'", source)[-1]
 asset = uri("export const asset = " + (here / "mpfb-player.json").read_text() + ";")
 driver = (here / "human.js").read_text()
@@ -41,4 +47,15 @@ replace("partnerSkin.update();renderer.render(scene6,camera)", "poseHumans();ren
 replace("<title>캐치볼 0.7.3</title>", "<title>캐치볼 0.7.3.1</title>")
 replace("<h1>캐치볼 0.7.3</h1>", "<h1>캐치볼 0.7.3.1</h1>")
 replace("<small>CATCHBALL / 0.7.3</small>", "<small>CATCHBALL / 0.7.3.1</small>")
-(game / "캐치볼-0.7.3.1.html").write_text(source, encoding="utf-8")
+# The old G-gate script contains its sole reference. G has had no permission
+# effect in the shipped automatic-readiness controller.
+if source.count('CatchReady') != 1:
+    raise ValueError('Cannot remove a referenced G-gate')
+old_gate=next((m for m in re.finditer(r'<script\b[^>]*>[\s\S]*?</script>',source) if 'window.CatchReady' in m[0]),None)
+if not old_gate:
+    raise ValueError('Missing G-gate script')
+replace(old_gate[0],'')
+replace("if(e.code==='KeyG')log('g-not-required',{version:'0.7.2'});","")
+replace("window.V06={humanBodies,", (here/"render_viewport.js").read_text(encoding="utf-8")+"\nwindow.V06={humanBodies,")
+replace("if(renderer.domElement.width!==innerWidth||renderer.domElement.height!==innerHeight)renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=Number(fov.value);camera.updateProjectionMatrix();poseHumans();","updateProjectionForViewport();poseHumans();")
+output.write_text(source, encoding='utf-8')

@@ -9,6 +9,7 @@ const ease = (x, a, b) => T.MathUtils.smoothstep(x, a, b);
 const envelope = (x, a, b, c, d) => ease(x, a, b) * (1 - ease(x, c, d));
 const sides = ['Left', 'Right'];
 const points = asset.joints.map(([, , p]) => V(p));
+const jointIndex = new Map(asset.joints.map(([name], index) => [name, index]));
 const dominant = index => asset.joints[asset.skinIndex[index * 4]][0];
 const bare = /^RightHand/;
 const insideGlove = /^LeftHand/;
@@ -31,6 +32,17 @@ for (let i = 0; i < asset.faces.length; i += 3) {
         foreground.push(...tri);
     }
 }
+
+// All skinned views read the same immutable bind-space attributes. Bone matrices
+// and palette belong to the actor; only the index differs for first-person arms.
+const makeIndex = faces => new T.BufferAttribute((asset.positions.length/3>65535
+    ? new Uint32Array(faces) : new Uint16Array(faces)),1);
+const bodyIndex = makeIndex(clipped), armsIndex = makeIndex(foreground);
+const shoulderRest = Object.fromEntries(sides.map(side => {
+    const i=jointIndex.get(side+'Shoulder');
+    return [side,points[i].clone().sub(points[asset.joints[i][1]])];
+}));
+const fingerNames=['Index','Middle','Ring','Pinky','Thumb'];
 
 function palette(jersey) {
     const colors = [], shirt = new T.Color(jersey), pants = new T.Color(0xccc8bb);
@@ -125,19 +137,21 @@ export function makeHuman(rig, jersey, firstPerson) {
     });
     asset.joints.forEach(([, parent], i) => (parent < 0 ? root : bones[parent]).add(bones[i]));
     const material = new T.MeshStandardMaterial({vertexColors: true, roughness: .84});
-    function skinned(faces) {
-        const g = geometry.clone();
-        g.setIndex(faces);
-        g.setAttribute('color', palette(jersey));
+    const color = palette(jersey);
+    function skinned(index) {
+        const g = new T.BufferGeometry();
+        for (const [name, attr] of Object.entries(geometry.attributes)) g.setAttribute(name, attr);
+        g.setIndex(index);
+        g.setAttribute('color', color);
         const mesh = new T.SkinnedMesh(g, material);
         mesh.castShadow = mesh.receiveShadow = true;
         mesh.frustumCulled = false; // A reaching arm can exceed the bind-pose bounds.
         root.add(mesh);
         return mesh;
     }
-    const body = skinned(clipped);
+    const body = skinned(bodyIndex);
     if (firstPerson) body.layers.set(1);
-    const arms = firstPerson ? skinned(foreground) : null;
+    const arms = firstPerson ? skinned(armsIndex) : null;
     if (arms) arms.castShadow = false;
     // Bind in the actor's model space. At setup the gameplay actor is already scaled.
     root.updateWorldMatrix(true, true);
@@ -171,12 +185,22 @@ export function makeHuman(rig, jersey, firstPerson) {
         const socket = direction.clone().multiplyScalar(.097).addScaledVector(palm,.109);
         bindHands[side]={direction,palm,mount,socket};
     }
+    const fingerPose=sides.flatMap(side=>fingerNames.flatMap((finger,index)=>
+        [1,2,3].map(j=>{
+            const bone=byName[side+'Hand'+finger+j], {palm,direction}=bindHands[side];
+            const axis=bone.children[0]?.position.clone().cross(palm).normalize()
+                ?? direction.clone().cross(palm).normalize();
+            const thumb=finger==='Thumb', rest=thumb ? .08 : .13+index*.046;
+            const amount=(thumb?[.15,.14,.12]:[.29,.42,.28])[j-1];
+            return {bone,axis,rest,amount};
+        })
+    ));
     const handVertices = [], soleVertices = {Left: [], Right: []};
-    const palmIndex = asset.joints.findIndex(([name]) => name === 'RightHand');
+    const palmIndex = jointIndex.get('RightHand');
     let palmVertex = -1, palmDistance = Infinity;
     const soleBind = {}, heelIndex = {};
     for (const side of sides) {
-        const idx = asset.joints.findIndex(([name]) => name === side+'Foot');
+        const idx = jointIndex.get(side+'Foot');
         soleBind[side] = points[idx].y - .006;
     }
     for (let i = 0; i < asset.positions.length/3; i++) {
@@ -330,11 +354,7 @@ export function makeHuman(rig, jersey, firstPerson) {
         byName.Spine2.rotation.set(-.48*load-.20*follow,.22*coil-.39*chestDrive,.09*follow);
         byName.Neck.rotation.set(.20*load+headPitch*.22,.12*chestDrive,0);
         byName.Head.rotation.set(.24*load+headPitch*.35,-.13*coil+.18*chestDrive,0);
-        for (const side of sides) {
-            const i=asset.joints.findIndex(([name])=>name===side+'Shoulder');
-            const shoulder=byName[side+'Shoulder'];
-            shoulder.position.copy(points[i]).sub(points[asset.joints[i][1]]);
-        }
+        for (const side of sides) byName[side+'Shoulder'].position.copy(shoulderRest[side]);
         byName.LeftShoulder.rotation.set(.04*coil,-.13*chestDrive,.12*chestDrive);
         byName.RightShoulder.rotation.set(-.09*coil,.12*coil-.11*chestDrive,-.17*coil-.12*chestDrive);
         root.updateMatrixWorld(true);
@@ -436,18 +456,8 @@ export function makeHuman(rig, jersey, firstPerson) {
         }
         const needed = hasBall || (!released && phase > 0) ? 1 : activeHand&&!released ? .45 : 0;
         curl += (needed-curl)*Math.min(1,dt*19);
-        for (const side of sides) {
-            for (const [finger,index] of ['Index','Middle','Ring','Pinky','Thumb'].map((f,i)=>[f,i])) {
-                for (let j=1; j<=3; j++) {
-                    const bone=byName[side+'Hand'+finger+j];
-                    const axis=bone.children[0]?.position.clone().cross(bindHands[side].palm).normalize()
-                        ?? bindHands[side].direction.clone().cross(bindHands[side].palm).normalize();
-                    const resting = finger==='Thumb' ? .08 : .13 + index*.046;
-                    const angles = finger==='Thumb' ? [.15,.14,.12] : [.29,.42,.28];
-                    bone.quaternion.setFromAxisAngle(axis,resting+angles[j-1]*curl);
-                }
-            }
-        }
+        for (const {bone,axis,rest,amount} of fingerPose)
+            bone.quaternion.setFromAxisAngle(axis,rest+amount*curl);
         const displacement = p(byName.LeftHand).sub(p(rig.bones.Lhand));
         const spare = envelope(phase,.08,.31,.72,.98);
         visualGlove.position.copy(root.worldToLocal(p(rig.glove).addScaledVector(displacement,spare)));

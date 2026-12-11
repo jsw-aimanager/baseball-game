@@ -31,9 +31,9 @@
 - 독립 좌우 회전 클립은 골반 기준 약 −69.7°/+66.9°를 담는다. 90°/180° 정확 회전을 인증하지 않는다. 입력과 발을 강제로 각도에 맞추지 않았다.
 
 ## 재현
-1. 기존 [v6 절차](../nightly-0600/REPORT.md)대로 `stage1/neutral.json`, `stage2/suite-v6-legacy.json`, `stage2/three.module.js`를 준비한다.
-2. `stage2`에서 `TARGETS=legacy python -W error lock_v6.py ../stage1/Neutral_FW.bvh 7547 7622 runtime/left-turn.json`, `TARGETS=legacy python -W error lock_v6.py ../stage1/Neutral_FW.bvh 5899 5954 runtime/right-turn.json`, `TARGETS=legacy python -W error lock_v6.py Neutral_TR1.bvh 6735 7100 runtime/continuous.json`을 실행한다.
-3. 이 README 폴더에서 `python build.py`, `node replay.mjs`, `node replay.mjs --continuous`, `node seam_audit.mjs`. Linux Chromium에 `CHROMIUM_EXECUTABLE`을 설정하고 `python verify_browser.py` 및 `CASE=continuous python verify_browser.py`로 실제 W/화살표를 재실행한다. 생성 HTML은 브라우저로 직접 열 수 있다.
+1. [모션 원본 안내](../../README.md)대로 Neutral BVH들과 고정 해시의 `stage1/neutral.json`을 준비한다. Three.js r170은 저장소의 공용 파일을 읽는다.
+2. `python lab/motion-stages/stage2/runtime/prepare.py`로 기존 v6와 추가 캡처 구간, HTML을 한 번에 빌드한다. 기존 공개 게임 HTML은 건드리지 않는다.
+3. 이 README 폴더에서 `node replay.mjs`, `node replay.mjs --continuous`, `node seam_audit.mjs`. Chromium에 `CHROMIUM_EXECUTABLE`을 설정하고 `python verify_browser.py` 및 `CASE=continuous python verify_browser.py`로 실제 W/화살표를 재실행한다. 일반 사용자는 생성 HTML을 직접 열면 된다.
 4. 콘솔 오류와 테스트 성공은 조작 도달 근거일 뿐, 위 실패 값을 성공으로 바꾸지 않는다.
 
 ### 원본·라이선스

@@ -26,9 +26,11 @@ MPFB2 코어 메시·웨이트는 리비전 `3dd4b202ab5c2f1ac47e391d89302e0258c
 ```sh
 python3 game/v0731/export_asset.py mpfb-source game/v0731/mpfb-player.json
 python3 game/v0731/build.py
-python3 game/v0731/check_build.py
+python3 game/v0731/check_build.py --optimized game/캐치볼-0.7.3.1-감사후보.html
 python3 -m http.server 7343 --bind 127.0.0.1 --directory game
 ```
+
+감사 브랜치에서 빌드는 `캐치볼-0.7.3.1-감사후보.html`을 별도로 만든다. 공개 파일은 덮지 않는다. 파일·검증 경계는 [실행판 표](../../README.md)를 본다.
 
 다른 터미널에서 Python Playwright, Chromium, Pillow, FFmpeg를 사용한다.
 

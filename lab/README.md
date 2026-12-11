@@ -1,8 +1,14 @@
+# 실험실 실행 파일 안내
+
+- **[비행 A/B v5.2](실험실-v5.2.html)**: 고정된 비교·회귀 기준. 아래 v5.2 설명과 verifier는 이 파일을 대상으로 한다.
+- **[일반 실행 파일](실험실.html)** 및 **[송구 0.2](실험실-송구-0.2.html)**: 현재 두 파일은 같은 바이트이며 송구 모드를 포함한다. `python lab/build.py`가 이 둘을 생성한다. v5.2 파일을 만들거나 덮지 않는다. 두 계열의 실밥 공식과 사용자 조작은 동일하다고 가정하지 않는다.
+- [모션 단계 실험](motion-stages/README.md)은 전신·키보드 조작 검증용으로 공력과 별도다.
+
 # v5.2 게시본
 
 현재 실행 파일은 **[실험실-v5.2.html](실험실-v5.2.html)** 이다. 최종 검증한 Library 전달본과 바이트가 같다. v5에서 추가된 사람 투구·변수별 편차·제구 타원·마우스 조준·3구 준비를 포함하며, v5.1의 타원 전용 토글을 v5.2에서 교정했다. **탄착군·탄착점 표시**(기본 켬)를 끄면 타원과 실제 탄착점 시각 마커를 함께 숨긴다. 조준 십자·결과 수치·물리·난수·준비 큐는 유지한다.
 
-`실험실.html`도 v5.2이다. `python lab/build.py`는 기본 파일과 v5.2만 만들고 전달 당시 [실험실-v5.html](실험실-v5.html)과 [실험실-v5.1.html](실험실-v5.1.html)은 보존한다. `verify-v5-browser.cjs`는 보존된 v5, `verify-v51-browser.cjs`는 보존된 v5.1, `verify-v52-browser.cjs`는 v5.2의 화면 픽셀·표시·물리 불변을 검사한다. 이 테스트들은 Playwright·Chromium이 이미 있는 환경에서 사용한다. 예: `CHROMIUM_PATH=/usr/bin/chromium node lab/verify-v52-browser.cjs`.
+이 버전은 보존된 비행 비교 기준이다. 기본 별칭이나 현행 빌드 대상으로 간주하지 않는다. `verify-v5-browser.cjs`는 보존된 v5, `verify-v51-browser.cjs`는 보존된 v5.1, `verify-v52-browser.cjs`는 v5.2의 화면 픽셀·표시·물리 불변을 검사한다. 이 테스트들은 Playwright·Chromium이 이미 있는 환경에서 사용한다. 예: `CHROMIUM_PATH=/usr/bin/chromium node lab/verify-v52-browser.cjs`.
 
 이번 게시에는 실험실 코드·테스트·빌드·HTML·관련 문서만 포함했다. 아래 v5·v4의 미푸시/전달본 표현은 각 버전 작성 당시 기록이다. 현재 게시 상태·빌드 진입점은 이 v5.2 설명을 우선한다. [토글 교정 검증](검증보고서-v5.2.md)을 참고한다. 새로운 게임 구현은 포함하지 않는다. 기존 보고서의 120FPS·공력 정확도·Windows/Mac file:// 실물 검증 미완 상태는 그대로다.
 

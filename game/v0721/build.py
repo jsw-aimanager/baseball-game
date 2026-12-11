@@ -66,7 +66,7 @@ def uri(t):return 'data:text/javascript;base64,'+base64.b64encode(t.encode()).de
 character=p/'assets/candidate-character.glb'
 if not character.is_file():
     character=game/'v071/assets/candidate-character.glb'
-t=uri((game/'v05-release/vendor/three.module.js').read_text(encoding='utf-8'));r=uri((p/'rig.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t));v=(p/'view.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t).replace('./rig.js',r).replace('./skin.js',uri((shared/'skin.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t).replace('__CHARACTER_BASE64__',base64.b64encode(character.read_bytes()).decode()))).replace('./walk.js',uri((shared/'walk.js').read_text(encoding='utf-8')))
+t=uri((game/'v05-release/vendor/three.module.js').read_text(encoding='utf-8'));r=uri((p/'rig.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t));v=(p/'view.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t).replace('./rig.js',r).replace('../v072/skin.js',uri((shared/'skin.js').read_text(encoding='utf-8').replace('../v05-release/vendor/three.module.js',t).replace('__CHARACTER_BASE64__',base64.b64encode(character.read_bytes()).decode()))).replace('../v072/walk.js',uri((shared/'walk.js').read_text(encoding='utf-8')))
 v=v.replace('./locomotion0721.js',uri((p/'locomotion0721.js').read_text(encoding='utf-8'))).replace('__ARM_SWING_0721__',(p/'assets/arm-swing0721.json').read_text(encoding='utf-8').strip())
 h+='<script type="module">'+v+'</script>'
 (game/'캐치볼-0.7.2.1.html').write_text(h,encoding='utf-8');print(len(h.encode()))
