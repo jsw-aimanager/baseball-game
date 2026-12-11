@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>캐치볼 · 이동 조작 실험</title>
+<style>html,body{margin:0;background:#0d1820;color:#e4eef0;font:16px system-ui}main{max-width:1150px;padding:22px;margin:auto}h1{margin:5px 0}p{color:#b4c6ca}button,select{color:white;background:#233d47;border:1px solid #68858f;border-radius:7px;padding:8px 12px}#view{height:min(59vh,520px);border:1px solid #466570;margin:12px 0}canvas{display:block}#stat{font-family:monospace;color:#a7dfc9;overflow-wrap:anywhere}#status{color:#ffd19c}</style>
+<main><small>CATCHBALL · MOTION LAB 02 → 03</small><h1>걷기·정지·돌아서기</h1><p id="status">실험 후보입니다. 접지와 동작 연결 합격판이 아닙니다.</p><p>W 누르기·떼기 · ←/→로 보기 · 1로 측면 / 2로 눈높이 · R 초기화</p>
+<button id="reset">초기화</button> <select id="candidate" aria-label="모션 후보"><option value="independent">독립 클립 연결</option><option value="continuous">연속 촬영본 연결</option></select> <select id="camera" aria-label="카메라"><option value="side">측면</option><option value="eye">눈높이</option><option value="rear">뒤</option></select>
+<div id="view"></div><output id="stat"></output></main>
+<script id="source" type="application/json">@@source@@</script><script id="model" type="application/json">@@model@@</script>
+<script type="module">
+@@engine@@
+{
+@@decide@@
+@@runtime@@
+@@sources@@
+@@app@@
+}
+</script></html>

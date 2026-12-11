@@ -1,0 +1,167 @@
+{
+  "prefixTicks": 202,
+  "held": {
+    "maxDriftMm": 33.697612314308394,
+    "maxRootFrameMm": 596.8414450127913,
+    "transitions": [
+      {
+        "tick": 13,
+        "from": "stop:100",
+        "to": "start:20",
+        "why": "W down",
+        "shared": 4,
+        "rootJump": 0.051821697632030234,
+        "speedJump": 0.06746268109566914,
+        "maxAngle": 16.320040700216857
+      },
+      {
+        "tick": 94,
+        "from": "start:100",
+        "to": "walk:16",
+        "why": "start end",
+        "shared": 2,
+        "rootJump": 0.005060091034193783,
+        "speedJump": 0.06643704525590921,
+        "maxAngle": 25.104873230765627
+      },
+      {
+        "tick": 199,
+        "from": "walk:120",
+        "to": "stop:0",
+        "why": "W up",
+        "shared": 1,
+        "rootJump": 0.5968414450127912,
+        "speedJump": 0.16421321729952998,
+        "maxAngle": 38.71977205064516
+      },
+      {
+        "tick": 301,
+        "from": "stop:100",
+        "to": "turnMirror:0",
+        "why": "step-turn",
+        "shared": 1,
+        "rootJump": 0.031041616234188073,
+        "speedJump": 0.5967916142915682,
+        "maxAngle": 177.66927455446864
+      }
+    ]
+  },
+  "reversed": {
+    "maxDriftMm": 33.697612314308394,
+    "maxRootFrameMm": 596.8414450127913,
+    "transitions": [
+      {
+        "tick": 13,
+        "from": "stop:100",
+        "to": "start:20",
+        "why": "W down",
+        "shared": 4,
+        "rootJump": 0.051821697632030234,
+        "speedJump": 0.06746268109566914,
+        "maxAngle": 16.320040700216857
+      },
+      {
+        "tick": 94,
+        "from": "start:100",
+        "to": "walk:16",
+        "why": "start end",
+        "shared": 2,
+        "rootJump": 0.005060091034193783,
+        "speedJump": 0.06643704525590921,
+        "maxAngle": 25.104873230765627
+      },
+      {
+        "tick": 199,
+        "from": "walk:120",
+        "to": "stop:0",
+        "why": "W up",
+        "shared": 1,
+        "rootJump": 0.5968414450127912,
+        "speedJump": 0.16421321729952998,
+        "maxAngle": 38.71977205064516
+      }
+    ]
+  },
+  "mirrored": {
+    "maxDriftMm": 33.697612314308394,
+    "maxRootFrameMm": 596.8414450127913,
+    "transitions": [
+      {
+        "tick": 13,
+        "from": "stop:100",
+        "to": "start:20",
+        "why": "W down",
+        "shared": 4,
+        "rootJump": 0.051821697632030234,
+        "speedJump": 0.06746268109566914,
+        "maxAngle": 16.320040700216857
+      },
+      {
+        "tick": 94,
+        "from": "start:100",
+        "to": "walk:16",
+        "why": "start end",
+        "shared": 2,
+        "rootJump": 0.005060091034193783,
+        "speedJump": 0.06643704525590921,
+        "maxAngle": 25.104873230765627
+      },
+      {
+        "tick": 199,
+        "from": "walk:120",
+        "to": "stop:0",
+        "why": "W up",
+        "shared": 1,
+        "rootJump": 0.5968414450127912,
+        "speedJump": 0.16421321729952998,
+        "maxAngle": 38.71977205064516
+      },
+      {
+        "tick": 301,
+        "from": "stop:100",
+        "to": "turn:0",
+        "why": "step-turn",
+        "shared": 1,
+        "rootJump": 0.03529845461463728,
+        "speedJump": 0.5967916142915682,
+        "maxAngle": 66.76552343908264
+      }
+    ]
+  },
+  "releasedEarly": {
+    "maxDriftMm": 33.697612314308394,
+    "maxRootFrameMm": 228.1561113822248,
+    "transitions": [
+      {
+        "tick": 13,
+        "from": "stop:100",
+        "to": "start:20",
+        "why": "W down",
+        "shared": 4,
+        "rootJump": 0.051821697632030234,
+        "speedJump": 0.06746268109566914,
+        "maxAngle": 16.320040700216857
+      },
+      {
+        "tick": 69,
+        "from": "start:75",
+        "to": "stop:24",
+        "why": "W up during start",
+        "shared": 1,
+        "rootJump": 0.2281561113822248,
+        "speedJump": 0.3610960575444464,
+        "maxAngle": 28.991706168789296
+      },
+      {
+        "tick": 147,
+        "from": "stop:100",
+        "to": "turnMirror:0",
+        "why": "step-turn",
+        "shared": 1,
+        "rootJump": 0.031041616234188066,
+        "speedJump": 0.5967916142915682,
+        "maxAngle": 177.66927455446864
+      }
+    ]
+  }
+}

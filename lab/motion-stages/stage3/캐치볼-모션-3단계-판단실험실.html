@@ -55,10 +55,11 @@ export function decide(previous, input) {
   const {actor, controls = {}, sensor = null, event = null} = input;
   const {eye, yaw, canReplant, ownBall, air, controllable = true} = actor;
   const detection = visible(sensor,eye,controls.yaw ?? yaw,controls.pitch ?? 0);
-  const streak = detection ? previous.streak+1 : 0;
-  const tracking = detection && (previous.track !== null || streak >= t.reacquireTicks);
+  const newFlight = event === 'newFlight';
+  const streak = detection ? (newFlight ? 0 : previous.streak)+1 : 0;
+  const tracking = detection && ((!newFlight && previous.track !== null) || streak >= t.reacquireTicks);
   const sample = tracking ? sensor.p.slice() : null;
-  const last = tracking ? {p:sample, tick} : previous.last;
+  const last = tracking ? {p:sample, tick} : newFlight ? null : previous.last;
   const fresh = !!last && (tick-last.tick)*dt <= t.memorySeconds;
   // Last location can serve as a private search reference; it never moves or renders the ball.
   const missed = ownBall || event === 'newFlight' ? false : event === 'miss' || previous.missed;

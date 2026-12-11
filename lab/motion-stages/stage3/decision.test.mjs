@@ -111,7 +111,8 @@ test('next flight drops previous miss attribution',()=>{
 test('low airborne reading remains distinct from ground pickup',()=>{
  const f=h(), opts={event:'miss',sensor:sensor([0,.42,1]),controls:{pitch:rad(-50),pickup:true}};
  lock(f,opts);assert.equal(f(opts).pickupPoint,null);
- assert.equal(f({...opts,event:'newFlight'}).mode,'readLow');
+ assert.equal(f({...opts,event:'newFlight'}).mode,'ready');
+ const {event,...next}=opts; f(next); assert.equal(f(next).mode,'readLow');
 });
 test('seeded 8192-step sweep: hidden world changes have zero downstream effect',()=>{
  const a=h(),b=h();let sk=29753;
@@ -130,4 +131,16 @@ test('seeded 8192-step sweep: hidden world changes have zero downstream effect',
   if(ar.stepTurnYaw!==null)assert.ok(actor.canReplant && !actor.air);
   if(ar.pickupPoint)assert.ok(!actor.ownBall && !controls.move && ar.visibleBall);
  }
+});
+test('a new flight clears hidden old position and does not snap the head',()=>{
+ const f=h(), visible={sensor:sensor([2,1.4,5]),controls:{autonomous:true}};
+ lock(f,visible);const before=f(visible);
+ const r=f({...visible,event:'newFlight',sensor:sensor([-1,1.4,5],true)});
+ assert.equal(r.visibleBall,null);assert.equal(r.mode,'ready');
+ assert.ok(Math.abs(r.headYaw-before.headYaw)<=rad(320)/60+1e-9);
+});
+test('a visible new flight displays immediately but starts at observation one',()=>{
+ const f=h();lock(f);const opts={sensor:sensor([-1,1.4,5])};
+ const r=f({...opts,event:'newFlight'});assert.deepEqual(r.visibleBall,opts.sensor.p);
+ assert.equal(r.mode,'ready');assert.equal(f(opts).mode,'ready');assert.equal(f(opts).mode,'track');
 });
