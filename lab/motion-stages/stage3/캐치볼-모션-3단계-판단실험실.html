@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캐치볼 모션 실험실 · 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081017;color:#e8f1f7;font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 22px}small,.desc{color:#a9bec9}h1{font-size:clamp(26px,5vw,45px);margin:4px 0}.tag{color:#94e9bb;letter-spacing:.1em;font-weight:800}.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}button,select{font:inherit;color:inherit;background:#172b36;border:1px solid #537281;border-radius:7px;padding:7px 13px}button:hover{background:#294955}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:16px}.panel{border:1px solid #35515e;background:#12212a;border-radius:13px;padding:14px}.panel h2{font-size:17px;margin:0 0 8px}svg{display:block;width:100%;height:auto;background:#0b1720;border-radius:7px}#timeline{font:13px/1.6 ui-monospace,monospace;height:130px;overflow:auto;white-space:pre-wrap;color:#c6d5dd}input[type=range]{vertical-align:middle;accent-color:#94e9bb;max-width:43vw}dl{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:14px}dt{color:#abc2ce}dd{margin:0;color:#fff;text-align:right}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:22px 13px}}
+</style>
+<main>
+<small class="tag">CATCHBALL MOTION LAB &nbsp; / &nbsp; 03</small><h1>시선과 행동 판단</h1>
+<p class="desc">공이 현재 보이는지부터 판단합니다. 눈·머리의 목표와 방향 전환 요청을 분리했고, 아직 캐릭터 본이나 발을 움직이지 않습니다.</p>
+<div class="row"><label for="scene">장면</label><select id="scene"><option value="fly">가슴 높이 송구</option><option value="low">낮게 가라앉는 공</option><option value="loose">놓치고 굴러온 공</option><option value="turn">놓친 공이 옆으로</option></select>
+<button id="reset">처음</button><button id="run">재생</button><button id="step">한 프레임 ↪</button></div>
+<div class="grid"><section class="panel"><h2>관측 화면 · 현재 보이는 공만</h2>
+<svg viewBox="0 0 600 325" aria-label="공 관측 화면" role="img">
+<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#25404c"/></pattern></defs>
+<rect width="600" height="325" fill="url(#grid)"/><path d="M270 162H330 M300 142V182" fill="none" stroke="#698999"/><circle cx="300" cy="162" r="6" fill="none" stroke="#94e9bb"/><circle id="ball" r="8" fill="#f8f2d7" stroke="#f1b06f" stroke-width="2" visibility="hidden"/>
+</svg>
+<div class="row" style="margin-top:12px"><label>좌우 <input id="yaw" type="range" min="-180" max="180" value="0"><output id="yawN">0°</output></label><label>상하 <input id="pitch" type="range" min="-75" max="75" value="0"><output id="pitchN">0°</output></label></div>
+<p class="desc">← → ↑ ↓로 시선 이동 · E 줍기 요청 · W로 줍기 취소</p></section>
+<section class="panel"><h2>판단 결과</h2>
+<div class="row"><label><input type="checkbox" id="occlusion"> 시야 가림</label><label><input type="checkbox" id="replant"> 발 바꿀 수 있음</label><label><input type="checkbox" id="auto"> 관측 따라보기(파트너)</label></div>
+<dl><dt>행동</dt><dd id="mode"></dd><dt>보이는 공</dt><dd id="seen"></dd><dt>눈 / 머리 (좌우)</dt><dd id="head"></dd><dt>몸 돌리기</dt><dd id="turn"></dd><dt>줍기</dt><dd id="pick"></dd><dt>시각</dt><dd id="time"></dd></dl>
+<div class="row"><button id="pickup">줍기 요청</button><button id="move">이동으로 취소</button></div>
+<h2 style="margin-top:16px">상태가 바뀐 프레임</h2><div id="timeline"></div></section></div>
+</main>
+<script type="module">
+// Stage 3 owns intent only. Axes: Y up, yaw=0 points along +Z, radians/metres/seconds.
+const RAD = Math.PI / 180;
+export const wrap = x => Math.atan2(Math.sin(x), Math.cos(x));
+export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+export const TUNING = Object.freeze({
+  halfFovH: 48 * RAD, halfFovV: 33 * RAD,
+  reacquireTicks: 3, turnEnter: 62 * RAD, turnExit: 26 * RAD,
+  headLimit: 48 * RAD, eyeLimit: 18 * RAD, headRate: 320 * RAD,
+  memorySeconds: 0.38,
+  pickupOfferMeters: 1.1, nearGroundMeters: 0.22, lowReadMeters: 0.6,
+});
+export const initial = () => ({
+  tick: 0, streak: 0, track: null, last: null, head: 0, headPitch: 0,
+  turn: false, pickup: false, missed: false,
+});
+export function angles(eye, p) {
+  const [x,y,z] = p.map((v,i) => v - eye[i]);
+  return [Math.atan2(x,z),Math.atan2(y,Math.hypot(x,z))];
+}
+function visible(sensor, eye, yaw, pitch) {
+  if (!sensor || sensor.occluded || !Array.isArray(sensor.p) ||
+      sensor.p.length !== 3 || !sensor.p.every(Number.isFinite)) return false;
+  const [a,b] = angles(eye, sensor.p);
+  return Math.abs(wrap(a-yaw)) <= TUNING.halfFovH && Math.abs(b-pitch) <= TUNING.halfFovV;
+}
+// Sensor is one current sample (+ occlusion), never known trajectory or future collision.
+// Actor pose/contact is read-only. 'canReplant' comes from the locomotion owner.
+export function decide(previous, input) {
+  const t = TUNING, dt = 1/60, tick = previous.tick+1;
+  const {actor, controls = {}, sensor = null, event = null} = input;
+  const {eye, yaw, canReplant, ownBall, air, controllable = true} = actor;
+  const detection = visible(sensor,eye,controls.yaw ?? yaw,controls.pitch ?? 0);
+  const streak = detection ? previous.streak+1 : 0;
+  const tracking = detection && (previous.track !== null || streak >= t.reacquireTicks);
+  const sample = tracking ? sensor.p.slice() : null;
+  const last = tracking ? {p:sample, tick} : previous.last;
+  const fresh = !!last && (tick-last.tick)*dt <= t.memorySeconds;
+  // Last location can serve as a private search reference; it never moves or renders the ball.
+  const missed = ownBall || event === 'newFlight' ? false : event === 'miss' || previous.missed;
+  const moving = !!controls.move;
+  const ground = tracking && sample[1] <= t.nearGroundMeters;
+  const distance = tracking ? Math.hypot(sample[0]-eye[0],sample[2]-eye[2]) : Infinity;
+  const pickup = controllable && !ownBall && missed && !moving && tracking && ground &&
+    distance<=t.pickupOfferMeters && (previous.pickup || !!controls.pickup);
+  const target = controls.autonomous
+    ? tracking ? angles(eye,sample) : fresh ? angles(eye,last.p) : [yaw,0]
+    : [controls.yaw ?? yaw, controls.pitch ?? 0];
+  const err = wrap(target[0]-yaw);
+  const headGoal = clamp(err,-t.headLimit,t.headLimit);
+  const head = previous.head + clamp(headGoal-previous.head,-t.headRate*dt,t.headRate*dt);
+  const pitchGoal = clamp(target[1],-t.headLimit,t.headLimit);
+  const headPitch = previous.headPitch + clamp(pitchGoal-previous.headPitch,-t.headRate*dt,t.headRate*dt);
+  const turn = controllable && (previous.turn ? Math.abs(err)>t.turnExit : Math.abs(err)>=t.turnEnter);
+  const stepTurn = turn && canReplant && !air && !pickup;
+  const mode = !controllable ? 'recover' : ownBall ? 'hold' : pickup ? 'offerPickup' :
+    missed ? (tracking ? 'locateLoose' : 'search') : tracking ? (sample[1] <= t.lowReadMeters ? 'readLow' : 'track') :
+    fresh ? 'search' : 'ready';
+  return {
+    state:{tick,streak,track:sample,last:fresh ? last : null,head,headPitch,turn,pickup,missed},
+    intent:{
+      mode, detection, visibleBall:detection ? sensor.p.slice() : null,
+      headYaw:head, headPitch, eyeYaw:clamp(err-head,-t.eyeLimit,t.eyeLimit),
+      eyePitch:clamp(target[1]-headPitch,-t.eyeLimit,t.eyeLimit),
+      turnPending:turn, stepTurnYaw:stepTurn ? target[0] : null,
+      pickupPoint:pickup ? sample : null,
+    },
+  };
+}
+
+const $=id=>document.getElementById(id), rad=Math.PI/180, eye=[0,1.6,0];
+let state=initial(), n=0, running=false,lastTime=null, debt=0, sig='', queued={};
+const labels={ready:'준비',track:'공 읽기',readLow:'낮은 공 읽기',search:'공 다시 찾기',locateLoose:'놓친 공 찾음',offerPickup:'줍기 동작 요청',hold:'홀드',recover:'회복'};
+function fixture(){
+ const k=Math.min(n,95)/95, i=$('scene').value;
+ // Synthetic sensors only: not an aerodynamic or kinematic reference.
+ if(i==='fly')return [k*.75,1.55-.14*k,7-5.5*k];
+ if(i==='low')return [.4*k,1.55-1.45*k*k,7-5.5*k];
+ if(i==='turn')return [5-2*k,.08,1];
+ return [0,.08,1.15-.27*k];
+}
+function update(actions={}){
+ const yaw=Number($('yaw').value)*rad,pitch=Number($('pitch').value)*rad;
+ const sample=fixture(), event=['loose','turn'].includes($('scene').value)?'miss':null;
+ const out=decide(state,{actor:{eye,yaw:0,canReplant:$('replant').checked,ownBall:false,air:false},controls:{yaw,pitch,autonomous:$('auto').checked,...actions},sensor:{p:sample,occluded:$('occlusion').checked},event});
+ state=out.state;const r=out.intent;
+ $('yawN').value=Math.round(yaw/rad)+'°';$('pitchN').value=Math.round(pitch/rad)+'°';
+ $('mode').textContent=labels[r.mode];$('seen').textContent=r.detection?'있음':'없음';$('head').textContent=[r.eyeYaw,r.headYaw].map(a=>Math.round(a/rad)+'°').join(' / ');
+ const turn=r.stepTurnYaw!==null?'발 디딤 요청':r.turnPending?'접지 대기':'없음'; $('turn').textContent=turn;
+ $('pick').textContent=r.pickupPoint?'요청됨 (접촉 아님)':'없음';$('time').textContent=(n/60).toFixed(2)+'초';
+ const ball=$('ball');ball.setAttribute('visibility',r.visibleBall?'visible':'hidden');
+ if(r.visibleBall){const [az,el]=angles(eye,r.visibleBall);
+ ball.setAttribute('cx',300+300*wrap(az-yaw)/TUNING.halfFovH);ball.setAttribute('cy',162.5-162.5*(el-pitch)/TUNING.halfFovV);}
+ const s=[r.mode,r.detection,turn,!!r.pickupPoint].join('|');
+ if(s!==sig){ $('timeline').prepend(document.createTextNode(n+'f · '+labels[r.mode]+' · '+turn+'\n'));
+  if($('timeline').childNodes.length>25)$('timeline').lastChild.remove();sig=s;}
+}
+function advance(actions={}){n++;update(actions);}
+function control(actions={}){if(running)Object.assign(queued,actions);else advance(actions);}
+function reset(){
+ state=initial();n=0;queued={};debt=0;running=false;lastTime=null;sig='';
+ $('run').textContent='재생';$('timeline').replaceChildren();$('yaw').value='0';$('pitch').value=$('scene').value==='loose'?'-55':'0';
+ $('occlusion').checked=false;$('replant').checked=false;$('auto').checked=false;
+ update();
+}
+$('reset').onclick=$('scene').onchange=reset;
+$('run').onclick=()=>{if(n>=95){state=initial();n=0;sig='';$('timeline').replaceChildren();}
+ running=!running;lastTime=null;debt=0;$('run').textContent=running?'일시정지':'재생';};
+$('step').onclick=()=>{if(running)$('run').click();advance();};
+$('move').onclick=()=>control({move:true});$('pickup').onclick=()=>control({pickup:true});
+for(const id of ['occlusion','replant','auto','yaw','pitch']) $(id).oninput=()=>control();
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select')&& e.code.startsWith('Arrow'))return;
+ const key=e.code;const effort={ArrowLeft:['yaw',-5],ArrowRight:['yaw',5],ArrowDown:['pitch',-5],ArrowUp:['pitch',5]}[key];
+ if(effort){e.preventDefault();const el=$(effort[0]);el.value=clamp(Number(el.value)+effort[1],Number(el.min),Number(el.max));control();}
+ else if(key==='KeyE'&&!e.repeat)control({pickup:true});else if(key==='KeyW')control({move:true});});
+function frame(now){
+ if(running){if(lastTime!==null)debt+=Math.min(100,now-lastTime);lastTime=now;
+ while(debt>=1000/60 && n<95){debt-=1000/60;advance(queued);queued={};}
+ if(n>=95){running=false;$('run').textContent='재생';}}
+ requestAnimationFrame(frame);
+}
+reset();requestAnimationFrame(frame);
+</script>
+</html>
