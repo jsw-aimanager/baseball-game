@@ -34,17 +34,25 @@ function finishVisiblePoseEvents(side){
  }
  if(action?.kind==='extract'&&ball.attachment==='bare'&&age>=.30&&
   (side!=='player'||(Math.abs(wrap(action.bodyYaw-bodyYaw))<.12&&(action.lowDelivery||a.low<.05)))){
+  if(action.editOnly){
+   if(sim-ball.caughtAt>=450){a.action=null;gripEditor.transferred()}
+   return;
+  }
   a.action={...action,kind:'delivery',at:sim,fromPose:fromPose()};
   log('delivery',{side,handGap:contactFrame(side,'bare').position.distanceTo(contactFrame(side).position)});
  }
  const phase=action?.kind==='delivery'?age/(action.duration||.85):0;
  if(action?.kind==='delivery'&&!action.released&&phase>=.52&&ball.owner===side&&ball.attachment==='bare'){
   action.released=true;
-  const socket=contactFrame(side,'bare').position;
+  const frame=contactFrame(side,'bare'),socket=frame.position;
   ball.p.copy(socket);ball.prev.copy(socket);
   // Legacy throw recipe is deliberately unchanged in this slice. Velocity,
   // orientation, and RPM are NOT yet derived from fingertip motion.
-  ball.v.fromArray(action.snapshot.v);ball.w=[...action.snapshot.w];ball.q=[...action.snapshot.q];
+  ball.v.fromArray(action.snapshot.v);ball.w=[...action.snapshot.w];const edited=gripEditor.world(frame);
+  ball.q=edited??[...action.snapshot.q];
+  ball.recordGripStep=!!edited;
+  if(edited)log('grip-release',{q:edited,hand:frame.orientation.toArray()});
+  gripEditor.reset();
   ball.params={...action.snapshot.params};ball.owner=null;ball.phase='flight';
   ball.lastThrower=side;ball.releaseTick=ticks;ball.releasedAt=sim;
   stage=side==='player'?'throw':'receive';released=true;releaseAt=sim;throwPlan=null;

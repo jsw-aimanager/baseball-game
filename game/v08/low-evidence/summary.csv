@@ -1,0 +1,11 @@
+﻿case,setting_kmh,down_ms,shift_ms,phase,caught,sample_ms,ball_y_mm,pocket_y_mm,gap_mm,arm_mm,required_mm
+original,60,280,0,flight,False,1278,639.83,355.04,334.93,546.65,262.43
+neutral,60,0,0,flight,False,1252,804.91,890.0,88.05,470.14,529.91
+aim,60,280,0,flight,True,1250,817.38,781.35,62.38,469.89,501.92
+early,60,0,400,flight,False,1252,804.91,890.0,88.05,470.14,529.91
+shift,60,0,1090,flight,True,1246,842.21,817.38,53.2,509.35,543.47
+far,60,280,1090,flight,False,1254,792.41,781.35,1569.17,469.89,1828.91
+bounce,54,780,0,bounce,False,1482,173.59,600.72,477.04,506.02,786.31
+roller,40,1020,0,rolling,False,3522,36.6,527.11,815.8,546.65,1097.15
+lower,58,560,0,flight,True,1308,617.97,677.0,72.24,477.68,541.93
+down-limit,60,1500,0,flight,False,1266,716.72,492.42,262.18,546.65,313.43

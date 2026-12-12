@@ -1,0 +1,81 @@
+[
+  {
+    "type": "lock",
+    "t": 502,
+    "id": 1,
+    "locked": true
+  },
+  {
+    "type": "lock",
+    "t": 3002,
+    "id": 1,
+    "locked": false
+  },
+  {
+    "type": "lock",
+    "t": 9052,
+    "id": 1,
+    "locked": true
+  },
+  {
+    "type": "grip-request",
+    "t": 9202,
+    "id": 1,
+    "menuState": "play",
+    "can": true
+  },
+  {
+    "type": "grip-transfer-request",
+    "t": 9202,
+    "id": 1
+  },
+  {
+    "type": "grip-open",
+    "t": 10068,
+    "id": 1,
+    "gap": 0.00043364825230836346,
+    "generation": 3
+  },
+  {
+    "type": "lock",
+    "t": 10068,
+    "id": 1,
+    "locked": false
+  },
+  {
+    "type": "grip-cancel",
+    "t": 10068,
+    "id": 1
+  },
+  {
+    "type": "lock",
+    "t": 10068,
+    "id": 1,
+    "locked": true
+  },
+  {
+    "type": "lock",
+    "t": 10068,
+    "id": 1,
+    "locked": false
+  },
+  {
+    "type": "grip-request",
+    "t": 10398,
+    "id": 1,
+    "menuState": "play",
+    "can": true
+  },
+  {
+    "type": "grip-open",
+    "t": 10664,
+    "id": 1,
+    "gap": 0.1607852420876419,
+    "generation": 3
+  },
+  {
+    "type": "grip-cancel",
+    "t": 10664,
+    "id": 1
+  }
+]

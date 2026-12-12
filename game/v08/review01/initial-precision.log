@@ -1,0 +1,12 @@
+standing 16 3.553147333202946e-15 9.02262215757079e-15
+post 16 3.553147333202946e-15 5.6961895252290584e-15
+standing 8 4.440892098500626e-16 6.661338147750939e-16
+post 8 4.440892098500626e-16 6.661338147750939e-16
+standing 28 0.0 0.0
+post 28 0.0 0.0
+Traceback (most recent call last):
+  File "precision.py", line 12, in <module>
+    assert all(x['samples']==y['samples'] for x,y in zip(a,b) if x['mode']!='pre')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+initial precision status 1

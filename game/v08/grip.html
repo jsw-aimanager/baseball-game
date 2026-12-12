@@ -1,0 +1,19 @@
+<style>
+#editGrip{position:fixed;bottom:13%;right:3%;z-index:40;background:#123333;color:white;border:1px solid #72d7b3;border-radius:24px;padding:9px 17px}
+#gripDialog{width:min(440px,90vw);padding:16px;background:#11272e;color:#f5f6ed;border:1px solid #426365;border-radius:20px;font:14px system-ui}
+#gripDialog::backdrop{background:#061419bb}
+#gripDialog div,#gripDialog div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#gripDialog canvas{opacity:1;display:block;position:static;width:100%;height:min(40vh,350px);touch-action:none;cursor:grab;border-radius:12px;margin:10px 0}
+#gripDialog button{color:white;background:#25434c;border:0;border-radius:10px;margin:0;padding:8px 13px;font:inherit}
+#gripDialog button:disabled{opacity:.4}
+#gripDialog #gripApply{background:#8fe3bc;color:#11272e;font-weight:bold}
+#gripStatus{display:block;margin:10px 0;color:#a5edd7}
+</style>
+<button id="editGrip" hidden>그립 수정 · R</button>
+<dialog id="gripDialog" aria-label="그립 수정">
+<div><strong>그립 수정　/　오른손</strong><span>실밥 위상</span></div>
+<canvas id="gripView"></canvas>
+공을 잡고 드래그하세요. 구속과 회전축, RPM은 유지됩니다.
+<output id="gripStatus"></output>
+<div><button id="fourGrip">포심</button><button id="twoGrip">투심</button><span style="flex:1"></span><button id="gripCancel">취소</button><button id="gripApply">적용</button></div>
+</dialog>

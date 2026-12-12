@@ -1,0 +1,37 @@
+[
+  {
+    "distance": 8,
+    "shift": 0,
+    "samples": 28,
+    "maxPathDelta_m": 5.095246377785861e-16,
+    "maxVelocityDelta_mps": 0.0
+  },
+  {
+    "distance": 16,
+    "shift": 0,
+    "samples": 48,
+    "maxPathDelta_m": 4.47545209131181e-16,
+    "maxVelocityDelta_mps": 0.0
+  },
+  {
+    "distance": 28,
+    "shift": 0,
+    "samples": 79,
+    "maxPathDelta_m": 8.899114524108741e-16,
+    "maxVelocityDelta_mps": 0.0
+  },
+  {
+    "distance": 16,
+    "shift": 520,
+    "samples": 48,
+    "maxPathDelta_m": 6.684427777288335e-16,
+    "maxVelocityDelta_mps": 0.0
+  },
+  {
+    "distance": 28,
+    "shift": 1150,
+    "samples": 80,
+    "maxPathDelta_m": 0.0,
+    "maxVelocityDelta_mps": 0.0
+  }
+]

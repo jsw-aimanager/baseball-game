@@ -1,5 +1,6 @@
 """Build a standalone 0.8 development candidate with visible contact authority."""
 import argparse
+import json
 import base64
 from pathlib import Path
 import re
@@ -29,9 +30,25 @@ def one(s,old,new):
 find=re.search(r"import \{makeHuman\} from 'data:text/javascript;base64,([^']+)';",html)
 if not find:raise ValueError('Missing embedded skin')
 human=base64.b64decode(find[1]).decode('utf-8')
-human=one(human,"    const handVertices = [], soleVertices", """    const visibleGrip = new T.Object3D();
+human=one(human,"    const handVertices = [], soleVertices", """    // Match the neutral rig target (1.33 in rig units). The visual pose
+    // translates the bind pelvis down .025, so undo that once at bind time.
+    // Only the rendered upper spine moves this landmark after binding.
+    const chestAim = new T.Object3D();
+    chestAim.name = 'Receiving chest center';
+    // Subtract in world units before converting back to bone-local.
+    // This keeps the standing target bit-stable across the rig scale.
+    const neutralSpine = points[jointIndex.get('Spine2')].clone();
+    neutralSpine.y -= .025;
+    chestAim.position.set(0,1.33,0).multiply(rig.root.scale)
+        .sub(neutralSpine.multiply(rig.root.scale)).divide(rig.root.scale);
+    byName.Spine2.add(chestAim);
+    const visibleGrip = new T.Object3D();
     visibleGrip.name = 'Visible right-hand ball center';
-    visibleGrip.position.copy(bindHands.Right.socket);
+    const {direction:yGrip,palm:zGrip,socket:gripOffset}=bindHands.Right;
+    const xGrip=yGrip.clone().cross(zGrip).normalize();
+    visibleGrip.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xGrip,yGrip,zGrip));
+    gripOffset.set(0,0,0).addScaledVector(xGrip,-.02817).addScaledVector(yGrip,.096).addScaledVector(zGrip,.0465);
+    visibleGrip.position.copy(gripOffset);
     byName.RightHand.add(visibleGrip);
     visualGlove.name = 'Visible glove mesh and pocket';
     visualPocket.name = 'Visible glove ball center';
@@ -44,11 +61,20 @@ b=human.index("        visualGlove.scale.copy(rig.glove.scale);",a)
 human=human[:a]+"""        visualGlove.position.copy(rig.glove.position).applyQuaternion(gloveBind);
         visualGlove.quaternion.copy(gloveBind).multiply(rig.glove.quaternion);
 """+human[b:]
+human=one(human,"    const sampleVertex = i =>", """    const handSet=new Set(handVertices), handFaces=[];
+    for(let i=0;i<asset.faces.length;i+=3){
+        const tri=asset.faces.slice(i,i+3);
+        if(tri.every(v=>handSet.has(v)))handFaces.push(...tri);
+    }
+    const sampleVertex = i =>""")
 human=one(human,"return {pose, root, body, arms, metrics, handContact};",
- "return {pose, root, body, arms, metrics, handContact, visualGlove, visiblePocket:visualPocket, visibleGrip, leftWrist:byName.LeftHand, leftShoulder:byName.LeftArm, barePalm:bindHands.Right.palm};")
+ "return {pose, root, body, arms, metrics, handContact, chestAim, handVertices,handFaces,sampleVertex,visualGlove, visiblePocket:visualPocket, visibleGrip, leftWrist:byName.LeftHand, leftShoulder:byName.LeftArm, barePalm:bindHands.Right.palm};")
 html=one(html,find[0],"import {makeHuman} from 'data:text/javascript;base64,"+base64.b64encode(human.encode()).decode()+"';")
 
 head,script=html.rsplit('<script type="module">',1)
+# Sample once during partner preparation. No retargeting after this read.
+script=one(script,"aimTarget=wp(player.bones.chest);",
+           "aimTarget=wp(humanBodies.player.chestAim);")
 script=one(script,"gripGoal:ball.owner===side&&ball.attachment==='bare'?ball.p:null,",
   "gripGoal:action?.kind==='extract'||(ball.owner===side&&ball.attachment==='bare')?wp(a.rig.grip):null,")
 # Remove game-state transactions from the legacy pose proposal; group those
@@ -92,5 +118,44 @@ script=one(script,"updateProjectionForViewport();poseHumans();renderer.render",
 head=one(head,"<title>캐치볼 0.7.3.1</title>","<title>캐치볼 0.8 · 포구판정 후보</title>")
 head=one(head,"<h1>캐치볼 0.7.3.1</h1>","<h1>캐치볼 0.8 · 판정 후보</h1>")
 head=one(head,"<small>CATCHBALL / 0.7.3.1</small>","<small>CATCHBALL / 0.8 CONTACT LAB</small>")
+presets={d['preset']:d for d in (json.loads((here/name).read_text(encoding="utf8")) for name in ["포심 그립.json","투심 그립.json"])}
+editor=one((here/'grip.js').read_text(encoding='utf8'),'GRIP_PRESETS',json.dumps(presets,ensure_ascii=False))
+head+=(here/'grip.html').read_text(encoding='utf8')
+script=one(script,'function contactFrame(',editor+'\nfunction contactFrame(')
+script=one(script,'function start(){resetRun();','function start(){gripEditor.reset();resetRun();')
+script=one(script,'function catchBall(side,hand,kind){','function catchBall(side,hand,kind){gripEditor.reset();')
+script=one(script,'ball.p.copy(carryInFrame(contactFrame(ball.owner,ball.attachment)));',
+    'const frame=contactFrame(ball.owner,ball.attachment);ball.p.copy(carryInFrame(frame));ball.q=gripEditor.world(frame)??ball.q;')
+script=one(script,"updateProjectionForViewport();renderer.render","gripEditor.update();updateProjectionForViewport();renderer.render")
+script=one(script,"if(action?.kind==='extract'){const from=", "if(action?.kind==='extract'&&!action.fromBare){const from=")
+script=one(script,"if(e.target!==canvas)move(e)","if(menuState==='play'&&e.target!==canvas&&!e.target.closest?.('#editGrip,#gripDialog'))move(e)")
+script=one(script,"kind:'extract',snapshot:d.snapshot","kind:'extract',fromBare:ball.attachment==='bare',snapshot:d.snapshot")
+script=one(script,'ball.q=state.q;',"""ball.q=state.q;
+ if(ball.recordGripStep){
+  log('grip-first-step',{q:[...ball.q],v:arr(ball.v),p:arr(ball.p),h});
+  ball.recordGripStep=false;
+ }""")
+head=one(head,"function startReturnCharge(e){","function startReturnCharge(e){if(window.V06?.snapshot.actions.player==='extract')return;")
+# Place the standing receiving pocket at the upper chest. The offset follows
+# the existing crouch blend and never reads distance or the incoming path.
+script=one(script,"new T.Vector3(.02,0,-.30).applyQuaternion(r.root.quaternion)",
+    "new T.Vector3(.02,side==='player'?.080:0,-.30).applyQuaternion(r.root.quaternion)")
+head=one(head,"<title>캐치볼 0.8 · 포구판정 후보</title>","<title>캐치볼 0.8 · 글러브 준비 자세</title>")
+head=one(head,'function move(e){',(here/'pointer.js').read_text(encoding='utf8')+'\nfunction move(e){')
+start=head.index('function move(e){')
+end=head.index('canvas.onpointermove=move;',start)
+movement=head[start:end].replace('e.movementX||0','dx').replace('e.movementY||0','dy')
+movement=one(movement,"if(menuState!=='play'||!running)return;", """if(menuState!=='play'||!running)return;
+ const [dx,dy]=lockMotion.delta(e);""")
+head=head[:start]+movement+head[end:]
+script=one(script,'function requestLock(){try{','function requestLock(){lockMotion.begin();try{')
+script=one(script,"canvas.requestPointerLock()?.catch(e=>{msg","canvas.requestPointerLock()?.catch(e=>{lockMotion.failed();msg")
+script=one(script,"catch(e){log('lock-error'","catch(e){lockMotion.failed();log('lock-error'")
+script=one(script,"function updateRig(side,dt){",(here/'low-aim.js').read_text(encoding='utf8')+'\nfunction updateRig(side,dt){')
+script=one(script,"target.lerp(ground,low);normal=side==='player'?viewDirection():forward.clone();",
+ """if(side==='player'&&a.crouchOverride&&low>0&&!action){
+    ground.y=lowReadyHeight(humanBodies.player,cameraLookTarget);
+   }
+   target.lerp(ground,low);normal=side==='player'?viewDirection():forward.clone();""")
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(head+'<script type="module">'+script,encoding='utf-8')

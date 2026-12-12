@@ -1,0 +1,78 @@
+{
+  "first": {
+    "frames": 31,
+    "first": [
+      7840.699999999953,
+      1338
+    ],
+    "last": [
+      14085.59999999986,
+      7922
+    ],
+    "events": [
+      [
+        2480,
+        "transfer",
+        "partner"
+      ],
+      [
+        2968,
+        "release",
+        "partner"
+      ],
+      [
+        6632,
+        "transfer",
+        "player"
+      ],
+      [
+        7088,
+        "release",
+        "player"
+      ],
+      [
+        7382,
+        "catch",
+        "partner"
+      ]
+    ]
+  },
+  "side": {
+    "frames": 46,
+    "first": [
+      4381.199999999953,
+      1292
+    ],
+    "last": [
+      9669.399999999907,
+      6540
+    ],
+    "events": [
+      [
+        2544,
+        "transfer",
+        "partner"
+      ],
+      [
+        3040,
+        "release",
+        "partner"
+      ],
+      [
+        5168,
+        "transfer",
+        "player"
+      ],
+      [
+        5608,
+        "release",
+        "player"
+      ],
+      [
+        5888,
+        "catch",
+        "partner"
+      ]
+    ]
+  }
+}

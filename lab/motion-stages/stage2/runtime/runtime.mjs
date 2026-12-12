@@ -1,3 +1,4 @@
+import {supportSolver} from './support.mjs';
 import {initial,decide,wrap} from '../../stage3/decision.mjs';
 const D=Math.PI/180;
 export const rotate = ([x,y,z],a)=>[Math.cos(a)*x-Math.sin(a)*z,y,Math.sin(a)*x+Math.cos(a)*z];
@@ -14,13 +15,14 @@ function pose(c,i){
      ((i===0||i===c.target_root.length-1)?c.dt:2*c.dt);
  return {root,b,contacts,speed,heading:qHead(b[0])};
 }
-export function makeLibrary(data){
- const ready={};
+export function makeLibrary(data,joints){
+ const ready={joints};
  for(const [name,c] of Object.entries(data))
   ready[name]=c.target_root.map((_,i)=>pose(c,i));
  return ready;
 }
 export function runner(lib, continuous=false){
+ const solve=supportSolver(lib.joints);
  const world=(p,o,y)=>add(rotate(p,y),o);
  let consumedLook=null, pending=0, name='stop', i=lib.stop.length-1, yaw=-lib.stop[i].heading,
    origin=rotate([-lib.stop[i].root[0],0,-lib.stop[i].root[2]],yaw),
@@ -79,8 +81,9 @@ export function runner(lib, continuous=false){
    }
    for(const id of windows.keys()) if(!current.has(id))windows.delete(id);
    const drift=Math.max(0,...p.contacts.map(([id,pt])=>dist(world(pt,origin,yaw),windows.get(id))));
-   return {tick,name,i,phase,contacts:p.contacts.length,drift,root:after,b:p.b,yaw,heading:wrap(yaw+p.heading),
-     moved:dist(after,before),turnPending:d.intent.turnPending,accepted,transition:transitions.at(-1)?.tick===tick?transitions.at(-1):null};
+   const solved=solve(after,p.b,yaw,p.contacts.map(([id,pt])=>[id,world(pt,origin,yaw)]),transitions.at(-1)?.tick===tick);
+   return {tick,name,i,phase,contacts:p.contacts.length,rawDrift:drift,...solved,yaw,heading:wrap(yaw+p.heading),
+     rawMoved:dist(after,before),turnPending:d.intent.turnPending,accepted,transition:transitions.at(-1)?.tick===tick?transitions.at(-1):null};
  }
  return {step};
 }

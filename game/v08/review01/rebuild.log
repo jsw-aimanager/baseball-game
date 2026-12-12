@@ -1,0 +1,13 @@
+3c823dfb6686c0e5b695984ba6a74a52387a8dad891ef148aabd41fc2fad4e1c  stance.html
+3c823dfb6686c0e5b695984ba6a74a52387a8dad891ef148aabd41fc2fad4e1c  review01/rebuild-base.html
+PASS
+PASS early/late warp, relative motion, normal unlock, failed lock
+✔ pointer.test.mjs (132.113775ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.044484
