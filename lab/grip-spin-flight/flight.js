@@ -5,7 +5,7 @@ const P=window.BallPhysics, axesOptions={
   launchX:['릴리스 좌우 (m)',0,-2,2,.01], launchY:['릴리스 높이 (m)',1.65,.08,3,.01],
   launchTgt:['비교면 거리 (m)',18,2,45,.1]
 }, aeroOptions={
-  airDrag:['항력 계수 Cd',.35,0,.7,.01], airSeam:['실밥 반응 계수',.08,0,.2,.001],
+  airHeight:['실밥 높이 (mm)',.7874,0,1.4,.0001], airDrag:['항력 계수 Cd',.35,0,.7,.01], airSeam:['실밥 반응 계수',.08,0,.2,.001],
   airX:['횡풍 +X (m/s)',0,-15,15,.1], airY:['상향풍 +Y (m/s)',0,-15,15,.1], airZ:['역풍 +Z (m/s)',0,-15,15,.1]
 };
 function inputGroup(target,params){
@@ -30,13 +30,18 @@ function readOpts(){
   ?V(Math.cos(axis)*Math.cos(gyro),Math.sin(axis)*Math.cos(gyro),-Math.sin(gyro)).applyQuaternion(baseball.quaternion)
   :right.multiplyScalar(Math.cos(axis)*Math.cos(gyro)).addScaledVector(up,Math.sin(axis)*Math.cos(gyro)).addScaledVector(forward,Math.sin(gyro));
  direction.normalize();
- const q=baseball.quaternion.toArray(), w=direction.clone().multiplyScalar(opts.launchRPM*2*Math.PI/60).toArray();
+ const q=baseball.quaternion.toArray();let w=direction.clone().multiplyScalar(opts.launchRPM*2*Math.PI/60).toArray();
  const state={t:0,p:[opts.launchX,opts.launchY,0],v:forward.multiplyScalar(opts.launchSpeed/3.6).toArray(),q,distance:0};
- return {opts,state,w,axis:direction.toArray(),mode:ballFixed?'ball':'world',air:{angularVelocity:w,drag:opts.airDrag,seam:opts.airSeam,seamOn:$('useSeams').checked,wind:[opts.airX,opts.airY,opts.airZ],ground:false,useOLB3:true}};
+ let release=null;
+ if($('contactMode').checked){
+  release=applyRelease(state,w);state.v=release.v;w=release.w;
+  if(release.rpm>1e-8)direction.fromArray(release.axis)
+ }
+ return {opts,state,w,axis:direction.toArray(),release,mode:ballFixed?'ball':'world',air:{angularVelocity:w,drag:opts.airDrag,seam:opts.airSeam,seamOn:$('useSeams').checked,wind:[opts.airX,opts.airY,opts.airZ],ground:false,useOLB3:true,seamExperiment:true,seamHeightMm:opts.airHeight}};
 }
 const gripArrow=new ArrowHelper(V(1,0,0),ctr,.085,0xeec080,.012,.005);scene.add(gripArrow);
 function updateGripAxis(){
- try{const o=readOpts();gripArrow.setDirection(V(...o.axis));gripArrow.visible=o.opts.launchRPM!==0}catch{gripArrow.visible=false}
+ try{const o=readOpts();gripArrow.setDirection(V(...o.axis));gripArrow.visible=P.length(o.w)>1e-9}catch{gripArrow.visible=false}
 }
 function writeGripQuaternion(q){
  const e=new Euler().setFromQuaternion(q,'YXZ');
@@ -92,13 +97,13 @@ function drawSpin(){
  spinRenderer.render(spinScene,spinCamera);
  const rel=o.state.v.map((v,i)=>v-o.air.wind[i]);
  const trans=o.w.some(Boolean)?P.length(P.cross(P.unit(o.w),P.unit(rel))):0;
- $('spinRead').textContent=o.opts.launchRPM+' RPM · 초기 유효 회전 '+(o.opts.launchRPM*trans).toFixed(0)+' RPM';
+ $('spinRead').textContent=(P.length(o.w)*30/Math.PI).toFixed(0)+' RPM · 초기 유효 회전 '+(P.length(o.w)*30/Math.PI*trans).toFixed(0)+' RPM';
 }
 function resizeSpin(){
  const c=$('spinScene'),w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight);
  spinRenderer.setSize(w,h);spinCamera.aspect=w/h;spinCamera.updateProjectionMatrix();drawSpin()
 }
-function updateSpinPreview(){if(current&&!demo){stale=true;statusFlight('그립이나 초기조건이 바뀌었어. 다시 던지면 새 궤적이 나와.')}else drawSpin()}
+function updateSpinPreview(){try{releaseOutput(readOpts())}catch{}if(current&&!demo){stale=true;statusFlight('그립이나 초기조건이 바뀌었어. 다시 던지면 새 궤적이 나와.')}else drawSpin()}
 function integrate(input,skipSeams=false,h=.002){
  const air={...input.air,seamOn:input.air.seamOn&&!skipSeams};
  let a=input.state; const arr=[a];
@@ -160,14 +165,15 @@ function stats(){
  };
  $('flightStats').replaceChildren(...[row(current,'현재'),pinned&&row(pinned,'고정'),control&&diff(control,'실밥력 제외 대비'),pinned&&diff(pinned,'고정 투구 대비')].filter(Boolean).map(s=>Object.assign(document.createElement('div'),{textContent:s})));
 }
+/*__FIELD_VIEW__*/
 function draw(){
- drawSpin();drawPlot($('sidePlot'),1);drawPlot($('topPlot'),0);
+ drawField();drawSpin();drawPlot($('sidePlot'),1);drawPlot($('topPlot'),0);
  $('stamp').value=fmt(shown)+' s';if(current&&!demo)range.value=shown;
 }
 function pause(){playing=false;btn.textContent='재생';cancelAnimationFrame(raf);raf=0}
 function tick(now){
  if(!playing)return;
- const dt=Math.min(.1,(now-realTime)/1000);realTime=now;
+ const dt=Math.max(0,(now-realTime)/1000);realTime=now;
  shown+=dt*Number($('playSpeed').value);
  if(demo){if(shown>60)shown=0}
  else if(shown>=current.end.t){shown=current.end.t;pause()}
@@ -176,7 +182,7 @@ function tick(now){
 function start(){if(playing)return;playing=true;btn.disabled=false;btn.textContent='일시정지';realTime=performance.now();raf=requestAnimationFrame(tick)}
 function launch(autoplay){
  try{
-  const o=readOpts();
+  const o=readOpts();releaseOutput(o);
   const next=integrate(o), without=$('useControl').checked&&o.air.seamOn?integrate(o,true):null;
   pause();current=next;control=without;stale=false;demo=false;shown=0;
   range.disabled=btn.disabled=$('pinFlight').disabled=$('exportFlight').disabled=false;
@@ -184,6 +190,11 @@ function launch(autoplay){
  }catch(e){statusFlight(e.message)}
 }
 $('fire').onclick=()=>launch(true);
+$('realField').onclick=()=>{
+ $('playSpeed').value='1';
+ if(current&&!stale){pause();demo=false;range.disabled=false;shown=0;draw();start()}
+ else launch(true)
+};
 $('quickSpin').onclick=()=>{
  try{readOpts();pause();demo=true;shown=0;range.disabled=true;draw();start()}catch(e){statusFlight(e.message)}
 };
@@ -196,10 +207,10 @@ for(const id of Object.keys({...axesOptions,...aeroOptions}).concat(['axisFrame'
  $(id).addEventListener('input',()=>{if(id==='useControl'&&current){control=$(id).checked&&current.air.seamOn?integrate(current.input,true):null;stats();draw();return}paint();updateSpinPreview()});
 }
 function csv(sets){
- const rows=['run,event,t_s,x_m,y_m,z_m,vx_mps,vy_mps,vz_mps,qx,qy,qz,qw,wx_rad_s,wy_rad_s,wz_rad_s,Fdrag_x_N,Fdrag_y_N,Fdrag_z_N,Fmagnus_x_N,Fmagnus_y_N,Fmagnus_z_N,Fseam_x_N,Fseam_y_N,Fseam_z_N,Fgravity_x_N,Fgravity_y_N,Fgravity_z_N,axis_frame,rpm,air_x_mps,air_y_mps,air_z_mps,Cd,seam_gain,seam_on,target_plane_dist_m'];
+ const rows=['run,event,t_s,x_m,y_m,z_m,vx_mps,vy_mps,vz_mps,qx,qy,qz,qw,wx_rad_s,wy_rad_s,wz_rad_s,Fdrag_x_N,Fdrag_y_N,Fdrag_z_N,Fmagnus_x_N,Fmagnus_y_N,Fmagnus_z_N,Fseam_x_N,Fseam_y_N,Fseam_z_N,Fgravity_x_N,Fgravity_y_N,Fgravity_z_N,axis_frame,rpm,air_x_mps,air_y_mps,air_z_mps,Cd,seam_gain,seam_on,target_plane_dist_m,seam_height_mm'];
  for(const [name,f] of sets)if(f) for(const s of f.arr){
   const F=P.forces(s.v,s.q,f.air), o=f.input;
-  rows.push([name,s===f.end?f.event:'',s.t,...s.p,...s.v,...s.q,...o.w,...F.drag,...F.magnus,...F.seam,...F.gravity,o.mode,o.opts.launchRPM,...f.air.wind,f.air.drag,f.air.seam,f.air.seamOn,o.opts.launchTgt].join(','));
+  rows.push([name,s===f.end?f.event:'',s.t,...s.p,...s.v,...s.q,...o.w,...F.drag,...F.magnus,...F.seam,...F.gravity,o.mode,(P.length(o.w)*30/Math.PI),...f.air.wind,f.air.drag,f.air.seam,f.air.seamOn,o.opts.launchTgt,f.air.seamHeightMm].join(','));
  }
  return rows.join('\n')+'\n';
 }
@@ -207,9 +218,12 @@ $('exportFlight').onclick=()=>{
  const url=URL.createObjectURL(new Blob([csv([['current',current],['pinned',pinned],['no_seam',control]])],{type:'text/csv'}));
  const a=document.createElement('a');a.href=url;a.download='catchball-grip-flight.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 };
+/*__RELEASE_UI__*/
+/*__AERO_AUDIT__*/
 function initializeFlight(){
+ fieldView=makeFieldView();drawField();
  new ResizeObserver(resizeSpin).observe($('spinScene'));
  new ResizeObserver(()=>{drawPlot($('sidePlot'),1);drawPlot($('topPlot'),0)}).observe(document.querySelector('.plots'));
  resizeSpin();draw();
 }
-window.flightLab={initial:readOpts,report:()=>({current,pinned,control,shown,demo,stale,displayQ:closeBall.quaternion.toArray()}),run:integrate,csv};
+window.flightLab={initial:readOpts,report:()=>({current,pinned,control,shown,demo,stale,displayQ:closeBall.quaternion.toArray()}),run:integrate,csv,seamAudit:()=>lastSeamAudit,field:()=>fieldView?.read(),paintField:()=>fieldView?.force()};

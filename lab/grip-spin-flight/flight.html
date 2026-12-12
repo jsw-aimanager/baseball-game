@@ -1,5 +1,10 @@
 <section class="flight" id="flight">
 <header><div class="k">RELEASE / WIND TUNNEL</div><h2>그립에서 비행까지</h2><p>화면 기준 오른쪽 +X, 위 +Y, 던지는 쪽 −Z. 그립에서 보던 손 좌표를 그대로 릴리스 좌표로 쓰는 실험이야.</p></header>
+<section class="field-eye">
+  <div class="scope-head"><div><div class="k">FIELD CAMERA</div><strong>캐치볼 1인칭 리플레이</strong></div><div class="row"><button id="lookThrower" aria-pressed="true">던지는 쪽</button><button id="lookReceiver" aria-pressed="false">받는 쪽</button><button id="lookReset">시선 중앙</button><button id="realField">1×로 다시 보기</button></div></div>
+  <div id="fieldCanvas" aria-label="일인칭 캐치볼 시점"></div>
+  <div class="scope-head"><span><span id="fieldInfo">던지는 쪽에서 비교면을 바라봐.</span> 드래그로 시선 이동 · 자동 추적 없음</span><output id="fieldTime">0.000 s</output></div>
+</section>
 <div class="flight-grid">
 <aside aria-label="초기조건">
 <h3>01 · 놓는 순간</h3>
@@ -10,7 +15,12 @@
 <details><summary>공기와 비교 조건</summary><div id="airInputs" class="input-grid"></div>
 <label class="checkline"><input id="useSeams" type="checkbox" checked> 실밥의 공력 효과 적용</label>
 <label class="checkline"><input id="useControl" type="checkbox" checked> 동일 조건의 실밥력 제외선 표시</label>
-<p class="tiny">체크를 꺼도 공의 실제 실밥은 화면에 계속 보여.</p></details>
+<p class="tiny">실밥 높이는 공력 근사 모델에만 적용돼. 화면의 돌출 셰이딩은 실측 높이가 아니야.</p>
+<button id="auditSeam">형상·높이 A/B 검증</button><div id="seamAudit" class="audit-status" aria-live="polite"></div></details>
+<details><summary>검지·중지 힘으로 릴리스 실험</summary>
+<label class="checkline"><input type="checkbox" id="contactMode"> 접촉 힘을 초기조건에 적용</label>
+<div class="input-grid" id="contactInputs"></div><label class="wide-label">전단력 입력 방향 <select id="fingerShearDir"><option value="z">+Z (던지는 방향 반대)</option><option value="y">+Y (위)</option><option value="x">+X (오른쪽)</option></select></label>
+<p class="tiny">윗칸의 구속·RPM은 손가락 힘이 더해지기 전 값이야. 각 손가락의 수직력은 공 중심을 향해 누르고, 전단력은 표면의 접선으로 제한돼. 힘·시간은 실험 입력이지 선수 실측값이 아니야.</p><div id="releaseResult" class="audit-status" aria-live="polite"></div></details>
 <div class="launch"><button id="fire">던지기</button><button id="pinFlight" disabled>현재 투구 고정</button><button id="clearFlight" disabled>고정 지우기</button></div>
 <p class="tiny" id="flightStatus" aria-live="polite">조건을 바꾸고 던지기를 누르면 다시 계산해.</p>
 </aside>
@@ -30,6 +40,6 @@
 </div>
 <details><summary>모델과 해석 범위</summary>
 <p>0.8.1의 공력 코어를 사용한다. 중력, 공기 상대속도에 따른 항력, 횡회전의 마그누스 힘, 매 순간 실밥 방향에서 계산하는 실밥 반응을 2 ms 간격으로 적분한다. 자동 조준이나 목표 궤적은 없으며, 첫 지면 접촉 또는 지정 비교면에서 멈춘다.</p>
-<p>항력·실밥 반응 계수는 조절하는 모델 값이다. 실밥력은 <a href="https://journals.sagepub.com/doi/10.1177/1754337120961609">Smith·Smith의 SSW 실험</a>을 그대로 재현한 것이 아니며, 표시되는 수치는 이 모델의 예측이다. 마그누스 힘 참고: <a href="https://baseball.physics.illinois.edu/ajpfeb08.pdf">Nathan (2008)</a>. 손가락에서 RPM을 추정하거나 회전 감쇠·난류를 계산하지 않는다. 특히 고회전에선 시작 위상만 조금 바꿨을 때 차이가 작을 수 있다.</p>
+<p>항력·실밥 반응 계수는 조절하는 모델 값이다. 실밥력은 <a href="https://journals.sagepub.com/doi/10.1177/1754337120961609">Smith·Smith의 SSW 실험</a>을 그대로 재현한 것이 아니며, 표시되는 수치는 이 모델의 예측이다. SSW 기준 사례: Looper 실험에서 같은 발사조건의 서로 다른 실밥 배치가 실제 궤적 차이를 만들었다. 이 실험실은 그 실험의 공과 회전 자세를 그대로 재현하지 않는다. <a href="https://link.springer.com/article/10.1007/s00348-023-03751-3">유동 박리 실측 (2024)</a>와 <a href="https://link.springer.com/article/10.1007/s44245-025-00111-9">회전하는 공의 비정상 CFD (2025)</a>는 검증 기준으로 보되, 그 결과를 현재 공의 보정값으로 그대로 쓰지 않는다. 마그누스 힘 참고: <a href="https://baseball.physics.illinois.edu/ajpfeb08.pdf">Nathan (2008)</a>. 손가락에서 RPM을 추정하거나 회전 감쇠·난류를 계산하지 않는다. 특히 고회전에선 시작 위상만 조금 바꿨을 때 차이가 작을 수 있다.</p>
 </details>
 </section>

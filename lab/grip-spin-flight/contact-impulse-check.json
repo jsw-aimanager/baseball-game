@@ -1,0 +1,20 @@
+{
+  "checks": 12,
+  "singleRPM": 224.92219204620596,
+  "singleAxis": [
+    -0.9999999999999999,
+    0,
+    0
+  ],
+  "movedContactAxis": [
+    0,
+    0.9999999999999999,
+    0
+  ],
+  "coupleRPM": 449.84438409241193,
+  "zeroNetForceDeltaV": [
+    0,
+    0,
+    0
+  ]
+}
