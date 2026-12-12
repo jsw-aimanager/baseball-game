@@ -1,0 +1,93 @@
+{
+  "name": "투심 그립",
+  "schema": "catchball-grip-lab-1",
+  "ball": "YCB-055-OLB3-red-directions",
+  "radiusM": 0.0366,
+  "hand": "MPFB2-LeftHand-R3-extract",
+  "rotationOrder": "YXZ",
+  "preset": "two",
+  "controls": {
+    "yaw": -22,
+    "pitch": 85,
+    "roll": -148,
+    "index": 9,
+    "middle": 16,
+    "thumb": 15
+  },
+  "ballCenterHandM": [
+    0.01,
+    0.129,
+    0.05
+  ],
+  "ballQuaternionHand": [
+    0.31802602749836695,
+    0.5987109044266736,
+    -0.6601632954706989,
+    0.32340241506128115
+  ],
+  "contacts": [
+    {
+      "id": "Index",
+      "pad": [
+        0.024494226248614703,
+        0.1527322961275562,
+        0.023906234170256568
+      ],
+      "surfaceDirection": [
+        0.29986454238366655,
+        0.6611950767404287,
+        -0.6876789415964786
+      ],
+      "nearestSeamDirection": [
+        0.302431,
+        0.659636,
+        -0.688052
+      ],
+      "sampledMeshMinGapMm": 1.5,
+      "gapMm": 1.5,
+      "nearestSeamMm": 0.1
+    },
+    {
+      "id": "Middle",
+      "pad": [
+        0.0008576115196898433,
+        0.15876573713509878,
+        0.02828344781673467
+      ],
+      "surfaceDirection": [
+        0.567246168779294,
+        0.08203621479032402,
+        -0.8194521605732017
+      ],
+      "nearestSeamDirection": [
+        0.569071,
+        0.078679,
+        -0.818516
+      ],
+      "sampledMeshMinGapMm": 1.4,
+      "gapMm": 1.4,
+      "nearestSeamMm": 0.1
+    },
+    {
+      "id": "Thumb",
+      "pad": [
+        0.04172074486122307,
+        0.11234453816380748,
+        0.050228413271270506
+      ],
+      "surfaceDirection": [
+        -0.5047435702353673,
+        0.7458292381632886,
+        0.43470987544202744
+      ],
+      "nearestSeamDirection": [
+        -0.503151,
+        0.748366,
+        0.432189
+      ],
+      "sampledMeshMinGapMm": -0.8,
+      "gapMm": -0.8,
+      "nearestSeamMm": 0.1
+    }
+  ]
+}
