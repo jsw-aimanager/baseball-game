@@ -114,7 +114,7 @@ const gripEditor=(()=>{
  window.addEventListener('blur',()=>close(false,false));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)close(false,false)},true);
  window.addEventListener('resize',()=>{if(dialog.open)resizeGrip()});
- return {world,reset(){generation++;saved=null;opening=false},
+ return {world,edited:()=>!!valid(saved),reset(){generation++;saved=null;opening=false},
   update(){if(opening)open();edit.hidden=!available()},
   transferred(){opening=true}};
 })();

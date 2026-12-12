@@ -13,7 +13,7 @@ paths.update(root/'game/v0731'/v for v in ['build.py','human.js','integration.js
 paths.update(v for v in folder.iterdir() if v.suffix=='.json')
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
  for f in sorted(paths):z.write(f,f.relative_to(root))
- z.writestr('README.txt','game/v08/review02/REVIEW.md 및 RESULTS.md 참고. python game/v08/build_contact.py --output test.html\n')
+ z.writestr('README.txt','game/v08/control-tests/README.md 및 game/v08/review02/RESULTS.md 참고. python game/v08/build_contact.py --output test.html\n')
  z.writestr('local.txt',git('rev-parse','HEAD','HEAD^{tree}'))
  z.writestr('sha256.txt',hashlib.sha256(candidate.read_bytes()).hexdigest()+'  test.html\n')
 with tempfile.TemporaryDirectory() as d:

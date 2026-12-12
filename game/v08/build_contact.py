@@ -30,18 +30,11 @@ def one(s,old,new):
 find=re.search(r"import \{makeHuman\} from 'data:text/javascript;base64,([^']+)';",html)
 if not find:raise ValueError('Missing embedded skin')
 human=base64.b64decode(find[1]).decode('utf-8')
-human=one(human,"    const handVertices = [], soleVertices", """    // Match the neutral rig target (1.33 in rig units). The visual pose
-    // translates the bind pelvis down .025, so undo that once at bind time.
-    // Only the rendered upper spine moves this landmark after binding.
+human=one(human,"    const handVertices = [], soleVertices", """    // Standing chest in receiver rig units, independent of spine animation.
     const chestAim = new T.Object3D();
-    chestAim.name = 'Receiving chest center';
-    // Subtract in world units before converting back to bone-local.
-    // This keeps the standing target bit-stable across the rig scale.
-    const neutralSpine = points[jointIndex.get('Spine2')].clone();
-    neutralSpine.y -= .025;
-    chestAim.position.set(0,1.33,0).multiply(rig.root.scale)
-        .sub(neutralSpine.multiply(rig.root.scale)).divide(rig.root.scale);
-    byName.Spine2.add(chestAim);
+    chestAim.name = 'Standing chest';
+    chestAim.position.set(0,1.33,0);
+    rig.root.add(chestAim);
     const visibleGrip = new T.Object3D();
     visibleGrip.name = 'Visible right-hand ball center';
     const {direction:yGrip,palm:zGrip,socket:gripOffset}=bindHands.Right;
@@ -69,6 +62,13 @@ human=one(human,"    const sampleVertex = i =>", """    const handSet=new Set(ha
     const sampleVertex = i =>""")
 human=one(human,"return {pose, root, body, arms, metrics, handContact};",
  "return {pose, root, body, arms, metrics, handContact, chestAim, handVertices,handFaces,sampleVertex,visualGlove, visiblePocket:visualPocket, visibleGrip, leftWrist:byName.LeftHand, leftShoulder:byName.LeftArm, barePalm:bindHands.Right.palm};")
+human=one(human,'function pose({dt, phase','function pose({dt, handCm=null, phase')
+anchor='.addScaledVector(socket.clone().applyQuaternion(handQ),-rig.root.scale.x);'
+human=one(human,anchor,anchor+'''
+                if(handCm && phase>0){
+                    const [x,y,z]=handCm;
+                    handGoal.addScaledVector(vec(x,y,-z).applyQuaternion(yaw),.01*envelope(phase,.2,.49,.56,.8));
+                }''')
 html=one(html,find[0],"import {makeHuman} from 'data:text/javascript;base64,"+base64.b64encode(human.encode()).decode()+"';")
 
 head,script=html.rsplit('<script type="module">',1)
@@ -136,7 +136,7 @@ script=one(script,'function contactFrame(',editor+'\nfunction contactFrame(')
 script=one(script,'function start(){resetRun();','function start(){gripEditor.reset();resetRun();')
 script=one(script,'function catchBall(side,hand,kind){','function catchBall(side,hand,kind){gripEditor.reset();')
 script=one(script,'ball.p.copy(carryInFrame(contactFrame(ball.owner,ball.attachment)));',
-    'const frame=contactFrame(ball.owner,ball.attachment);ball.p.copy(carryInFrame(frame));ball.q=gripEditor.world(frame)??ball.q;')
+    'const frame=contactFrame(ball.owner,ball.attachment);ball.p.copy(carryInFrame(frame));ball.q=editedWorld(frame,actors[ball.owner].action)??ball.q;')
 script=one(script,"updateProjectionForViewport();renderer.render","gripEditor.update();updateProjectionForViewport();renderer.render")
 script=one(script,"if(action?.kind==='extract'){const from=", "if(action?.kind==='extract'&&!action.fromBare){const from=")
 script=one(script,"if(e.target!==canvas)move(e)","if(menuState==='play'&&e.target!==canvas&&!e.target.closest?.('#editGrip,#gripDialog'))move(e)")
@@ -168,5 +168,13 @@ script=one(script,"target.lerp(ground,low);normal=side==='player'?viewDirection(
     ground.y=lowReadyHeight(humanBodies.player,cameraLookTarget);
    }
    target.lerp(ground,low);normal=side==='player'?viewDirection():forward.clone();""")
+head=head.replace('rpm:randomGameRpm()', 'rpm:1500')
+a=script.index('function conditions(side,power)')
+b=script.index('function prepareThrow(',a)
+script=script[:a]+(here/'control.js').read_text()+script[b:]
+script=one(script,'sequence=0;hits=', 'sequence=0;pitchCounts.player=pitchCounts.partner=0;hits=')
+script=one(script,'humanBodies[side].pose({','humanBodies[side].pose({handCm:action?.snapshot?.params.control?.sampled.handCm,')
+script=one(script,'const yaw=Math.atan2(-direction.x,-direction.z),orientation=', 'direction=directed(direction,p);const yaw=Math.atan2(-direction.x,-direction.z),orientation=')
+script=one(script,'dir=viewDirection(),rot=', 'dir=directed(viewDirection(),p),rot=')
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(head+'<script type="module">'+script,encoding='utf-8')

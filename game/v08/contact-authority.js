@@ -48,7 +48,7 @@ function finishVisiblePoseEvents(side){
   ball.p.copy(socket);ball.prev.copy(socket);
   // Legacy throw recipe is deliberately unchanged in this slice. Velocity,
   // orientation, and RPM are NOT yet derived from fingertip motion.
-  ball.v.fromArray(action.snapshot.v);ball.w=[...action.snapshot.w];const edited=gripEditor.world(frame);
+  ball.v.fromArray(action.snapshot.v);ball.w=[...action.snapshot.w];const edited=editedWorld(frame,action);
   ball.q=edited??[...action.snapshot.q];
   ball.recordGripStep=!!edited;
   if(edited)log('grip-release',{q:edited,hand:frame.orientation.toArray()});
