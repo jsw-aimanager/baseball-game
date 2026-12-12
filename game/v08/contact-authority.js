@@ -78,3 +78,25 @@ function syncVisibleStep(h){
  poseHumans();
  finishVisiblePoseEvents('player');finishVisiblePoseEvents('partner');
 }
+
+// Sample before either actor moves. A fast ball may legitimately cross the
+// opening in one 2 ms tick. Its end position cannot tell us where it entered.
+function pocketStartDepth(side){
+ const frame=contactFrame(side);
+ return ball.p.clone().sub(frame.position).dot(frame.normal);
+}
+
+// A retreating glove can sweep its plane past a ball already inside the
+// sphere. Reject the entire rear overlap, not just its first physics tick.
+// A gap, a different release, or an intervening non-airborne tick ends it.
+function allowsPocketEntry(actor,depth,distance,radius){
+ const last=actor.rearOverlap;
+ const continuing=last?.tick===ticks-1 && last.release===ball.releaseTick;
+ // Only absorb round-off for a center exactly on the opening plane.
+ if(distance<radius&&(depth < -1e-9 || continuing)){
+  actor.rearOverlap={tick:ticks,release:ball.releaseTick};
+  return false;
+ }
+ actor.rearOverlap=null;
+ return true;
+}

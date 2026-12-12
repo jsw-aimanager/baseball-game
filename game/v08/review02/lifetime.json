@@ -1,0 +1,121 @@
+{
+ "overlap": [
+  {
+   "owner": null,
+   "ticks": 89,
+   "release": 88,
+   "entry": null
+  },
+  {
+   "owner": null,
+   "ticks": 90,
+   "release": 88,
+   "entry": null
+  }
+ ],
+ "exit": [
+  {
+   "owner": null,
+   "ticks": 89,
+   "release": 88,
+   "entry": null
+  },
+  {
+   "owner": null,
+   "ticks": 90,
+   "release": 88,
+   "entry": null
+  },
+  {
+   "owner": "player",
+   "ticks": 91,
+   "release": 88,
+   "entry": {
+    "type": "pocket-contact",
+    "t": 182,
+    "id": 1,
+    "side": "player",
+    "distance": 1.2510735392065493e-05,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.044604077768516354,
+     1.3579694862529685,
+     -0.16908939808982287
+    ],
+    "p": [
+     0.044597414355193196,
+     1.3579589187716312,
+     -0.16909006574326624
+    ],
+    "authority": "visible-pocket"
+   }
+  }
+ ],
+ "release": [
+  {
+   "owner": null,
+   "ticks": 89,
+   "release": 88,
+   "entry": null
+  },
+  {
+   "owner": "player",
+   "ticks": 90,
+   "release": 89,
+   "entry": {
+    "type": "pocket-contact",
+    "t": 180,
+    "id": 1,
+    "side": "player",
+    "distance": 1.2510735392065493e-05,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.044604077768516354,
+     1.3579694862529685,
+     -0.16908939808982287
+    ],
+    "p": [
+     0.044597414355193196,
+     1.3579589187716312,
+     -0.16909006574326624
+    ],
+    "authority": "visible-pocket"
+   }
+  }
+ ],
+ "restart": [
+  {
+   "owner": null,
+   "ticks": 89,
+   "release": 88,
+   "entry": null
+  },
+  {
+   "owner": "player",
+   "ticks": 90,
+   "release": 88,
+   "entry": {
+    "type": "pocket-contact",
+    "t": 180,
+    "id": 1,
+    "side": "player",
+    "distance": 1.4642438948330638e-05,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.04460407776851671,
+     1.357969486252969,
+     -0.16908939808982265
+    ],
+    "p": [
+     0.04460201755884035,
+     1.3579550990294538,
+     -0.16909117695293385
+    ],
+    "authority": "visible-pocket"
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+Both sides: front, rear, outbound and separated legacy socket verified
+slices 160 backside cases removed 36 retained catches 60
+Traceback (most recent call last):
+  File "criteria.py", line 31, in <module>
+    assert bool(a['hit'])==bool(b['hit']),(name,a['cfg'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('approach', {'depth': 90, 'speed': -14, 'tangent': 0, 'slip': 110, 'lateral': 7, 'moving': 0, 'offset': 0})
+status 1

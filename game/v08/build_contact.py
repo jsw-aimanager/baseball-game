@@ -94,6 +94,17 @@ script=script[:a]+""" if(ball.owner){
   ball.p.copy(carryInFrame(contactFrame(ball.owner,ball.attachment)));
   ball.prev.copy(ball.p);return;
  }"""+script[b:]
+# Only consecutive overlapping airborne segments of this release can share a rejection.
+script=one(script,"a.lastChest=null;a.pickForm=0","a.lastChest=null;a.pickForm=0;a.rearOverlap=null")
+script=one(script," let wantsAIPick=false;", """
+ const startDepth = !ball.owner && (ball.phase==='flight'||ball.phase==='bounce')
+  ? {player:pocketStartDepth('player'),partner:pocketStartDepth('partner')} : null;
+ let wantsAIPick=false;""")
+script=one(script,"const legal=ball.phase==='rest'?!!request:incoming&&ball.v.length()>.05;",
+ """const frontEntry = !startDepth || request?.hand==='bare' ||
+  (ball.phase!=='flight'&&ball.phase!=='bounce') ||
+  allowsPocketEntry(actors[side],startDepth[side],distance,radius);
+ const legal=ball.phase==='rest'?!!request:frontEntry&&incoming&&ball.v.length()>.05;""")
 script=one(script,"socket=wp(request?.hand==='bare'?r.grip:r.pocket),segment=",
   "socket=contactFrame(side,request?.hand),segment=")
 script=one(script,"segment.closestPointToPoint(socket,true,new T.Vector3()),distance=closest.distanceTo(socket),normal=r.normal()",
