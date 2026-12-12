@@ -1,0 +1,18 @@
+﻿test,build,status,detail
+Quaternion detector sign flip / spike / invalid self-test,tool,PASS,
+Embedded ball kernel and scanned seam data,both,PASS,exact source match
+Browser opens the actual standalone entry,baseline,PASS,
+roundtrip-wall-8m,baseline,PASS,8m OK baseline\roundtrip-wall-8m\run.log
+ordinary-controls-8m,baseline,PASS,baseline\ordinary-controls-8m\run.log
+roundtrip-wall-16-28m,baseline,NOT RUN,full mode
+roundtrip-fixed-16-28m,baseline,NOT RUN,full mode
+contact-failure-shift-low-bounce-pickup-fixtures,baseline,NOT RUN,full mode
+Browser opens the actual standalone entry,candidate,PASS,
+roundtrip-wall-8m,candidate,PASS,8m OK candidate\roundtrip-wall-8m\run.log
+ordinary-controls-8m,candidate,PASS,candidate\ordinary-controls-8m\run.log
+roundtrip-wall-16-28m,candidate,NOT RUN,full mode
+roundtrip-fixed-16-28m,candidate,NOT RUN,full mode
+contact-failure-shift-low-bounce-pickup-fixtures,candidate,NOT RUN,full mode
+Fixed movement / chained pose probe,both,NOT RUN,full mode
+"Visual review: start/stop, shifts, arm transitions, glove/hand intersections",both,HUMAN,Compare evidence frames and enter a decision in the review file
+Inputs and artifact hashes preserved,both,PASS,

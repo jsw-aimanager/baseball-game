@@ -1,0 +1,166 @@
+{
+  "mode": "quick",
+  "utc": "2026-12-09T14:39:50.228915+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "seed": 15,
+  "hashes": {
+    "baseline": "62c88d32649edbd3359946a11f0e32bd3608f791209feb69109588f41aa62e17",
+    "candidate": "56e0b65ebdd72e6723fd04b997ae54b92f385070463c8af80d9963b5fd2c9964"
+  },
+  "checks": [
+    {
+      "test": "Quaternion detector sign flip / spike / invalid self-test",
+      "build": "tool",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Embedded ball kernel and scanned seam data",
+      "build": "both",
+      "status": "PASS",
+      "detail": "exact source match"
+    },
+    {
+      "test": "Browser opens the actual standalone entry",
+      "build": "baseline",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "roundtrip-wall-8m",
+      "build": "baseline",
+      "status": "PASS",
+      "detail": "8m OK baseline\\roundtrip-wall-8m\\run.log"
+    },
+    {
+      "test": "ordinary-controls-8m",
+      "build": "baseline",
+      "status": "PASS",
+      "detail": "baseline\\ordinary-controls-8m\\run.log"
+    },
+    {
+      "test": "roundtrip-wall-16-28m",
+      "build": "baseline",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "roundtrip-fixed-16-28m",
+      "build": "baseline",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "contact-failure-shift-low-bounce-pickup-fixtures",
+      "build": "baseline",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "Browser opens the actual standalone entry",
+      "build": "candidate",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "roundtrip-wall-8m",
+      "build": "candidate",
+      "status": "PASS",
+      "detail": "8m OK candidate\\roundtrip-wall-8m\\run.log"
+    },
+    {
+      "test": "ordinary-controls-8m",
+      "build": "candidate",
+      "status": "PASS",
+      "detail": "candidate\\ordinary-controls-8m\\run.log"
+    },
+    {
+      "test": "roundtrip-wall-16-28m",
+      "build": "candidate",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "roundtrip-fixed-16-28m",
+      "build": "candidate",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "contact-failure-shift-low-bounce-pickup-fixtures",
+      "build": "candidate",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "Fixed movement / chained pose probe",
+      "build": "both",
+      "status": "NOT RUN",
+      "detail": "full mode"
+    },
+    {
+      "test": "Visual review: start/stop, shifts, arm transitions, glove/hand intersections",
+      "build": "both",
+      "status": "HUMAN",
+      "detail": "Compare evidence frames and enter a decision in the review file"
+    },
+    {
+      "test": "Inputs and artifact hashes preserved",
+      "build": "both",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "builds": {
+    "baseline": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "device_screen": [
+        1280,
+        720
+      ],
+      "visibility": "visible",
+      "browser_version": "159.0.8154.6"
+    },
+    "candidate": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "device_screen": [
+        1280,
+        720
+      ],
+      "visibility": "visible",
+      "browser_version": "159.0.8154.6"
+    }
+  },
+  "tested_viewports": {
+    "roundtrip": [
+      512,
+      384
+    ],
+    "input": [
+      640,
+      480
+    ],
+    "motion": [
+      384,
+      288
+    ],
+    "renderer_or_perf": [
+      1280,
+      720
+    ]
+  },
+  "pass": true
+}
