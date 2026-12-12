@@ -1,0 +1,1215 @@
+{
+ "perf/publish": [
+  {
+   "checks": [
+    [
+     "locked",
+     0,
+     0,
+     true,
+     "partner",
+     "glove"
+    ],
+    [
+     "caught",
+     0,
+     0,
+     true,
+     "player",
+     "glove"
+    ],
+    [
+     "open",
+     0,
+     0,
+     false,
+     "player",
+     "bare"
+    ],
+    [
+     "gripCancel",
+     0,
+     0,
+     true,
+     "player",
+     "bare"
+    ],
+    [
+     "cancelMouse",
+     0.03,
+     0.125,
+     false,
+     "player",
+     "bare"
+    ],
+    [
+     "resumeBtn",
+     0.03,
+     0.125,
+     true,
+     "player",
+     "bare"
+    ],
+    [
+     "gripApply",
+     0.03,
+     0.125,
+     true,
+     "player",
+     "bare"
+    ],
+    [
+     "aim",
+     0,
+     0.022499999999999992,
+     false,
+     "player",
+     "bare"
+    ],
+    [
+     "end",
+     0,
+     0.022499999999999992,
+     false,
+     "partner",
+     "glove"
+    ]
+   ],
+   "distance": 8,
+   "returns": 1,
+   "errors": [],
+   "trace": [
+    {
+     "type": "transfer",
+     "t": 2832,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 3320,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19884640326330275,
+      1.8734437358649336,
+      -7.599766608331151
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "pocket-contact",
+     "t": 3648,
+     "id": 1,
+     "side": "player",
+     "distance": 0.06898888652987106,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      0.01999999999999953,
+      1.3568,
+      -0.15000000000000047
+     ],
+     "p": [
+      0.007058529997550463,
+      1.3425493924794727,
+      -0.21624881134105794
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "edge",
+     "t": 3648,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    },
+    {
+     "type": "grip-request",
+     "t": 4646,
+     "id": 1
+    },
+    {
+     "type": "grip-transfer-request",
+     "t": 4646,
+     "id": 1
+    },
+    {
+     "type": "transfer",
+     "t": 4856,
+     "id": 1,
+     "side": "player",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "grip-open",
+     "t": 5428,
+     "id": 1
+    },
+    {
+     "type": "grip-cancel",
+     "t": 5428,
+     "id": 1
+    },
+    {
+     "type": "grip-request",
+     "t": 6384,
+     "id": 1
+    },
+    {
+     "type": "grip-open",
+     "t": 6516,
+     "id": 1
+    },
+    {
+     "type": "grip-apply",
+     "t": 6516,
+     "id": 1
+    },
+    {
+     "type": "grip-release",
+     "t": 9264,
+     "id": 1,
+     "hand": [
+      -0.15123499731762688,
+      -0.432274662101481,
+      -0.09847847081176064,
+      0.8834979246596818
+     ]
+    },
+    {
+     "type": "release",
+     "t": 9264,
+     "id": 1,
+     "side": "player",
+     "p": [
+      -0.1990752850423511,
+      1.8842081040864846,
+      -0.2552330608144177
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "grip-first-step",
+     "t": 9264,
+     "id": 1,
+     "p": [
+      -0.1990758613876226,
+      1.8831956840452007,
+      -0.30505603489661826
+     ]
+    },
+    {
+     "type": "pocket-contact",
+     "t": 9560,
+     "id": 1,
+     "side": "partner",
+     "distance": 0.047715920747420634,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      -0.2093022041003866,
+      1.4119815469015258,
+      -7.567730077273445
+     ],
+     "p": [
+      -0.2091732679068813,
+      1.4172127804601624,
+      -7.520301956251343
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "catch",
+     "t": 9560,
+     "id": 1,
+     "side": "partner",
+     "hand": "glove"
+    }
+   ]
+  },
+  {
+   "checks": [
+    [
+     "locked",
+     0,
+     0,
+     true,
+     "partner",
+     "glove"
+    ],
+    [
+     "caught",
+     0,
+     0,
+     true,
+     "player",
+     "glove"
+    ],
+    [
+     "aim",
+     0.009000000000000001,
+     -0.0825,
+     false,
+     "player",
+     "glove"
+    ],
+    [
+     "end",
+     0.009000000000000001,
+     -0.0825,
+     false,
+     "partner",
+     "glove"
+    ]
+   ],
+   "distance": 16,
+   "returns": 1,
+   "errors": [],
+   "trace": [
+    {
+     "type": "transfer",
+     "t": 2480,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 2968,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19884640326330244,
+      1.8734437358649352,
+      -15.599766608331151
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "pocket-contact",
+     "t": 3676,
+     "id": 1,
+     "side": "player",
+     "distance": 0.07471495850455227,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      0.019999999999999855,
+      1.3568,
+      -0.15000000000000016
+     ],
+     "p": [
+      0.002631635981584328,
+      1.4183895355449416,
+      -0.18856674820384994
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "edge",
+     "t": 3676,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    },
+    {
+     "type": "transfer",
+     "t": 9952,
+     "id": 1,
+     "side": "player",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 10416,
+     "id": 1,
+     "side": "player",
+     "p": [
+      -0.19498132763306814,
+      1.8843235878357982,
+      -0.25733985674055637
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "pocket-contact",
+     "t": 11058,
+     "id": 1,
+     "side": "partner",
+     "distance": 0.05976576405760479,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      -0.12578736764940024,
+      1.5085782557190228,
+      -15.601548224661146
+     ],
+     "p": [
+      -0.12564590370020726,
+      1.5162497216402595,
+      -15.54227702463989
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "catch",
+     "t": 11058,
+     "id": 1,
+     "side": "partner",
+     "hand": "glove"
+    }
+   ]
+  }
+ ],
+ "steps/manual": [
+  {
+   "checks": [
+    [
+     "locked",
+     0,
+     0,
+     true,
+     "partner",
+     "glove"
+    ],
+    [
+     "raise",
+     0,
+     -0.25,
+     false,
+     "partner",
+     "glove"
+    ],
+    [
+     "caught",
+     0,
+     -0.25,
+     false,
+     "player",
+     "glove"
+    ],
+    [
+     "aim",
+     0.009000000000000001,
+     -0.195,
+     false,
+     "player",
+     "glove"
+    ],
+    [
+     "end",
+     0.009000000000000001,
+     -0.195,
+     false,
+     "partner",
+     "glove"
+    ]
+   ],
+   "distance": 28,
+   "returns": 1,
+   "errors": [],
+   "trace": [
+    {
+     "type": "transfer",
+     "t": 2448,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 2936,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.1988464032633026,
+      1.8734437358649345,
+      -27.59976660833115
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "pocket-contact",
+     "t": 4280,
+     "id": 1,
+     "side": "player",
+     "distance": 0.052572668458231844,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      0.019999999999999993,
+      1.4406540992343206,
+      -0.14999999999999997
+     ],
+     "p": [
+      0.018689233075273422,
+      1.4725024250668408,
+      -0.19180731396004572
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "catch",
+     "t": 4280,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    },
+    {
+     "type": "transfer",
+     "t": 6048,
+     "id": 1,
+     "side": "player",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 6512,
+     "id": 1,
+     "side": "player",
+     "p": [
+      -0.19512844795687997,
+      1.8842938703471297,
+      -0.2572307960665616
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "pocket-contact",
+     "t": 7724,
+     "id": 1,
+     "side": "partner",
+     "distance": 0.03925016842450249,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      -0.1843728316998827,
+      1.407306091016101,
+      -27.602939271838903
+     ],
+     "p": [
+      -0.1840286239872922,
+      1.4163284170168917,
+      -27.564741695005576
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "catch",
+     "t": 7724,
+     "id": 1,
+     "side": "partner",
+     "hand": "glove"
+    }
+   ]
+  }
+ ],
+ "steps/fixed": [
+  {
+   "checks": [
+    [
+     "locked",
+     0,
+     0,
+     true,
+     "partner",
+     "glove"
+    ]
+   ],
+   "distance": 28,
+   "returns": 0,
+   "failure": "Page.wait_for_function: Timeout 35000ms exceeded.",
+   "errors": [],
+   "trace": [
+    {
+     "type": "transfer",
+     "t": 2672,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "release",
+     "t": 3168,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19884640326330247,
+      1.8734437358649347,
+      -27.59976660833115
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "ground",
+     "t": 4740,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5382,
+     "id": 1
+    },
+    {
+     "type": "wall",
+     "t": 5570,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5960,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6168,
+     "id": 1
+    }
+   ]
+  }
+ ],
+ "fps/pick": [
+  {
+   "name": "pick-0-e",
+   "case": [
+    "e",
+    15,
+    1050,
+    3400
+   ],
+   "errors": [],
+   "trace": [
+    {
+     "type": "start",
+     "t": 0,
+     "id": 1
+    },
+    {
+     "type": "lock",
+     "t": 160,
+     "id": 1
+    },
+    {
+     "type": "aim-sample",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepare",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepared",
+     "t": 2210,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "transfer",
+     "t": 2416,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 2512,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "release",
+     "t": 3080,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19654620834237058,
+      1.8728643397585654,
+      -15.598058795751566
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "ground",
+     "t": 4660,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5468,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5856,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6044,
+     "id": 1
+    },
+    {
+     "type": "pickup-request",
+     "t": 7062,
+     "id": 1,
+     "hand": "glove"
+    },
+    {
+     "type": "pocket-contact",
+     "t": 7680,
+     "id": 1,
+     "side": "player",
+     "distance": 0.07071763151533063,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      0.678509057376319,
+      0.10396901947781437,
+      0.3936567520969392
+     ],
+     "p": [
+      0.6890689510498507,
+      0.0366,
+      0.41238873723839325
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "edge",
+     "t": 7680,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    },
+    {
+     "type": "prepare",
+     "t": 21210,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "prepared",
+     "t": 21326,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "transfer",
+     "t": 21536,
+     "id": 1,
+     "side": "player",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 21632,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-sample",
+     "t": 21912,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-lock",
+     "t": 21912,
+     "id": 1,
+     "side": "player",
+     "reason": "lead-foot"
+    },
+    {
+     "type": "release",
+     "t": 22000,
+     "id": 1,
+     "side": "player",
+     "p": [
+      0.16180091075428532,
+      1.8840915944677123,
+      0.0837956857170328
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "ceiling",
+     "t": 22262,
+     "id": 1,
+     "p": [
+      0.14639398655244548,
+      7.9634,
+      -0.49550377747010327
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pick-1-q",
+   "case": [
+    "q",
+    16,
+    1050,
+    6500
+   ],
+   "errors": [],
+   "trace": [
+    {
+     "type": "start",
+     "t": 0,
+     "id": 1
+    },
+    {
+     "type": "lock",
+     "t": 206,
+     "id": 1
+    },
+    {
+     "type": "aim-sample",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepare",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepared",
+     "t": 2638,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "transfer",
+     "t": 2840,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 2944,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "release",
+     "t": 3512,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19636658111576255,
+      1.87276377076972,
+      -15.597940088159381
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "ground",
+     "t": 5086,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5896,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6284,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6470,
+     "id": 1
+    },
+    {
+     "type": "pickup-request",
+     "t": 10460,
+     "id": 1,
+     "hand": "bare"
+    },
+    {
+     "type": "pocket-contact",
+     "t": 11360,
+     "id": 1,
+     "side": "player",
+     "distance": 0.051427219226697365,
+     "radius": 0.055,
+     "reflex": false,
+     "pocket": [
+      0.6177233489384515,
+      0.08455310040027039,
+      0.70326895807084
+     ],
+     "p": [
+      0.632134942828944,
+      0.0366,
+      0.7149977687917911
+     ],
+     "authority": "visible-hand"
+    },
+    {
+     "type": "catch",
+     "t": 11360,
+     "id": 1,
+     "side": "player",
+     "hand": "bare"
+    },
+    {
+     "type": "prepare",
+     "t": 22770,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "prepared",
+     "t": 22854,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "delivery",
+     "t": 23160,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-sample",
+     "t": 23440,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-lock",
+     "t": 23440,
+     "id": 1,
+     "side": "player",
+     "reason": "lead-foot"
+    },
+    {
+     "type": "release",
+     "t": 23520,
+     "id": 1,
+     "side": "player",
+     "p": [
+      0.24225287748506874,
+      1.8825916199574324,
+      0.31640050433682615
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    }
+   ]
+  }
+ ],
+ "fps/hud": [
+  {
+   "name": "hud-0-e",
+   "case": [
+    "e",
+    15,
+    1050,
+    3400
+   ],
+   "errors": [],
+   "trace": [
+    {
+     "type": "start",
+     "t": 0,
+     "id": 1
+    },
+    {
+     "type": "lock",
+     "t": 194,
+     "id": 1
+    },
+    {
+     "type": "aim-sample",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepare",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepared",
+     "t": 2560,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "transfer",
+     "t": 2768,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 2864,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "release",
+     "t": 3432,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19654620834237088,
+      1.8728643397585651,
+      -15.598058795751566
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "ground",
+     "t": 5012,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 5820,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6208,
+     "id": 1
+    },
+    {
+     "type": "ground",
+     "t": 6396,
+     "id": 1
+    },
+    {
+     "type": "pickup-request",
+     "t": 7680,
+     "id": 1,
+     "hand": "glove"
+    },
+    {
+     "type": "pocket-contact",
+     "t": 8320,
+     "id": 1,
+     "side": "player",
+     "distance": 0.07018440895644447,
+     "radius": 0.075,
+     "reflex": false,
+     "pocket": [
+      0.682815955135358,
+      0.1031579881907816,
+      0.4328292658011133
+     ],
+     "p": [
+      0.6937369956622158,
+      0.0366,
+      0.4522358714386778
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "edge",
+     "t": 8320,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    },
+    {
+     "type": "prepare",
+     "t": 20144,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "prepared",
+     "t": 20644,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "transfer",
+     "t": 20848,
+     "id": 1,
+     "side": "player",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 20944,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-sample",
+     "t": 21224,
+     "id": 1,
+     "side": "player"
+    },
+    {
+     "type": "aim-lock",
+     "t": 21224,
+     "id": 1,
+     "side": "player",
+     "reason": "lead-foot"
+    },
+    {
+     "type": "release",
+     "t": 21280,
+     "id": 1,
+     "side": "player",
+     "p": [
+      0.1578516591096183,
+      1.8957086565350514,
+      0.1094549484878396
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    }
+   ]
+  }
+ ],
+ "fps/lowoffshift1020": [
+  {
+   "errors": [],
+   "keysLog": [
+    [
+     "KeyC",
+     true,
+     324
+    ],
+    [
+     "ShiftLeft",
+     true,
+     4224
+    ]
+   ],
+   "trace": [
+    {
+     "type": "start",
+     "t": 0,
+     "id": 1
+    },
+    {
+     "type": "lock",
+     "t": 6,
+     "id": 1
+    },
+    {
+     "type": "aim-sample",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepare",
+     "t": 2200,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "prepared",
+     "t": 2256,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "transfer",
+     "t": 2464,
+     "id": 1,
+     "side": "partner",
+     "authority": "visible-hand"
+    },
+    {
+     "type": "delivery",
+     "t": 2560,
+     "id": 1,
+     "side": "partner"
+    },
+    {
+     "type": "release",
+     "t": 3072,
+     "id": 1,
+     "side": "partner",
+     "p": [
+      0.19524353978989992,
+      1.8720582920838462,
+      -15.597217958134532
+     ],
+     "authority": "visible-hand",
+     "socketError": 0
+    },
+    {
+     "type": "parry",
+     "t": 4224,
+     "id": 1,
+     "accepted": true,
+     "reason": null,
+     "goal": [
+      0.14067563634135724,
+      0.8890518203136262,
+      -0.24031896183557755
+     ],
+     "radius": 0.075,
+     "start": [
+      0.019999999999999823,
+      0.8900000000000002,
+      -0.25000000000000017
+     ]
+    },
+    {
+     "type": "pocket-contact",
+     "t": 4320,
+     "id": 1,
+     "side": "player",
+     "distance": 0.05318845834870406,
+     "radius": 0.075,
+     "reflex": true,
+     "pocket": [
+      0.14067563634135694,
+      0.8890518203136261,
+      -0.24031896183557833
+     ],
+     "p": [
+      0.14058039781069165,
+      0.9136917429858807,
+      -0.28745575470314
+     ],
+     "authority": "visible-pocket"
+    },
+    {
+     "type": "catch",
+     "t": 4320,
+     "id": 1,
+     "side": "player",
+     "hand": "glove"
+    }
+   ]
+  }
+ ]
+}

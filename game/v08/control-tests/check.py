@@ -66,7 +66,7 @@ with sync_playwright() as api:
   p.evaluate('initPhase()')
   p.evaluate("""t=>{
     const field=k=>document.getElementById('control-player-'+k);
-    if(t==='phase')field('edit').checked=true;
+    if(t==='phase'){field('phase').value=180;field('edit').checked=true;}
     if(t==='xyz')for(const k of ['x','y','z'])field(k).value=2;
     if(t==='direction')field('yaw').value=field('elevation').value=3;
   }""",trial)

@@ -7,11 +7,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import field_recovery
 
 here=Path(__file__).resolve().parent
 game=here.parent
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--output',type=Path,default=here/'캐치볼-0.8-포구판정-후보.html')
+p.add_argument('--output',type=Path,default=here/'catchball-0.8.1.html')
 args=p.parse_args()
 if args.output.resolve().parent==game or args.output.suffix.lower()!='.html':
     p.error('Use a separate .html output outside the published game folder')
@@ -69,6 +70,7 @@ human=one(human,anchor,anchor+'''
                     const [x,y,z]=handCm;
                     handGoal.addScaledVector(vec(x,y,-z).applyQuaternion(yaw),.01*envelope(phase,.2,.49,.56,.8));
                 }''')
+human=field_recovery.rig(human,one)
 html=one(html,find[0],"import {makeHuman} from 'data:text/javascript;base64,"+base64.b64encode(human.encode()).decode()+"';")
 
 head,script=html.rsplit('<script type="module">',1)
@@ -127,8 +129,8 @@ script=one(script,"eye:arr(eye6()),pocket:arr(wp(player.pocket))",
 script=one(script,"updateProjectionForViewport();poseHumans();renderer.render",
   "updateProjectionForViewport();renderer.render")
 head=one(head,"<title>캐치볼 0.7.3.1</title>","<title>캐치볼 0.8 · 포구판정 후보</title>")
-head=one(head,"<h1>캐치볼 0.7.3.1</h1>","<h1>캐치볼 0.8 · 판정 후보</h1>")
-head=one(head,"<small>CATCHBALL / 0.7.3.1</small>","<small>CATCHBALL / 0.8 CONTACT LAB</small>")
+head=one(head,"<h1>캐치볼 0.7.3.1</h1>","<h1>캐치볼 0.8.1 · 검수 스냅샷</h1>")
+head=one(head,"<small>CATCHBALL / 0.7.3.1</small>","<small>CATCHBALL / 0.8.1 CONTACT LAB</small>")
 presets={d['preset']:d for d in (json.loads((here/name).read_text(encoding="utf8")) for name in ["포심 그립.json","투심 그립.json"])}
 editor=one((here/'grip.js').read_text(encoding='utf8'),'GRIP_PRESETS',json.dumps(presets,ensure_ascii=False))
 head+=(here/'grip.html').read_text(encoding='utf8')
@@ -151,7 +153,7 @@ head=one(head,"function startReturnCharge(e){","function startReturnCharge(e){if
 # the existing crouch blend and never reads distance or the incoming path.
 script=one(script,"new T.Vector3(.02,0,-.30).applyQuaternion(r.root.quaternion)",
     "new T.Vector3(.02,side==='player'?.080:0,-.30).applyQuaternion(r.root.quaternion)")
-head=one(head,"<title>캐치볼 0.8 · 포구판정 후보</title>","<title>캐치볼 0.8 · 글러브 준비 자세</title>")
+head=one(head,"<title>캐치볼 0.8 · 포구판정 후보</title>","<title>캐치볼 0.8.1 · 검수 스냅샷</title>")
 head=one(head,'function move(e){',(here/'pointer.js').read_text(encoding='utf8')+'\nfunction move(e){')
 start=head.index('function move(e){')
 end=head.index('canvas.onpointermove=move;',start)
@@ -168,6 +170,18 @@ script=one(script,"target.lerp(ground,low);normal=side==='player'?viewDirection(
     ground.y=lowReadyHeight(humanBodies.player,cameraLookTarget);
    }
    target.lerp(ground,low);normal=side==='player'?viewDirection():forward.clone();""")
+head=one(head,"['speed','구속','km/h',40,180,1]", "['speed','평균 구속 · 100% 세기','km/h',40,180,1]")
+a=head.index('pitchSettingsPanel.innerHTML=')
+b=head.index('const pitchSettingControls=',a)
+head=head[:a]+'''pitchSettingsPanel.innerHTML='<summary><span>기준 설정 · </span><span>나와 파트너의 투구 변수</span></summary><p>평균 구속은 100% 세기의 기준값입니다. 나는 좌클릭을 누른 시간에 따라 40~100%로 던지며 1초 이상 또는 집중 송구는 100%입니다. 파트너는 현재 82%로 던집니다. 각 세기에서 기준값에 세기를 곱한 후 편차를 적용합니다. 거리는 세기를 바꾸지 않습니다. 릴리스 위치는 화면 속 손이 결정하므로 위치 입력 세 칸은 잠겨 있습니다.</p>';
+'''+head[b:]
+# Use the same nominal aim for every gain. Apply the sampled vector only at release.
+script=one(script,'const estimate=p;', 'const estimate={...p,...p.control.nominal};')
+script=one(script,"prepareThrow('partner',.82)","prepareThrow('partner',partnerEffort)")
+# Discard the legacy module's late override of the settings help.
+a=script.index("pitchSettingsPanel.querySelector('p').textContent=")
+b=script.index("fov.dispatchEvent(",a)
+script=script[:a]+script[b:]
 head=head.replace('rpm:randomGameRpm()', 'rpm:1500')
 a=script.index('function conditions(side,power)')
 b=script.index('function prepareThrow(',a)
@@ -176,5 +190,34 @@ script=one(script,'sequence=0;hits=', 'sequence=0;pitchCounts.player=pitchCounts
 script=one(script,'humanBodies[side].pose({','humanBodies[side].pose({handCm:action?.snapshot?.params.control?.sampled.handCm,')
 script=one(script,'const yaw=Math.atan2(-direction.x,-direction.z),orientation=', 'direction=directed(direction,p);const yaw=Math.atan2(-direction.x,-direction.z),orientation=')
 script=one(script,'dir=viewDirection(),rot=', 'dir=directed(viewDirection(),p),rot=')
+script=field_recovery.simulation(script,one)
+script=one(script,'function prepareThrow(side,power){',(here/'aim.js').read_text()+'function prepareThrow(side,power){')
+script=one(script,"if(side==='player')direction=viewDirection();else{","if(side==='player')direction=crouchHeld||power<=.45?lockPlayerAim(p):viewDirection();else{")
+script=one(script,'const delta=aimTarget.clone().sub(referenceRelease),','const delta=aimPlane(side,referenceRelease,aimTarget,p).sub(referenceRelease),')
+script=one(script,"act.aimLocked=true;log('aim-lock'", "lockThrow(act);log('aim-lock'")
+script=one(script,'  action.released=true;', "  if(side==='player')lockThrow(action);\n  action.released=true;")
+
+# Inputs must not act on accumulated time preceding the physical key event.
+if script.count('lookKeys.clear()')!=3: raise ValueError('Unexpected reset sites')
+script=script.replace('lookKeys.clear()', 'timedInput.clear()')
+script=one(script,'function step(h){sim+=h*1000;ticks++;',
+    (here/'timed-input.js').read_text(encoding='utf-8')+'function step(h){sim+=h*1000;ticks++;timedInput.advance();')
+script=one(script,'lookKeys.add(e.code)','timedInput.arrow(e,true)')
+script=one(script,'lookKeys.delete(e.code)','timedInput.arrow(e,false)')
+script=one(script,"requestPickup(e.code==='KeyQ'?'bare':'glove')","timedInput.pickup(e)")
+script=one(script,"if(pick&&['KeyW','KeyA','KeyS','KeyD'].includes(e.code)){pick=null;log('pickup-cancel')}",
+    "if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code))timedInput.cancel();")
+# Keep the score away from the held glove in the downward first-person view.
+head=one(head, '</style><canvas', """
+body[data-catchball-view=play].glove-look-down #scorebug {
+ position:fixed; left:3vw; top:46px; right:auto;
+}
+</style><canvas""")
+script=one(script,'gripEditor.update();updateProjectionForViewport();',
+    """gripEditor.update();
+ const hudClass=document.body.classList;
+ const lowView=cameraLook>(hudClass.contains('glove-look-down')?.44:.52);
+ hudClass.toggle('glove-look-down',!inspect&&ball.owner==='player'&&ball.attachment==='glove'&&lowView);
+ updateProjectionForViewport();""")
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(head+'<script type="module">'+script,encoding='utf-8')
