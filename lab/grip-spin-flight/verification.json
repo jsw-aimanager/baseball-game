@@ -1,0 +1,40 @@
+{
+  "browser": "Chromium, blocked HTTP(S)",
+  "phase15DeltaCm": 0.01091855350115631,
+  "phase15DeltaXYcm": [
+    0.008176032352983503,
+    -0.007236525790776938
+  ],
+  "defaultWithVsWithoutCm": [
+    2.0403355830120633,
+    -0.025923873450062196
+  ],
+  "flightSeconds": 0.6892016248703008,
+  "csvDataRows": 1038,
+  "groundRadiusM": 0.036599997452086516,
+  "vacuumAnalyticErrorM": 2.3092638912203256e-14,
+  "controlledSweeps": {
+    "gyroN": 0,
+    "out": [
+      {
+        "rpm": 90,
+        "samePlane": true,
+        "integrationDiffMm": 4.410390229241733e-08,
+        "phaseDiffMm": 4.700294883228891
+      },
+      {
+        "rpm": 1800,
+        "samePlane": true,
+        "integrationDiffMm": 0.003216122937053278,
+        "phaseDiffMm": 0.24663265467741932
+      },
+      {
+        "rpm": 3600,
+        "samePlane": true,
+        "integrationDiffMm": 0.01724882960611126,
+        "phaseDiffMm": 0.13756749662278187
+      }
+    ]
+  },
+  "pageErrors": []
+}

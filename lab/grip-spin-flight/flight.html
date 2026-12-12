@@ -1,0 +1,35 @@
+<section class="flight" id="flight">
+<header><div class="k">RELEASE / WIND TUNNEL</div><h2>그립에서 비행까지</h2><p>화면 기준 오른쪽 +X, 위 +Y, 던지는 쪽 −Z. 그립에서 보던 손 좌표를 그대로 릴리스 좌표로 쓰는 실험이야.</p></header>
+<div class="flight-grid">
+<aside aria-label="초기조건">
+<h3>01 · 놓는 순간</h3>
+<div id="flightInputs" class="input-grid"></div>
+<label class="wide-label">회전축 기준 <select id="axisFrame"><option value="world">실험실에 고정</option><option value="ball">공에 고정</option></select></label>
+<p class="tiny">실험실 고정: 실밥만 바꿀 수 있어. 공 고정: 그립을 돌리면 축도 공과 함께 돌아. 축 각도 0°, 자이로 0°는 수평 백스핀.</p>
+<div class="row"><button id="quickSpin">스핀만 보기</button><button id="phaseDial">축 유지 · 위상 +15°</button></div>
+<details><summary>공기와 비교 조건</summary><div id="airInputs" class="input-grid"></div>
+<label class="checkline"><input id="useSeams" type="checkbox" checked> 실밥의 공력 효과 적용</label>
+<label class="checkline"><input id="useControl" type="checkbox" checked> 동일 조건의 실밥력 제외선 표시</label>
+<p class="tiny">체크를 꺼도 공의 실제 실밥은 화면에 계속 보여.</p></details>
+<div class="launch"><button id="fire">던지기</button><button id="pinFlight" disabled>현재 투구 고정</button><button id="clearFlight" disabled>고정 지우기</button></div>
+<p class="tiny" id="flightStatus" aria-live="polite">조건을 바꾸고 던지기를 누르면 다시 계산해.</p>
+</aside>
+<section class="scope">
+<div class="scope-head"><div><div class="k">SPIN CAMERA</div><strong>공을 따라가는 확대 카메라</strong></div><label>실밥 블러 <select id="shutter"><option value="0">끔</option><option value="1000">1/1000초</option><option value="240">1/240초</option></select></label></div>
+<div id="spinScene" aria-label="릴리스 자세와 회전축이 보이는 3D 야구공"></div>
+<div class="scope-head"><span class="axis-note">↗ 금색 화살표: 회전축</span><strong id="spinRead"></strong></div>
+<div class="playbar"><button id="playFlight" disabled>재생</button><select id="playSpeed" aria-label="재생 속도"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="1">1×</option></select><input id="timeline" aria-label="비행 시각" type="range" min="0" max="1" step="0.0005" value="0" disabled><output id="stamp">0.000 s</output></div>
+</section>
+<section class="plots">
+<div class="scope-head"><div><div class="k">FLIGHT TRACE</div><strong>측면과 위에서 본 궤적</strong></div><button id="exportFlight" disabled>CSV 저장</button></div>
+<canvas id="sidePlot" aria-label="측면: 전진 거리와 높이"></canvas>
+<canvas id="topPlot" aria-label="상단: 전진 거리와 좌우 편차"></canvas>
+<div class="plot-legend"><span class="mint">● 현재</span><span class="amber">● 고정 투구</span><span class="ash">┄ 실밥력 제외</span></div>
+<div id="flightStats" aria-live="polite"></div>
+</section>
+</div>
+<details><summary>모델과 해석 범위</summary>
+<p>0.8.1의 공력 코어를 사용한다. 중력, 공기 상대속도에 따른 항력, 횡회전의 마그누스 힘, 매 순간 실밥 방향에서 계산하는 실밥 반응을 2 ms 간격으로 적분한다. 자동 조준이나 목표 궤적은 없으며, 첫 지면 접촉 또는 지정 비교면에서 멈춘다.</p>
+<p>항력·실밥 반응 계수는 조절하는 모델 값이다. 실밥력은 <a href="https://journals.sagepub.com/doi/10.1177/1754337120961609">Smith·Smith의 SSW 실험</a>을 그대로 재현한 것이 아니며, 표시되는 수치는 이 모델의 예측이다. 마그누스 힘 참고: <a href="https://baseball.physics.illinois.edu/ajpfeb08.pdf">Nathan (2008)</a>. 손가락에서 RPM을 추정하거나 회전 감쇠·난류를 계산하지 않는다. 특히 고회전에선 시작 위상만 조금 바꿨을 때 차이가 작을 수 있다.</p>
+</details>
+</section>
