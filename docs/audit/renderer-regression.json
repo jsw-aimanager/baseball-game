@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "sha256": "a31ef9fc3ecde1375880e54e4b1fdbbc274810c2dae6adcb23cb51b2db4fdc73",
+    "meshes": 3,
+    "attributeBytes": 2720364,
+    "distinctBuffers": 18,
+    "skinBodies": [
+      70938,
+      14106,
+      70938
+    ],
+    "steady12_projection_size": [
+      12,
+      0
+    ],
+    "resize2_projection_size": [
+      2,
+      1
+    ],
+    "fov2_projection_size": [
+      2,
+      0
+    ],
+    "framesCompared": 9,
+    "pageErrors": [],
+    "externalRequests": []
+  },
+  "optimized": {
+    "sha256": "8e10337385dcd5d2b50f896a665874d59794f8170b34310c842776256e2bd1e8",
+    "meshes": 3,
+    "attributeBytes": 1133448,
+    "distinctBuffers": 8,
+    "skinBodies": [
+      70938,
+      14106,
+      70938
+    ],
+    "steady12_projection_size": [
+      0,
+      0
+    ],
+    "resize2_projection_size": [
+      1,
+      1
+    ],
+    "fov2_projection_size": [
+      1,
+      0
+    ],
+    "framesCompared": 9,
+    "pageErrors": [],
+    "externalRequests": []
+  }
+}

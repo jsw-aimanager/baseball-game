@@ -1,0 +1,5 @@
+visible-only player True 0.021 -0.00701 -14.01273 1e-05
+hidden-only None True 0.021 -0.00701 -14.01273 0.49999
+backside None True -0.021 0.00698 13.98254 1e-05
+front-away None True 0.021 0.04898 13.98254 0.021
+rear-deeper player False -0.021 -0.04901 -14.01273 0.021

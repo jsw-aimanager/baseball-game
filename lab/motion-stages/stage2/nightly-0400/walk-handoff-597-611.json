@@ -1,0 +1,582 @@
+{
+  "v4": {
+    "Left": [
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.2508,
+        "f": 597,
+        "owner": 0,
+        "source_height_difference": 8.633137058045518,
+        "desired_mm": 36.446,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          2.1505021,
+          0.0
+        ],
+        "residual_mm": 2.151,
+        "sole_min_y_mm": [
+          2.724,
+          2.724
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 1.1311,
+        "f": 598,
+        "owner": 0,
+        "source_height_difference": 9.012362616041457,
+        "desired_mm": 36.147,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          9.1238304,
+          0.0
+        ],
+        "residual_mm": 9.124,
+        "sole_min_y_mm": [
+          2.795,
+          2.795
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 1.9568,
+        "f": 599,
+        "owner": 0,
+        "source_height_difference": 9.441011506762115,
+        "desired_mm": 35.854,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          14.76356,
+          0.0
+        ],
+        "residual_mm": 14.764,
+        "sole_min_y_mm": [
+          2.797,
+          2.797
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 2.6936,
+        "f": 600,
+        "owner": 0,
+        "source_height_difference": 9.8892735140027,
+        "desired_mm": 35.576,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          18.913121,
+          0.0
+        ],
+        "residual_mm": 18.913,
+        "sole_min_y_mm": [
+          2.814,
+          2.814
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 3.3392,
+        "f": 601,
+        "owner": 0,
+        "source_height_difference": 10.319788124123344,
+        "desired_mm": 35.315,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          21.7830788,
+          0.0
+        ],
+        "residual_mm": 21.783,
+        "sole_min_y_mm": [
+          2.857,
+          2.857
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 3.9319,
+        "f": 602,
+        "owner": 0,
+        "source_height_difference": 10.770076728937262,
+        "desired_mm": 35.068,
+        "steps_mm": [
+          4.6232795,
+          0.0,
+          0.0,
+          19.8232473,
+          0.0
+        ],
+        "residual_mm": 23.943,
+        "sole_min_y_mm": [
+          2.87,
+          2.87
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 4.4994,
+        "f": 603,
+        "owner": 0,
+        "source_height_difference": 11.32281701882363,
+        "desired_mm": 34.838,
+        "steps_mm": [
+          11.4180933,
+          0.0,
+          0.0,
+          15.3518131,
+          0.0
+        ],
+        "residual_mm": 25.912,
+        "sole_min_y_mm": [
+          2.836,
+          2.836
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 5.0536,
+        "f": 604,
+        "owner": 0,
+        "source_height_difference": 11.993525666301483,
+        "desired_mm": 34.591,
+        "steps_mm": [
+          15.6953281,
+          0.0,
+          0.0,
+          12.6527079,
+          0.0
+        ],
+        "residual_mm": 27.477,
+        "sole_min_y_mm": [
+          2.762,
+          2.762
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 605,
+        "owner": 1,
+        "source_height_difference": 12.766284771302029,
+        "desired_mm": 0.058,
+        "steps_mm": [
+          15.7146566,
+          0.0,
+          0.0,
+          10.7871962,
+          0.0
+        ],
+        "residual_mm": 7.982,
+        "sole_min_y_mm": [
+          2.651,
+          2.651
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 606,
+        "owner": 1,
+        "source_height_difference": 13.676291864387576,
+        "desired_mm": 0.087,
+        "steps_mm": [
+          11.458465,
+          0.0,
+          0.0,
+          7.4107208,
+          0.0
+        ],
+        "residual_mm": 5.989,
+        "sole_min_y_mm": [
+          2.503,
+          2.503
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 607,
+        "owner": 1,
+        "source_height_difference": 14.532923405489298,
+        "desired_mm": 0.081,
+        "steps_mm": [
+          4.6464282,
+          0.0,
+          0.0,
+          1.6025915,
+          0.0
+        ],
+        "residual_mm": 3.325,
+        "sole_min_y_mm": [
+          2.38,
+          2.38
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 608,
+        "owner": 1,
+        "source_height_difference": 15.525346782279973,
+        "desired_mm": 0.296,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          2.247,
+          2.247
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 609,
+        "owner": 1,
+        "source_height_difference": 17.25984565429916,
+        "desired_mm": 0.719,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          1.962,
+          1.962
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 610,
+        "owner": 1,
+        "source_height_difference": 19.951000703188505,
+        "desired_mm": 1.247,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          1.371,
+          1.371
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 611,
+        "owner": 1,
+        "source_height_difference": 23.381934082010776,
+        "desired_mm": 1.959,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          0.694,
+          0.694
+        ]
+      }
+    ],
+    "Right": []
+  },
+  "v5": {
+    "Left": [
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.2508,
+        "f": 597,
+        "owner": 0,
+        "source_height_difference": 8.633137058045518,
+        "desired_mm": 36.446,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          2.1505021,
+          0.0
+        ],
+        "residual_mm": 2.151,
+        "sole_min_y_mm": [
+          2.724,
+          2.724
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 1.1311,
+        "f": 598,
+        "owner": 0,
+        "source_height_difference": 9.012362616041457,
+        "desired_mm": 36.147,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          9.1238304,
+          0.0
+        ],
+        "residual_mm": 9.124,
+        "sole_min_y_mm": [
+          2.795,
+          2.795
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 1.9568,
+        "f": 599,
+        "owner": 0,
+        "source_height_difference": 9.441011506762115,
+        "desired_mm": 35.854,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          14.76356,
+          0.0
+        ],
+        "residual_mm": 14.764,
+        "sole_min_y_mm": [
+          2.797,
+          2.797
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 2.6936,
+        "f": 600,
+        "owner": 0,
+        "source_height_difference": 9.8892735140027,
+        "desired_mm": 35.576,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          18.913121,
+          0.0
+        ],
+        "residual_mm": 18.913,
+        "sole_min_y_mm": [
+          2.814,
+          2.814
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 3.3392,
+        "f": 601,
+        "owner": 0,
+        "source_height_difference": 10.319788124123344,
+        "desired_mm": 35.315,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          21.7830788,
+          0.0
+        ],
+        "residual_mm": 21.783,
+        "sole_min_y_mm": [
+          2.857,
+          2.857
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 3.9319,
+        "f": 602,
+        "owner": 0,
+        "source_height_difference": 10.770076728937262,
+        "desired_mm": 35.068,
+        "steps_mm": [
+          4.6232795,
+          0.0,
+          0.0,
+          19.8232473,
+          0.0
+        ],
+        "residual_mm": 23.943,
+        "sole_min_y_mm": [
+          2.87,
+          2.87
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 4.4994,
+        "f": 603,
+        "owner": 0,
+        "source_height_difference": 11.32281701882363,
+        "desired_mm": 34.838,
+        "steps_mm": [
+          11.4180933,
+          1.4180933,
+          0.0,
+          16.5888594,
+          0.0
+        ],
+        "residual_mm": 25.788,
+        "sole_min_y_mm": [
+          2.836,
+          2.836
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 5.0536,
+        "f": 604,
+        "owner": 0,
+        "source_height_difference": 11.993525666301483,
+        "desired_mm": 34.591,
+        "steps_mm": [
+          15.6953281,
+          5.6953281,
+          0.0,
+          17.6748508,
+          0.0
+        ],
+        "residual_mm": 26.936,
+        "sole_min_y_mm": [
+          2.762,
+          2.762
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 605,
+        "owner": 1,
+        "source_height_difference": 12.766284771302029,
+        "desired_mm": 0.058,
+        "steps_mm": [
+          15.7146566,
+          5.7146566,
+          0.0,
+          5.760681,
+          0.0
+        ],
+        "residual_mm": 5.686,
+        "sole_min_y_mm": [
+          2.651,
+          2.651
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 606,
+        "owner": 1,
+        "source_height_difference": 13.676291864387576,
+        "desired_mm": 0.087,
+        "steps_mm": [
+          11.458465,
+          1.458465,
+          0.0,
+          6.1209735,
+          0.0
+        ],
+        "residual_mm": 5.416,
+        "sole_min_y_mm": [
+          2.503,
+          2.503
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 607,
+        "owner": 1,
+        "source_height_difference": 14.532923405489298,
+        "desired_mm": 0.081,
+        "steps_mm": [
+          4.6464282,
+          0.0,
+          0.0,
+          1.6025915,
+          0.0
+        ],
+        "residual_mm": 3.325,
+        "sole_min_y_mm": [
+          2.38,
+          2.38
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 608,
+        "owner": 1,
+        "source_height_difference": 15.525346782279973,
+        "desired_mm": 0.296,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          2.247,
+          2.247
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 609,
+        "owner": 1,
+        "source_height_difference": 17.25984565429916,
+        "desired_mm": 0.719,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          1.962,
+          1.962
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 610,
+        "owner": 1,
+        "source_height_difference": 19.951000703188505,
+        "desired_mm": 1.247,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          1.371,
+          1.371
+        ]
+      },
+      {
+        "pelvis_lowering_if_other_leg_ignored_mm": 0.0,
+        "f": 611,
+        "owner": 1,
+        "source_height_difference": 23.381934082010776,
+        "desired_mm": 1.959,
+        "steps_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "sole_min_y_mm": [
+          0.694,
+          0.694
+        ]
+      }
+    ],
+    "Right": []
+  }
+}

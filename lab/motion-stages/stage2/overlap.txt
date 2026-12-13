@@ -1,0 +1,15 @@
+walk
+Left 581 610 lower bound mm 20.83 frame 610
+Right 540 566 lower bound mm 1.22 frame 566
+Right 622 651 lower bound mm 17.77 frame 651
+back
+Left 520 552 lower bound mm 11.04 frame 520
+Left 595 599 lower bound mm 7.6 frame 595
+Right 499 517 lower bound mm 0.78 frame 517
+Right 564 583 lower bound mm 15.89 frame 564
+mixed
+Left 389 411 lower bound mm 11.1 frame 389
+Left 446 479 lower bound mm 4.74 frame 446
+Right 365 373 lower bound mm 0.35 frame 373
+Right 421 449 lower bound mm 15.88 frame 421
+Right 479 485 lower bound mm 7.4 frame 485

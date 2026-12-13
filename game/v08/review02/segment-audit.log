@@ -1,0 +1,8 @@
+Original test expected retention 34 {'depth': 90, 'speed': -14, 'tangent': 0, 'slip': 110, 'lateral': 7, 'moving': 0, 'offset': 0}
+[(2, 90.0, 61.9922, 114.2635), (4, 61.9922, 33.9686, 88.702), (6, 33.9686, -3.0216, 75.6204), (8, -3.0216, -30.8594, 68.5998)]
+Outside: lost 37 fully behind 36 other losses [34] retained 45
+moving identical 7
+transition identical 9
+8 1 None
+16 1 None
+28 1 None

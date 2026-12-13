@@ -1,0 +1,6 @@
+backside:rear 1
+../verify_phase:phase 0
+../verify_contact:contact 0
+../verify_stance:stance 0
+pre_video:video 0
+../verify_pointer_play:play 0

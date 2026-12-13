@@ -1,0 +1,58 @@
+{
+  "ticks": 344,
+  "turns": 1,
+  "max_drift_mm": 0.0004344776399347823,
+  "max_root_mm": 35.00000000000015,
+  "transitions": [
+    {
+      "tick": 11,
+      "from": "stop:100",
+      "to": "start:20",
+      "why": "W down",
+      "shared": 4,
+      "rootJump": 0.051821697632030234,
+      "speedJump": 0.06746268109566914,
+      "maxAngle": 16.320040700216857
+    },
+    {
+      "tick": 92,
+      "from": "start:100",
+      "to": "walk:16",
+      "why": "start end",
+      "shared": 2,
+      "rootJump": 0.005060091034193783,
+      "speedJump": 0.06643704525590921,
+      "maxAngle": 25.104873230765627
+    },
+    {
+      "tick": 197,
+      "from": "walk:120",
+      "to": "walk:39",
+      "why": "cycle",
+      "shared": 2,
+      "rootJump": 0.0019354831255934245,
+      "speedJump": 0.12932971555494177,
+      "maxAngle": 11.060004392466045
+    },
+    {
+      "tick": 212,
+      "from": "walk:53",
+      "to": "stop:0",
+      "why": "W up",
+      "shared": 1,
+      "rootJump": 0.2708574882446218,
+      "speedJump": 0.0808588876083095,
+      "maxAngle": 50.93009224886508
+    },
+    {
+      "tick": 314,
+      "from": "stop:100",
+      "to": "turnRight:0",
+      "why": "step-turn",
+      "shared": 4,
+      "rootJump": 0.11633268460451535,
+      "speedJump": 0.15089752446814314,
+      "maxAngle": 65.81018811575827
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐치볼 모션 · 2단계 접지 검사실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c151a;color:#eef7f8;font:15px/1.55 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:28px clamp(14px,3vw,38px)}h1{font-size:clamp(25px,4vw,41px);line-height:1.12;margin:7px 0 13px}.label{color:#f2c583;letter-spacing:.14em;font-weight:bold}p{color:#a4b9bf;margin:8px 0 15px}button,select{background:#213641;color:#fff;border:1px solid #48626d;border-radius:6px;font:inherit;padding:6px 11px;cursor:pointer}button:hover,button:focus-visible{background:#365866}.ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}.track{display:flex;align-items:center;gap:10px;margin:12px 0}.track input{flex:1;accent-color:#f2c583}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{min-width:0;background:#182a33;border:1px solid #34515c;border-radius:9px;overflow:hidden}.card h2,.card p{margin:7px 12px;font-size:14px}.view{height:clamp(300px,45vw,410px)}canvas{display:block;width:100%;height:100%}details{margin-top:20px;color:#c3d4d6}summary{cursor:pointer}a{color:#f2c583}kbd{font:inherit;color:#f2c583}@media(max-width:720px){.row{grid-template-columns:1fr}.view{height:300px}}
+</style>
+<main><span class=label>MOTION LAB / 02</span><h1>디딘 발이 얼마나 움직이나</h1><p>같은 모션캡처를 바닥 격자 기준으로 비교합니다. 발바닥의 색 점은 접지 후보이며, 빨간 점은 그 구간의 기준점에서 2cm 넘게 벗어난 위치입니다.</p>
+<div class=ctrl><select id=testcase aria-label="시험 동작"><option value=walk>직선 걷기</option><option value=start>출발</option><option value=stop>정지</option><option value=turn>방향 전환</option><option value=back>뒷걸음</option><option value=side>옆걸음</option><option value=run>조깅</option><option value=mixed>복합 전환 재검사</option></select><button id=worst>최대 이동 프레임</button><button id=play>재생</button><button id=prev aria-label="이전 프레임">◀</button><button id=next aria-label="다음 프레임">▶</button><select id=speed aria-label="재생 속도"><option value=1>1×</option><option value=.25>0.25×</option></select><select id=view aria-label="시점"><option value=side>측면</option><option value=front>정면</option><option value=rear>후면</option><option value=oblique>비스듬히</option><option value=top>위에서</option></select><label><input type=checkbox id=bones> 뼈대 표시</label></div>
+<div class=track><input id=frame type=range min=0 max=120 value=0 aria-label="프레임"><output id=stamp></output></div>
+<div class=row><section class=card><h2>A · 보정 전</h2><p>실제 모션캡처 → 중립 인체, 접지 보정 없음</p><div class=view id=before></div></section><section class=card><h2>B · 접지 보정 후보</h2><p>같은 중립 인체, 닿는 발만 제한적으로 보정</p><div class=view id=after></div></section></div>
+<p id=result></p><p id=contact></p>
+<details><summary>데이터 출처와 판정 조건</summary><p>Ian Mason, Sebastian Starke, Taku Komura, <a href="https://www.ianxmason.com/100style/">100STYLE</a> (2022), CC BY 4.0; MakeHuman Community MPFB2 CC0; Three.js r170 MIT. 접지 후보는 원본 모션캡처의 발바닥 높이와 이동 속도로 찾습니다. 바닥 반력 실측은 아닙니다. 표시 수치는 각 접지 구간 첫 프레임에서의 최대 수평 이동입니다. 한 구간이라도 20mm를 넘으면 이 검사를 통과하지 못합니다. 접지 외 동작 자연스러움과 조작성은 별도 검사입니다.</p></details><p id=err role=alert></p></main>
+<script type=application/json id=motion>@@motion@@</script><script type=application/json id=bodyN>@@neutral@@</script>
+<script type=module>
+@@three@@
+@@ui@@
+</script></html>

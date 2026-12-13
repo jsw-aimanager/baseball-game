@@ -1,0 +1,7 @@
+Page.wait_for_function: Timeout 9000ms exceeded. {'id': 1, 'owner': 'player', 'phase': 'held', 'attachment': 'glove', 'p': [0.011243816929929535, 1.4868000000000001, -0.3858857868807927], 'v': [0, 0, 0], 'w': [0, 0, 0], 'q': [0.8027705208539604, -0.26286120263708546, -0.5119659479174592, 0.15605879394966374], 'ticks': 15001, 'sim': 30002, 'accumulator': 7.36530000000315, 'stage': 'held', 'view': {'yaw': 0.15899999999999992, 'pitch': 0.022499999999999964, 'bodyYaw': 0.224}, 'feet': {'x': 0, 'z': 0, 'vx': 0, 'vz': 0}, 'jobs': 0, 'locked': False, 'returns': 0, 'stance': {'crouchHeld': False, 'low': 0, 'eye': [0, 1.65, 0.04], 'pocket': [0.011243816929929535, 1.4868000000000001, -0.3858857868807927]}, 'readiness': {'mode': 'automatic', 'eligible': False, 'nextAt': 30478}, 'contactRadius': 0.075, 'reflex': None, 'parryTuning': {'correctionCm': 35, 'windowMs': 240}, 'parryAttempt': {'correctionCm': 35, 'windowMs': 240}, 'actions': {'player': None, 'partner': None}}
+8 False
+Traceback (most recent call last):
+  File "game/v08/range-evidence/../verify_grip8_tmp.py", line 70, in <module>
+    assert report[8]['completed'] and not report[8]['errors']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

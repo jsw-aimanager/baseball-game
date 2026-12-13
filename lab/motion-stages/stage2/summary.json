@@ -1,0 +1,179 @@
+[
+  {
+    "case": "walk",
+    "groups": 8,
+    "before": 55.7,
+    "after": 35.73,
+    "worst_frame": 610,
+    "violations": [
+      [
+        "Left",
+        "heel",
+        573,
+        610,
+        44.94,
+        35.73,
+        610
+      ],
+      [
+        "Right",
+        "heel",
+        613,
+        651,
+        38.04,
+        23.02,
+        649
+      ]
+    ],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 3.12,
+      "max_joint_displacement_mm": 56.87,
+      "bone_length_residual_mm": 3.0531133177191805e-13
+    }
+  },
+  {
+    "case": "start",
+    "groups": 6,
+    "before": 49.45,
+    "after": 16.95,
+    "worst_frame": 310,
+    "violations": [],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 5.77,
+      "max_joint_displacement_mm": 55.46,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "stop",
+    "groups": 5,
+    "before": 34.9,
+    "after": 6.25,
+    "worst_frame": 6873,
+    "violations": [],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 1.82,
+      "max_joint_displacement_mm": 36.85,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "turn",
+    "groups": 5,
+    "before": 32.4,
+    "after": 17.08,
+    "worst_frame": 4107,
+    "violations": [],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 4.53,
+      "max_joint_displacement_mm": 32.86,
+      "bone_length_residual_mm": 3.0531133177191805e-13
+    }
+  },
+  {
+    "case": "back",
+    "groups": 8,
+    "before": 38.93,
+    "after": 33.15,
+    "worst_frame": 593,
+    "violations": [
+      [
+        "Left",
+        "heel",
+        520,
+        556,
+        28.16,
+        31.8,
+        556
+      ],
+      [
+        "Right",
+        "heel",
+        564,
+        593,
+        25.29,
+        33.15,
+        593
+      ]
+    ],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 4.48,
+      "max_joint_displacement_mm": 24.69,
+      "bone_length_residual_mm": 2.7755575615628914e-13
+    }
+  },
+  {
+    "case": "side",
+    "groups": 8,
+    "before": 32.03,
+    "after": 13.84,
+    "worst_frame": 5509,
+    "violations": [],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 5.65,
+      "max_joint_displacement_mm": 46.69,
+      "bone_length_residual_mm": 3.3306690738754696e-13
+    }
+  },
+  {
+    "case": "run",
+    "groups": 9,
+    "before": 31.72,
+    "after": 4.7,
+    "worst_frame": 513,
+    "violations": [],
+    "stats": {
+      "unclassified_frames": 9,
+      "coverage": 0.911,
+      "max_added_rotation_per_frame_deg": 8.23,
+      "max_joint_displacement_mm": 46.67,
+      "bone_length_residual_mm": 3.885780586188048e-13
+    }
+  },
+  {
+    "case": "mixed",
+    "groups": 10,
+    "before": 40.4,
+    "after": 29.72,
+    "worst_frame": 480,
+    "violations": [
+      [
+        "Left",
+        "heel",
+        389,
+        414,
+        28.18,
+        24.6,
+        414
+      ],
+      [
+        "Left",
+        "heel",
+        446,
+        480,
+        40.4,
+        29.72,
+        480
+      ]
+    ],
+    "stats": {
+      "unclassified_frames": 0,
+      "coverage": 1.0,
+      "max_added_rotation_per_frame_deg": 6.02,
+      "max_joint_displacement_mm": 33.1,
+      "bone_length_residual_mm": 3.3306690738754696e-13
+    }
+  }
+]

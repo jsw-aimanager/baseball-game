@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "game/v08/verify_range.py", line 70, in <module>
+    results.append(run(b,*spec))
+                   ^^^^^^^^^^^^
+  File "game/v08/verify_range.py", line 57, in run
+    advance({8:520,16:960,28:1720}[d])
+  File "game/v08/verify_range.py", line 53, in advance
+    if live:p.wait_for_function("ms=>V06.snapshot.owner==='player'||V06.trace.some(e=>e.type==='release'&&V06.snapshot.sim-e.t>=ms)",arg=ms,timeout=20000)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/playwright/sync_api/_generated.py", line 12761, in wait_for_function
+    self._sync(
+  File "<site-packages>/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "<site-packages>/playwright/_impl/_page.py", line 1151, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/playwright/_impl/_frame.py", line 940, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "<site-packages>/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.

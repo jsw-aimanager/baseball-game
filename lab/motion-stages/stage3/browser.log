@@ -1,0 +1,5 @@
+PASS visible occlusion + delayed decision reacquisition
+PASS keyboard look, out-of-FOV disappearance, replant gate
+PASS ground pickup after approach; actual E and W cancel
+PASS unexpected low ball requires looking down
+PASS mobile layout, 0 external network requests and 0 page errors

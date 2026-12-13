@@ -1,10 +1,4 @@
-# 캐치볼 0.8.2 · 공력 비교
-
-[게임 다운로드용 HTML](game/v082/catchball-0.8.2.html) · [야구공 비행 실험실 2.2](lab/Baseball-Aero-Lab-2.2.html) · [패치 노트와 빌드](game/v082/) · [검증 수치](game/v082/results.json)
-
-HTML을 내려받아 Chrome 또는 Edge에서 연다. 게임은 기존 A와 고정 RPM으로 시작한다. 설정의 공력 비교에서 연구용 박리·압력, 후류 회복, 하류 실밥과 감쇠를 선택할 수 있다. 연구실은 기존 2.1의 박리·압력과 감쇠로 시작한다. CFD 자료는 적용 범위와 실패를 확인하는 데 사용했다.
-
-## 캐치볼 0.8.1 · 검수 스냅샷
+# 캐치볼 0.8.1 · 검수 스냅샷
 
 [실행 HTML](game/v08/catchball-0.8.1.html) · [검수 결과와 재현 절차](game/v08/evidence081/README.md) · [8m 왕복 영상](game/v08/evidence081/round8.mp4) · [측면 회수 영상](game/v08/evidence081/feet.mp4) · [수정 전](game/v08/evidence081/before.png) / [수정 후](game/v08/evidence081/after.png)
 

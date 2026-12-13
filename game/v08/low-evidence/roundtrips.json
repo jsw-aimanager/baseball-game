@@ -1,0 +1,8960 @@
+[
+ {
+  "distance": 8,
+  "checks": [
+   [
+    "locked",
+    0,
+    0,
+    true,
+    "partner",
+    "glove"
+   ],
+   [
+    "caught",
+    0,
+    0,
+    true,
+    "player",
+    "glove"
+   ],
+   [
+    "open",
+    0,
+    0,
+    false,
+    "player",
+    "bare"
+   ],
+   [
+    "gripCancel",
+    0,
+    0,
+    true,
+    "player",
+    "bare"
+   ],
+   [
+    "cancelMouse",
+    0.03,
+    0.125,
+    false,
+    "player",
+    "bare"
+   ],
+   [
+    "resumeBtn",
+    0.03,
+    0.125,
+    true,
+    "player",
+    "bare"
+   ],
+   [
+    "gripApply",
+    0.03,
+    0.125,
+    true,
+    "player",
+    "bare"
+   ],
+   [
+    "aim",
+    0,
+    0.022499999999999992,
+    false,
+    "player",
+    "bare"
+   ],
+   [
+    "end",
+    0,
+    0.022499999999999992,
+    false,
+    "partner",
+    "glove"
+   ]
+  ],
+  "events": [
+   {
+    "type": "pointermove",
+    "t": 2856.5,
+    "ts": 2851.100000000093,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     285,
+     210
+    ],
+    "screen": [
+     285,
+     210
+    ],
+    "delta": [
+     53,
+     -66
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2929.100000000093,
+    "ts": 2928.600000000093,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -53,
+     -9
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 2929.899999999907,
+    "ts": 2928.7000000001863,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 2930.2000000001863,
+    "ts": 2930.100000000093,
+    "target": "guideBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 2930.5,
+    "ts": 2928.7000000001863,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "click",
+    "t": 2930.600000000093,
+    "ts": 2928.7000000001863,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232,
+     201
+    ],
+    "screen": [
+     232,
+     201
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2991.600000000093,
+    "ts": 2975.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     -232,
+     -201
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 3188.100000000093,
+    "ts": 3187.8000000002794,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3266.8000000002794,
+    "ts": 3188.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 3357.3000000002794,
+    "ts": 3187.600000000093,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3382.100000000093,
+    "ts": 3320.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "locked",
+    "t": 3488.2000000001863,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 3999.3000000002794,
+    "ts": 3809.2000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4375.5,
+    "ts": 4196.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4789.899999999907,
+    "ts": 4644.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5058.899999999907,
+    "ts": 4916.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5254.800000000279,
+    "ts": 5236,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5509.200000000186,
+    "ts": 5468.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5693.899999999907,
+    "ts": 5612.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5824.5,
+    "ts": 5796.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5956,
+    "ts": 5921.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6040.700000000186,
+    "ts": 5999.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6132.700000000186,
+    "ts": 6094.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6211.700000000186,
+    "ts": 6166.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6276.700000000186,
+    "ts": 6213.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6327.100000000093,
+    "ts": 6242.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "caught",
+    "t": 6391.399999999907,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 6394.800000000279,
+    "ts": 6275.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6436.5,
+    "ts": 6351,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6483.600000000093,
+    "ts": 6410.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6539.300000000279,
+    "ts": 6474.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6544.700000000186,
+    "ts": 6491.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6643.200000000186,
+    "ts": 6561.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6737.100000000093,
+    "ts": 6710.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6745.300000000279,
+    "ts": 6739.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6818.399999999907,
+    "ts": 6796.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6885.100000000093,
+    "ts": 6867.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6908.200000000186,
+    "ts": 6894,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6941.800000000279,
+    "ts": 6930.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6989.899999999907,
+    "ts": 6969.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7010.899999999907,
+    "ts": 6998.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7037.399999999907,
+    "ts": 7030.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7055.100000000093,
+    "ts": 7053.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7069.200000000186,
+    "ts": 7063.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7076.600000000093,
+    "ts": 7072.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7102.5,
+    "ts": 7100.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7135.600000000093,
+    "ts": 7130.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7217.100000000093,
+    "ts": 7168.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 7380.300000000279,
+    "ts": 7229.899999999907,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7404.100000000093,
+    "ts": 7230,
+    "target": "gripDialog",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "open",
+    "t": 7425,
+    "view": [
+     0,
+     0
+    ],
+    "locked": false
+   },
+   {
+    "type": "pointermove",
+    "t": 7477.399999999907,
+    "ts": 7477.100000000093,
+    "target": "twoGrip",
+    "key": null,
+    "client": [
+     166,
+     344
+    ],
+    "screen": [
+     166,
+     344
+    ],
+    "delta": [
+     166,
+     344
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 7477.800000000279,
+    "ts": 7477.100000000093,
+    "target": "twoGrip",
+    "key": null,
+    "client": [
+     166,
+     344
+    ],
+    "screen": [
+     166,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 7477.800000000279,
+    "ts": 7477.800000000279,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 7478.700000000186,
+    "ts": 7477.100000000093,
+    "target": "twoGrip",
+    "key": null,
+    "client": [
+     166,
+     344
+    ],
+    "screen": [
+     166,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "click",
+    "t": 7478.700000000186,
+    "ts": 7477.100000000093,
+    "target": "twoGrip",
+    "key": null,
+    "client": [
+     166,
+     344
+    ],
+    "screen": [
+     166,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7556.300000000279,
+    "ts": 7544.200000000186,
+    "target": "gripCancel",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     238,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 7556.700000000186,
+    "ts": 7552.200000000186,
+    "target": "gripCancel",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 7556.800000000279,
+    "ts": 7556.800000000279,
+    "target": "twoGrip",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 7557,
+    "ts": 7552.200000000186,
+    "target": "gripCancel",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "click",
+    "t": 7557.100000000093,
+    "ts": 7552.200000000186,
+    "target": "gripCancel",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 7557.899999999907,
+    "ts": 7557.899999999907,
+    "target": "gripCancel",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 7565.800000000279,
+    "ts": 7563.899999999907,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7573.200000000186,
+    "ts": 7571.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     -404,
+     -344
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7612,
+    "ts": 7594,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7666.600000000093,
+    "ts": 7620,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7726.700000000186,
+    "ts": 7654.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7795,
+    "ts": 7712.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "gripCancel",
+    "t": 7879.800000000279,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 7898.200000000186,
+    "ts": 7785,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7986,
+    "ts": 7874.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8125.600000000093,
+    "ts": 8008.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     404,
+     344
+    ],
+    "screen": [
+     404,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8334.600000000093,
+    "ts": 8217.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 8456,
+    "ts": 8304.200000000186,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8479.600000000093,
+    "ts": 8304.30000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8709.200000000186,
+    "ts": 8706.80000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     414,
+     394
+    ],
+    "screen": [
+     414,
+     394
+    ],
+    "delta": [
+     414,
+     394
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "cancelMouse",
+    "t": 8727.200000000186,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "locked": false
+   },
+   {
+    "type": "keydown",
+    "t": 8742.80000000028,
+    "ts": 8742.5,
+    "target": "CANVAS",
+    "key": "Escape",
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 8746.899999999907,
+    "ts": 8746.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "keyup",
+    "t": 8765.899999999907,
+    "ts": 8765.700000000186,
+    "target": "resumeBtn",
+    "key": "Escape",
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9018.80000000028,
+    "ts": 9018.100000000093,
+    "target": "resumeBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -182,
+     -193
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 9019.399999999907,
+    "ts": 9018.200000000186,
+    "target": "resumeBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 9019.600000000093,
+    "ts": 9018.200000000186,
+    "target": "resumeBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "click",
+    "t": 9019.600000000093,
+    "ts": 9018.200000000186,
+    "target": "resumeBtn",
+    "key": null,
+    "client": [
+     232,
+     201
+    ],
+    "screen": [
+     232,
+     201
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 9020.200000000186,
+    "ts": 9020.200000000186,
+    "target": "resumeBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 9073.5,
+    "ts": 9023.700000000186,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9178,
+    "ts": 9119.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -232,
+     -201
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9384.100000000093,
+    "ts": 9307.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "resumeBtn",
+    "t": 9557.899999999907,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 9598.700000000186,
+    "ts": 9548.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9716.600000000093,
+    "ts": 9659.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9820.5,
+    "ts": 9796.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9826.30000000028,
+    "ts": 9823.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 9846.30000000028,
+    "ts": 9846.30000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 9867.5,
+    "ts": 9841.100000000093,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9869.100000000093,
+    "ts": 9840,
+    "target": "gripDialog",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9887.30000000028,
+    "ts": 9843,
+    "target": "gripDialog",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10051.700000000186,
+    "ts": 10049.600000000093,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     108,
+     344
+    ],
+    "screen": [
+     108,
+     344
+    ],
+    "delta": [
+     108,
+     344
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 10052.100000000093,
+    "ts": 10049.600000000093,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     108,
+     344
+    ],
+    "screen": [
+     108,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 10052.399999999907,
+    "ts": 10049.600000000093,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     108,
+     344
+    ],
+    "screen": [
+     108,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "click",
+    "t": 10052.5,
+    "ts": 10049.600000000093,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     108,
+     344
+    ],
+    "screen": [
+     108,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10112.600000000093,
+    "ts": 10069.200000000186,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     285,
+     172
+    ],
+    "screen": [
+     285,
+     172
+    ],
+    "delta": [
+     177,
+     -172
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 10125.30000000028,
+    "ts": 10125,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     285,
+     172
+    ],
+    "screen": [
+     285,
+     172
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 10128,
+    "ts": 10128,
+    "target": "fourGrip",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10213.80000000028,
+    "ts": 10132.80000000028,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     294.75,
+     172
+    ],
+    "screen": [
+     294.75,
+     172
+    ],
+    "delta": [
+     9,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10257.600000000093,
+    "ts": 10226.600000000093,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     304.5,
+     172
+    ],
+    "screen": [
+     304.5,
+     172
+    ],
+    "delta": [
+     10,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10290,
+    "ts": 10264.700000000186,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     314.25,
+     172
+    ],
+    "screen": [
+     314.25,
+     172
+    ],
+    "delta": [
+     10,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10336.200000000186,
+    "ts": 10304,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     172
+    ],
+    "screen": [
+     324,
+     172
+    ],
+    "delta": [
+     10,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10410,
+    "ts": 10351.899999999907,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     164.5
+    ],
+    "screen": [
+     324,
+     164.5
+    ],
+    "delta": [
+     0,
+     -8
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10498.600000000093,
+    "ts": 10427.80000000028,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     157
+    ],
+    "screen": [
+     324,
+     157
+    ],
+    "delta": [
+     0,
+     -7
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10591.200000000186,
+    "ts": 10520.899999999907,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     149.5
+    ],
+    "screen": [
+     324,
+     149.5
+    ],
+    "delta": [
+     0,
+     -8
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10634.899999999907,
+    "ts": 10604.5,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     142
+    ],
+    "screen": [
+     324,
+     142
+    ],
+    "delta": [
+     0,
+     -7
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 10645.80000000028,
+    "ts": 10645.5,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     142
+    ],
+    "screen": [
+     324,
+     142
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "click",
+    "t": 10645.899999999907,
+    "ts": 10645.5,
+    "target": "gripView",
+    "key": null,
+    "client": [
+     324,
+     142
+    ],
+    "screen": [
+     324,
+     142
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10816.30000000028,
+    "ts": 10816,
+    "target": "gripApply",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     138,
+     202
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 10816.80000000028,
+    "ts": 10816.100000000093,
+    "target": "gripApply",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 10816.80000000028,
+    "ts": 10816.80000000028,
+    "target": "gripDialog",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 10817.100000000093,
+    "ts": 10816.100000000093,
+    "target": "gripApply",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "click",
+    "t": 10817.100000000093,
+    "ts": 10816.100000000093,
+    "target": "gripApply",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 10817.700000000186,
+    "ts": 10817.700000000186,
+    "target": "gripApply",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 10868.399999999907,
+    "ts": 10818.30000000028,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 10925.600000000093,
+    "ts": 10905.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     -462,
+     -344
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 11069.100000000093,
+    "ts": 10979.30000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     462,
+     344
+    ],
+    "screen": [
+     462,
+     344
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "gripApply",
+    "t": 11191.5,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 11202.5,
+    "ts": 11202.5,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 11309.700000000186,
+    "ts": 11167.80000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 11402.100000000093,
+    "ts": 11203.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 11406,
+    "ts": 11397.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     452,
+     303
+    ],
+    "screen": [
+     452,
+     303
+    ],
+    "delta": [
+     452,
+     303
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.03,
+     0.125
+    ],
+    "end": [
+     0.03,
+     0.125
+    ]
+   },
+   {
+    "type": "aim",
+    "t": 11427.700000000186,
+    "view": [
+     0,
+     0.022499999999999992
+    ],
+    "locked": false
+   },
+   {
+    "type": "pointerdown",
+    "t": 11793.100000000093,
+    "ts": 11791.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     452,
+     303
+    ],
+    "screen": [
+     452,
+     303
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0.022499999999999992
+    ],
+    "end": [
+     0,
+     0.022499999999999992
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 12660.100000000093,
+    "ts": 12653.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     452,
+     303
+    ],
+    "screen": [
+     452,
+     303
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0.022499999999999992
+    ],
+    "end": [
+     0,
+     0.022499999999999992
+    ]
+   },
+   {
+    "type": "click",
+    "t": 12660.80000000028,
+    "ts": 12653.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     452,
+     303
+    ],
+    "screen": [
+     452,
+     303
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0.022499999999999992
+    ],
+    "end": [
+     0,
+     0.022499999999999992
+    ]
+   },
+   {
+    "type": "end",
+    "t": 13986.5,
+    "view": [
+     0,
+     0.022499999999999992
+    ],
+    "locked": false
+   }
+  ],
+  "errors": [],
+  "returns": 1,
+  "trace": [
+   {
+    "type": "transfer",
+    "t": 2496,
+    "id": 1,
+    "side": "partner",
+    "gap": 0.04464918788683011,
+    "owner": "partner",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "release",
+    "t": 2984,
+    "id": 1,
+    "side": "partner",
+    "p": [
+     0.19894741030664026,
+     1.8733906294936322,
+     -7.599862688945227
+    ],
+    "v": [
+     -0.6251150673457381,
+     -0.40270945792918444,
+     22.856251781427165
+    ],
+    "w": [
+     -156.2733776954834,
+     12.050483278575564,
+     -36.81383085606672
+    ],
+    "q": [
+     0.35803425569330105,
+     0.6262479153629529,
+     -0.2283359220863671,
+     -0.6538254560191644
+    ],
+    "params": {
+     "rx": -0.26779284900520106,
+     "ry": 1.6960659879878464,
+     "extension": 1.2680773769571978,
+     "yaw": 0.5802748449143685,
+     "pitch": 9.662147763346008,
+     "speed": 82.32604091471867,
+     "rpm": 1537.4616869533106,
+     "axis": 4.382955248543704,
+     "gyro": 11.655786267554923,
+     "phase": 50.40798475997048,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.07157380746001502,
+     "drag": 0.3453164408117944,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      0.30836126046116996,
+      -0.008936034636008113,
+      -0.14684331636083306
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "near-hand",
+    "t": 3288,
+    "id": 1,
+    "side": "player",
+    "distance": 0.6003649210324149,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.020325656491444074,
+     1.4027536508995786,
+     -0.7486035368448029
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3296,
+    "id": 1,
+    "side": "player",
+    "distance": 0.4238461619342986,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.015961981320822938,
+     1.3812023388622665,
+     -0.5731238462313768
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3304,
+    "id": 1,
+    "side": "player",
+    "distance": 0.24797299784741794,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.011615845900298427,
+     1.359185193251686,
+     -0.39781974189846175
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3312,
+    "id": 1,
+    "side": "player",
+    "distance": 0.07648129646381437,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.007279563039007005,
+     1.3367074575611848,
+     -0.2226902258261161
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "pocket-contact",
+    "t": 3314,
+    "id": 1,
+    "side": "player",
+    "distance": 0.04114089866176311,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.006198202934813559,
+     1.3310154193001391,
+     -0.17893508836346061
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "catch",
+    "t": 3314,
+    "id": 1,
+    "side": "player",
+    "hand": "glove",
+    "speed": 22.066769435054706
+   },
+   {
+    "type": "grip-request",
+    "t": 3522,
+    "id": 1,
+    "menuState": "play",
+    "can": true
+   },
+   {
+    "type": "grip-transfer-request",
+    "t": 3522,
+    "id": 1
+   },
+   {
+    "type": "transfer",
+    "t": 3728,
+    "id": 1,
+    "side": "player",
+    "gap": 0.04677609020522147,
+    "owner": "player",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "grip-open",
+    "t": 4206,
+    "id": 1,
+    "gap": 0.000434769954212752,
+    "generation": 3
+   },
+   {
+    "type": "grip-cancel",
+    "t": 4206,
+    "id": 1
+   },
+   {
+    "type": "grip-request",
+    "t": 6024,
+    "id": 1,
+    "menuState": "play",
+    "can": true
+   },
+   {
+    "type": "grip-open",
+    "t": 6140,
+    "id": 1,
+    "gap": 0.00043362237704988593,
+    "generation": 3
+   },
+   {
+    "type": "grip-apply",
+    "t": 6140,
+    "id": 1,
+    "local": [
+     -0.8848739340973851,
+     0.412697923467134,
+     0.20829888601695018,
+     0.05735955722484277
+    ],
+    "q": [
+     -0.8527574236978226,
+     0.44857843289650023,
+     -0.039821947370971944,
+     -0.26456828679181515
+    ],
+    "generation": 3
+   },
+   {
+    "type": "grip-release",
+    "t": 8680,
+    "id": 1,
+    "q": [
+     -0.8420164445508631,
+     0.4634720226699623,
+     -0.2584823975205941,
+     0.09689603438811444
+    ],
+    "hand": [
+     -0.1657727700197588,
+     -0.41751966557459363,
+     -0.09762564574742294,
+     0.888068663376236
+    ]
+   },
+   {
+    "type": "release",
+    "t": 8680,
+    "id": 1,
+    "side": "player",
+    "p": [
+     -0.19697360111907775,
+     1.8841115358337195,
+     -0.25668014031446673
+    ],
+    "v": [
+     0,
+     -0.5023021043056343,
+     -25.080397570939713
+    ],
+    "w": [
+     155.47798857915936,
+     11.259445897533613,
+     21.402365311549048
+    ],
+    "q": [
+     -0.8420164445508631,
+     0.4634720226699623,
+     -0.2584823975205941,
+     0.09689603438811444
+    ],
+    "params": {
+     "rx": -0.26684695207912223,
+     "ry": 1.6935662084584642,
+     "extension": 1.239482805086178,
+     "yaw": 0.6026342246617464,
+     "pitch": 8.147232653067096,
+     "speed": 90.30753733978266,
+     "rpm": 1502.558112574564,
+     "axis": 4.142030111623844,
+     "gyro": 7.817589488287796,
+     "phase": 38.72687756558407,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.06584785603675442,
+     "drag": 0.3470212794968484,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      -0.3238346307850565,
+      0.05707574745440116,
+      -0.0025157852174850477
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "grip-first-step",
+    "t": 8680,
+    "id": 1,
+    "q": [
+     -0.8293882875337493,
+     0.48090879627531397,
+     -0.1720196645914248,
+     0.2263869103122298
+    ],
+    "v": [
+     -0.00034034846206629574,
+     -0.5166366133071116,
+     -25.07275650407875
+    ],
+    "p": [
+     -0.19697392618363055,
+     1.8830925969795604,
+     -0.30683329294234785
+    ],
+    "h": 0.002
+   },
+   {
+    "type": "near-hand",
+    "t": 8960,
+    "id": 1,
+    "side": "partner",
+    "distance": 0.49858148141435654,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     -0.17496860577721168,
+     1.38601632,
+     -7.964250180805927
+    ],
+    "wrist": [
+     -0.20377649128486747,
+     1.3478238584967122,
+     -7.698166711885346
+    ],
+    "target": [
+     -0.2026866526518402,
+     1.4050241184668038,
+     -7.679723081707212
+    ],
+    "root": [
+     0.0013971955233656878,
+     0,
+     -7.978817465440604
+    ],
+    "socket": [
+     -0.20268665265183938,
+     1.4050241184668049,
+     -7.679723081707212
+    ],
+    "p": [
+     -0.20200878570114397,
+     1.4588064290563725,
+     -7.184051318164665
+    ],
+    "normal": [
+     0.0013609122290790575,
+     0.10293800334734025,
+     0.9946868428730563
+    ],
+    "reflex": false
+   },
+   {
+    "type": "pocket-contact",
+    "t": 8978,
+    "id": 1,
+    "side": "partner",
+    "distance": 0.06328907619874992,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     -0.2027222033879326,
+     1.4055788897972654,
+     -7.6797232399804924
+    ],
+    "p": [
+     -0.20263105177996793,
+     1.4125544471936387,
+     -7.616819818320892
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "edge",
+    "t": 8978,
+    "id": 1,
+    "side": "partner",
+    "hand": "glove",
+    "speed": 24.15673816728741
+   }
+  ]
+ },
+ {
+  "distance": 16,
+  "checks": [
+   [
+    "locked",
+    0,
+    0,
+    true,
+    "partner",
+    "glove"
+   ],
+   [
+    "caught",
+    0,
+    0,
+    true,
+    "player",
+    "glove"
+   ],
+   [
+    "aim",
+    0.009000000000000001,
+    -0.0825,
+    false,
+    "player",
+    "glove"
+   ],
+   [
+    "end",
+    0.009000000000000001,
+    -0.0825,
+    false,
+    "partner",
+    "glove"
+   ]
+  ],
+  "events": [
+   {
+    "type": "pointermove",
+    "t": 2226.2000000001863,
+    "ts": 2222.399999999907,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     285,
+     210
+    ],
+    "screen": [
+     285,
+     210
+    ],
+    "delta": [
+     53,
+     -66
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2351.100000000093,
+    "ts": 2350.600000000093,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -53,
+     -9
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 2351.5,
+    "ts": 2350.7999999998137,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 2352,
+    "ts": 2351.899999999907,
+    "target": "guideBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 2352.2000000001863,
+    "ts": 2350.899999999907,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "click",
+    "t": 2352.399999999907,
+    "ts": 2350.899999999907,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232,
+     201
+    ],
+    "screen": [
+     232,
+     201
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2367.5,
+    "ts": 2364.2000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     -232,
+     -201
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 2504.899999999907,
+    "ts": 2504.899999999907,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2530.100000000093,
+    "ts": 2504,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 2662.7999999998137,
+    "ts": 2504.7999999998137,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2686.5,
+    "ts": 2639,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2754.5,
+    "ts": 2714.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2794.2999999998137,
+    "ts": 2788.2000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "locked",
+    "t": 2810.2000000001863,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 2811.399999999907,
+    "ts": 2809.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2834.7000000001863,
+    "ts": 2828.7000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2858.2000000001863,
+    "ts": 2855.2999999998137,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3319.899999999907,
+    "ts": 3187.2000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3631.2000000001863,
+    "ts": 3540.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3837.100000000093,
+    "ts": 3784.7000000001863,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 3953.100000000093,
+    "ts": 3856.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4114.100000000093,
+    "ts": 3947.7999999998137,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4303.600000000093,
+    "ts": 4067.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4456,
+    "ts": 4194.799999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4641.799999999814,
+    "ts": 4302.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4819.200000000186,
+    "ts": 4439.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4902.5,
+    "ts": 4503.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4963.5,
+    "ts": 4600.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5011.100000000093,
+    "ts": 4635.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5040,
+    "ts": 4665.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5063.299999999814,
+    "ts": 4679.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5079.399999999907,
+    "ts": 4690.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5093.100000000093,
+    "ts": 4700,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5121.200000000186,
+    "ts": 4714.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5142.899999999907,
+    "ts": 4735.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5159.799999999814,
+    "ts": 4764.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5172.100000000093,
+    "ts": 4789.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5178.700000000186,
+    "ts": 4797,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5196,
+    "ts": 4834.799999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5211.700000000186,
+    "ts": 4854.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5226.5,
+    "ts": 4908.799999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5243.5,
+    "ts": 4931.799999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5260.600000000093,
+    "ts": 4953.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5283.600000000093,
+    "ts": 4962.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5293.5,
+    "ts": 4977.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5331.100000000093,
+    "ts": 5033.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5354.700000000186,
+    "ts": 5065.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5368.899999999907,
+    "ts": 5084,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5378.200000000186,
+    "ts": 5089.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5395.399999999907,
+    "ts": 5133.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5410.700000000186,
+    "ts": 5189.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5429.5,
+    "ts": 5202.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5444.299999999814,
+    "ts": 5230.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5460,
+    "ts": 5241.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5476.899999999907,
+    "ts": 5258.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5508.5,
+    "ts": 5292.799999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5583.5,
+    "ts": 5417.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5672.899999999907,
+    "ts": 5496.299999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5791.700000000186,
+    "ts": 5621.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5874.700000000186,
+    "ts": 5869.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5918.799999999814,
+    "ts": 5915,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5945.200000000186,
+    "ts": 5943.299999999814,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6028.100000000093,
+    "ts": 6012.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "caught",
+    "t": 6077.799999999814,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 6085.700000000186,
+    "ts": 6085.600000000093,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6165.799999999814,
+    "ts": 6085.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6299.200000000186,
+    "ts": 6280.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     168
+    ],
+    "screen": [
+     235,
+     168
+    ],
+    "delta": [
+     235,
+     168
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "aim",
+    "t": 6409.5,
+    "view": [
+     0.009000000000000001,
+     -0.0825
+    ],
+    "locked": false
+   },
+   {
+    "type": "pointerdown",
+    "t": 6804.399999999907,
+    "ts": 6804,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     168
+    ],
+    "screen": [
+     235,
+     168
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.0825
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.0825
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 7673,
+    "ts": 7666.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     168
+    ],
+    "screen": [
+     235,
+     168
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.0825
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.0825
+    ]
+   },
+   {
+    "type": "click",
+    "t": 7675.899999999907,
+    "ts": 7666.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     168
+    ],
+    "screen": [
+     235,
+     168
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.0825
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.0825
+    ]
+   },
+   {
+    "type": "end",
+    "t": 9170.399999999907,
+    "view": [
+     0.009000000000000001,
+     -0.0825
+    ],
+    "locked": false
+   }
+  ],
+  "errors": [],
+  "returns": 1,
+  "trace": [
+   {
+    "type": "transfer",
+    "t": 2440,
+    "id": 1,
+    "side": "partner",
+    "gap": 0.053711241281757985,
+    "owner": "partner",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "release",
+    "t": 2936,
+    "id": 1,
+    "side": "partner",
+    "p": [
+     0.19894741030664004,
+     1.8733906294936329,
+     -15.599862688945226
+    ],
+    "v": [
+     -0.36525717552982956,
+     2.0489531110541503,
+     22.773439959640406
+    ],
+    "w": [
+     -156.67958680538777,
+     12.050483278575564,
+     -35.04473993550625
+    ],
+    "q": [
+     0.3567377964339808,
+     0.6225419606458349,
+     -0.2303561723946533,
+     -0.6573550681864043
+    ],
+    "params": {
+     "rx": -0.26779284900520106,
+     "ry": 1.6960659879878464,
+     "extension": 1.2680773769571978,
+     "yaw": 0.5802748449143685,
+     "pitch": 9.662147763346008,
+     "speed": 82.32604091471867,
+     "rpm": 1537.4616869533106,
+     "axis": 4.382955248543704,
+     "gyro": 11.655786267554923,
+     "phase": 50.40798475997048,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.07157380746001502,
+     "drag": 0.3453164408117944,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      0.30836126046116996,
+      -0.008936034636008113,
+      -0.14684331636083306
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "near-hand",
+    "t": 3616,
+    "id": 1,
+    "side": "player",
+    "distance": 0.6422282817516975,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.009083626875346824,
+     1.4813865417149916,
+     -0.7799334824432184
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3624,
+    "id": 1,
+    "side": "player",
+    "distance": 0.4742523232890983,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.007418040553035251,
+     1.455962254854661,
+     -0.6135987571744792
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3632,
+    "id": 1,
+    "side": "player",
+    "distance": 0.3066400786642205,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.005757963538050511,
+     1.4300603162105492,
+     -0.44741928032551365
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 3640,
+    "id": 1,
+    "side": "player",
+    "distance": 0.14040977396555193,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.004109206679893402,
+     1.4036826785936278,
+     -0.28139407049255183
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "pocket-contact",
+    "t": 3644,
+    "id": 1,
+    "side": "player",
+    "distance": 0.061228847261038506,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.0032899753104596147,
+     1.3903176223182914,
+     -0.1984387841085935
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "edge",
+    "t": 3644,
+    "id": 1,
+    "side": "player",
+    "hand": "glove",
+    "speed": 21.00488247461207
+   },
+   {
+    "type": "transfer",
+    "t": 5544,
+    "id": 1,
+    "side": "player",
+    "gap": 0.046776090205220985,
+    "owner": "player",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "release",
+    "t": 6008,
+    "id": 1,
+    "side": "player",
+    "p": [
+     -0.19320160484406454,
+     1.8840928117636744,
+     -0.258504568196015
+    ],
+    "v": [
+     0.22521641486886299,
+     1.8407245026119858,
+     -25.02337044364718
+    ],
+    "w": [
+     155.2790730756985,
+     11.259445897533613,
+     22.800781528318115
+    ],
+    "q": [
+     0.19858462983410705,
+     0.6809520382632425,
+     0.26444796978010154,
+     0.6534031968531903
+    ],
+    "params": {
+     "rx": -0.26684695207912223,
+     "ry": 1.6935662084584642,
+     "extension": 1.239482805086178,
+     "yaw": 0.6026342246617464,
+     "pitch": 8.147232653067096,
+     "speed": 90.33117083844853,
+     "rpm": 1502.558112574564,
+     "axis": 4.142030111623844,
+     "gyro": 7.817589488287796,
+     "phase": 38.72687756558407,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.06584785603675442,
+     "drag": 0.3470212794968484,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      -0.3238346307850565,
+      0.05707574745440116,
+      -0.0025157852174850477
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "near-hand",
+    "t": 6640,
+    "id": 1,
+    "side": "partner",
+    "distance": 0.3554298922949803,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     -0.1789101412688023,
+     1.38601632,
+     -16.027913747719403
+    ],
+    "wrist": [
+     -0.10020070505100934,
+     1.4564595919831325,
+     -15.760363572777944
+    ],
+    "target": [
+     -0.09492582611337144,
+     1.51375969668628,
+     -15.742982587873698
+    ],
+    "root": [
+     -0.002560407533360142,
+     0,
+     -16.04267427147234
+    ],
+    "socket": [
+     -0.09492582611337146,
+     1.5137596966862796,
+     -15.742982587873696
+    ],
+    "p": [
+     -0.09635765742275865,
+     1.558671996766031,
+     -15.390404591541722
+    ],
+    "normal": [
+     -0.00402978200063041,
+     0.12226894486575567,
+     0.9924888241075779
+    ],
+    "reflex": false
+   },
+   {
+    "type": "pocket-contact",
+    "t": 6654,
+    "id": 1,
+    "side": "partner",
+    "distance": 0.03358611374507839,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     -0.0949488451353073,
+     1.5139954088518133,
+     -15.742982671980306
+    ],
+    "p": [
+     -0.09508864662191895,
+     1.5183855406207747,
+     -15.709685010874864
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "catch",
+    "t": 6654,
+    "id": 1,
+    "side": "partner",
+    "hand": "glove",
+    "speed": 22.97265080133914
+   }
+  ]
+ },
+ {
+  "distance": 28,
+  "checks": [
+   [
+    "locked",
+    0,
+    0,
+    true,
+    "partner",
+    "glove"
+   ],
+   [
+    "caught",
+    0,
+    0,
+    true,
+    "player",
+    "glove"
+   ],
+   [
+    "aim",
+    0.009000000000000001,
+    -0.195,
+    false,
+    "player",
+    "glove"
+   ],
+   [
+    "end",
+    0.009000000000000001,
+    -0.195,
+    false,
+    "partner",
+    "glove"
+   ]
+  ],
+  "events": [
+   {
+    "type": "pointermove",
+    "t": 2294.8000000002794,
+    "ts": 2289.600000000093,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     285,
+     210
+    ],
+    "screen": [
+     285,
+     210
+    ],
+    "delta": [
+     53,
+     -66
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2368,
+    "ts": 2367,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -53,
+     -9
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerdown",
+    "t": 2368.7000000001863,
+    "ts": 2367.5,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 2369,
+    "ts": 2368.899999999907,
+    "target": "guideBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 2369.2000000001863,
+    "ts": 2367.5,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "click",
+    "t": 2369.399999999907,
+    "ts": 2367.5,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     232,
+     201
+    ],
+    "screen": [
+     232,
+     201
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2378.5,
+    "ts": 2376,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     -232,
+     -201
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "blur",
+    "t": 2552.399999999907,
+    "ts": 2552.399999999907,
+    "target": "startBtn",
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 2552.7000000001863,
+    "ts": 2377.7000000001863,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2580.5,
+    "ts": 2511.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 2835.7000000001863,
+    "ts": 2733.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "locked",
+    "t": 3020.899999999907,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 3645.2000000001863,
+    "ts": 3407,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4177.800000000279,
+    "ts": 3796,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4463.300000000279,
+    "ts": 4292.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4677.300000000279,
+    "ts": 4654.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4873.300000000279,
+    "ts": 4847.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4950.899999999907,
+    "ts": 4910.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4974.200000000186,
+    "ts": 4973.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 4985.899999999907,
+    "ts": 4982.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5004.899999999907,
+    "ts": 4997.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5030.800000000279,
+    "ts": 5023,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5054.600000000093,
+    "ts": 5036.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5081.100000000093,
+    "ts": 5075.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5110.5,
+    "ts": 5104.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5123.600000000093,
+    "ts": 5113.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5136.200000000186,
+    "ts": 5129.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5145.600000000093,
+    "ts": 5136.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5163.100000000093,
+    "ts": 5158.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5197.100000000093,
+    "ts": 5184.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5219.800000000279,
+    "ts": 5218.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5234.700000000186,
+    "ts": 5232.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5253.100000000093,
+    "ts": 5246.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5274.200000000186,
+    "ts": 5269,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5326,
+    "ts": 5301.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5389.5,
+    "ts": 5375.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5437.5,
+    "ts": 5408.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5479.800000000279,
+    "ts": 5469,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5522.300000000279,
+    "ts": 5502.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5592.100000000093,
+    "ts": 5558.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5684.100000000093,
+    "ts": 5643.100000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5836.200000000186,
+    "ts": 5759.800000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5921.100000000093,
+    "ts": 5872.399999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 5999.899999999907,
+    "ts": 5968.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6042.399999999907,
+    "ts": 5977,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6069.5,
+    "ts": 6003.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6088.100000000093,
+    "ts": 6023.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6127.700000000186,
+    "ts": 6069.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6203.800000000279,
+    "ts": 6115,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6352.200000000186,
+    "ts": 6196.600000000093,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6536.899999999907,
+    "ts": 6322,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 6750,
+    "ts": 6531.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 7079.100000000093,
+    "ts": 6792.200000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "caught",
+    "t": 7361.700000000186,
+    "view": [
+     0,
+     0
+    ],
+    "locked": true
+   },
+   {
+    "type": "pointermove",
+    "t": 7513.5,
+    "ts": 7183.899999999907,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8045,
+    "ts": 7800.300000000279,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     232.5,
+     201.39999389648438
+    ],
+    "screen": [
+     232.5,
+     201.39999389648438
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": true,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8696.100000000093,
+    "ts": 8498.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointerlockchange",
+    "t": 8980.200000000186,
+    "ts": 8557.200000000186,
+    "target": null,
+    "key": null,
+    "client": [
+     null,
+     null
+    ],
+    "screen": [
+     null,
+     null
+    ],
+    "delta": [
+     null,
+     null
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 8989.30000000028,
+    "ts": 8557.700000000186,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     0,
+     0
+    ],
+    "screen": [
+     0,
+     0
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "pointermove",
+    "t": 9279.700000000186,
+    "ts": 9275.5,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     123
+    ],
+    "screen": [
+     235,
+     123
+    ],
+    "delta": [
+     235,
+     123
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0,
+     0
+    ],
+    "end": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "aim",
+    "t": 9288.600000000093,
+    "view": [
+     0.009000000000000001,
+     -0.195
+    ],
+    "locked": false
+   },
+   {
+    "type": "pointerdown",
+    "t": 9657.5,
+    "ts": 9657,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     123
+    ],
+    "screen": [
+     235,
+     123
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.195
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.195
+    ]
+   },
+   {
+    "type": "pointerup",
+    "t": 10516.399999999907,
+    "ts": 10515.80000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     123
+    ],
+    "screen": [
+     235,
+     123
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.195
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.195
+    ]
+   },
+   {
+    "type": "click",
+    "t": 10517.200000000186,
+    "ts": 10515.80000000028,
+    "target": "CANVAS",
+    "key": null,
+    "client": [
+     235,
+     123
+    ],
+    "screen": [
+     235,
+     123
+    ],
+    "delta": [
+     0,
+     0
+    ],
+    "trusted": true,
+    "locked": false,
+    "view": [
+     0.009000000000000001,
+     -0.195
+    ],
+    "end": [
+     0.009000000000000001,
+     -0.195
+    ]
+   },
+   {
+    "type": "end",
+    "t": 12495.5,
+    "view": [
+     0.009000000000000001,
+     -0.195
+    ],
+    "locked": false
+   }
+  ],
+  "errors": [],
+  "returns": 1,
+  "trace": [
+   {
+    "type": "transfer",
+    "t": 2480,
+    "id": 1,
+    "side": "partner",
+    "gap": 0.047561282538657525,
+    "owner": "partner",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "release",
+    "t": 2968,
+    "id": 1,
+    "side": "partner",
+    "p": [
+     0.19894741030663987,
+     1.8733906294936329,
+     -27.59986268894523
+    ],
+    "v": [
+     -0.2976086242724427,
+     5.01140836208096,
+     22.310499873067492
+    ],
+    "w": [
+     -156.77359325117692,
+     12.050483278575564,
+     -34.62177317482228
+    ],
+    "q": [
+     0.35642663443589734,
+     0.621654374353696,
+     -0.23083733629893322,
+     -0.6581945132573102
+    ],
+    "params": {
+     "rx": -0.26779284900520106,
+     "ry": 1.6960659879878464,
+     "extension": 1.2680773769571978,
+     "yaw": 0.5802748449143685,
+     "pitch": 9.662147763346008,
+     "speed": 82.32604091471867,
+     "rpm": 1537.4616869533106,
+     "axis": 4.382955248543704,
+     "gyro": 11.655786267554923,
+     "phase": 50.40798475997048,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.07157380746001502,
+     "drag": 0.3453164408117944,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      0.30836126046116996,
+      -0.008936034636008113,
+      -0.14684331636083306
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "near-hand",
+    "t": 4288,
+    "id": 1,
+    "side": "player",
+    "distance": 0.5166527882515399,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.022432260199353894,
+     1.5116830869449747,
+     -0.6428847908962185
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 4296,
+    "id": 1,
+    "side": "player",
+    "distance": 0.3597604174442275,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.022178816843613502,
+     1.468565909087692,
+     -0.49195203213697786
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 4304,
+    "id": 1,
+    "side": "player",
+    "distance": 0.2029389528189763,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123132,
+     1.3023875225766188,
+     -0.12576479999999976
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.01999999999999953,
+     1.3568,
+     -0.15000000000000047
+    ],
+    "p": [
+     0.02193140741792022,
+     1.4249783232647926,
+     -0.34113399612170076
+    ],
+    "normal": [
+     8.988667490252819e-15,
+     -1.1319145340174518e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "near-hand",
+    "t": 4312,
+    "id": 1,
+    "side": "player",
+    "distance": 0.04710976642838474,
+    "legal": true,
+    "incoming": true,
+    "radius": 0.075,
+    "low": 0,
+    "shoulder": [
+     0.1762992,
+     1.38601632,
+     0.13464768000000002
+    ],
+    "wrist": [
+     0.028072320896123437,
+     1.3023875225766188,
+     -0.12576479999999945
+    ],
+    "target": [
+     0.02,
+     1.3568,
+     -0.15
+    ],
+    "root": [
+     0,
+     0,
+     0.15
+    ],
+    "socket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.021685211802537085,
+     1.3809235423336785,
+     -0.19042950481260917
+    ],
+    "normal": [
+     9.159036386177362e-15,
+     -1.1466103909367695e-14,
+     -1
+    ],
+    "reflex": false
+   },
+   {
+    "type": "pocket-contact",
+    "t": 4312,
+    "id": 1,
+    "side": "player",
+    "distance": 0.04710976642838474,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     0.019999999999999855,
+     1.3568,
+     -0.15000000000000016
+    ],
+    "p": [
+     0.021685211802537085,
+     1.3809235423336785,
+     -0.19042950481260917
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "catch",
+    "t": 4312,
+    "id": 1,
+    "side": "player",
+    "hand": "glove",
+    "speed": 19.62791213231
+   },
+   {
+    "type": "transfer",
+    "t": 8360,
+    "id": 1,
+    "side": "player",
+    "gap": 0.050677061698894486,
+    "owner": "player",
+    "authority": "visible-hand"
+   },
+   {
+    "type": "release",
+    "t": 8824,
+    "id": 1,
+    "side": "player",
+    "p": [
+     -0.19403475895789288,
+     1.8841989907159011,
+     -0.257947957187077
+    ],
+    "v": [
+     0.22193786724751655,
+     4.323251933128667,
+     -24.659097210304665
+    ],
+    "w": [
+     155.2790730756985,
+     11.259445897533613,
+     22.800781528318115
+    ],
+    "q": [
+     0.19858462983410705,
+     0.6809520382632425,
+     0.26444796978010154,
+     0.6534031968531903
+    ],
+    "params": {
+     "rx": -0.26684695207912223,
+     "ry": 1.6935662084584642,
+     "extension": 1.239482805086178,
+     "yaw": 0.6026342246617464,
+     "pitch": 8.147232653067096,
+     "speed": 90.13028609974735,
+     "rpm": 1502.558112574564,
+     "axis": 4.142030111623844,
+     "gyro": 7.817589488287796,
+     "phase": 38.72687756558407,
+     "preset": "four",
+     "seamOn": true,
+     "seam": 0.06584785603675442,
+     "drag": 0.3470212794968484,
+     "tx": 0,
+     "ty": 1.45,
+     "ground": false,
+     "wind": [
+      -0.3238346307850565,
+      0.05707574745440116,
+      -0.0025157852174850477
+     ],
+     "aeroModel": "A"
+    },
+    "authority": "visible-hand",
+    "socketError": 0
+   },
+   {
+    "type": "pocket-contact",
+    "t": 10038,
+    "id": 1,
+    "side": "partner",
+    "distance": 0.0608981008125142,
+    "radius": 0.075,
+    "reflex": false,
+    "pocket": [
+     -0.08928020621633384,
+     1.4311045770518334,
+     -27.75092108358287
+    ],
+    "p": [
+     -0.08925509125397006,
+     1.4451446836856625,
+     -27.69166356543099
+    ],
+    "authority": "visible-pocket"
+   },
+   {
+    "type": "edge",
+    "t": 10038,
+    "id": 1,
+    "side": "partner",
+    "hand": "glove",
+    "speed": 21.41671540086893
+   }
+  ]
+ }
+]

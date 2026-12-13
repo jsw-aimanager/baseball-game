@@ -1,0 +1,12 @@
+base standing reads old y 1.2768
+base pre reads old y 0.5235
+next standing reads spine2 y 1.2768
+next pre reads spine2 y 0.8655
+chest base caught [(16, 'post', 60, None), (8, 'standing', 60, None)]
+chest next caught [(16, 'post', 60, None), (8, 'standing', 60, None)]
+preflight base caught [(16, 'post', 60, 280), (16, 'pre', 76, 560), (16, 'pre', 80, 560)]
+preflight next caught [(16, 'post', 60, 280), (16, 'pre', 64, 280), (16, 'pre', 68, 0)]
+base known failures ['rear-deeper']
+next known failures ['rear-deeper']
+Partner aim checks complete. Separate rear-deeper failure remains.
+Live play, video, post-release controls and fixed direction checked

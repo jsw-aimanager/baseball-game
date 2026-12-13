@@ -1,0 +1,50 @@
+[
+  {
+    "case": "walk",
+    "sole_min_base_mm": -3.0159,
+    "sole_min_v6_mm": -2.9745,
+    "sole_max_height_delta_mm": 0.30937
+  },
+  {
+    "case": "start",
+    "sole_min_base_mm": -0.1079,
+    "sole_min_v6_mm": -0.1078,
+    "sole_max_height_delta_mm": 0.2251
+  },
+  {
+    "case": "stop",
+    "sole_min_base_mm": -1.5548,
+    "sole_min_v6_mm": -1.5462,
+    "sole_max_height_delta_mm": 0.08318
+  },
+  {
+    "case": "turn",
+    "sole_min_base_mm": -0.0696,
+    "sole_min_v6_mm": -0.0696,
+    "sole_max_height_delta_mm": 0.25746
+  },
+  {
+    "case": "back",
+    "sole_min_base_mm": -0.6751,
+    "sole_min_v6_mm": -0.6734,
+    "sole_max_height_delta_mm": 0.27963
+  },
+  {
+    "case": "side",
+    "sole_min_base_mm": -0.7226,
+    "sole_min_v6_mm": -0.7226,
+    "sole_max_height_delta_mm": 0.29702
+  },
+  {
+    "case": "run",
+    "sole_min_base_mm": -0.7032,
+    "sole_min_v6_mm": -0.7032,
+    "sole_max_height_delta_mm": 0.42067
+  },
+  {
+    "case": "mixed",
+    "sole_min_base_mm": -0.0684,
+    "sole_min_v6_mm": -0.0684,
+    "sole_max_height_delta_mm": 0.32605
+  }
+]

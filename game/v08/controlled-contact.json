@@ -1,0 +1,69 @@
+{
+  "contacts": [
+    {
+      "kind": "visible-only",
+      "owner": "player",
+      "source": "visible-pocket",
+      "contact": [
+        0.22933112109330978,
+        1.348415776729582,
+        -0.3124123098916722
+      ],
+      "visible": [
+        0.22933112109330978,
+        1.348415776729582,
+        -0.3124123098916722
+      ],
+      "hidden": [
+        0.6403513714325259,
+        1.6159717100249504,
+        -0.21506665580515144
+      ],
+      "separation": 0.5,
+      "heldError": 0
+    },
+    {
+      "kind": "hidden-only",
+      "owner": null,
+      "source": null,
+      "contact": null,
+      "visible": [
+        0.22933112109330978,
+        1.348415776729582,
+        -0.3124123098916722
+      ],
+      "hidden": [
+        0.6403513714325259,
+        1.6159717100249504,
+        -0.21506665580515144
+      ],
+      "separation": 0.5,
+      "heldError": null
+    },
+    {
+      "kind": "backside",
+      "owner": null,
+      "source": null,
+      "contact": null,
+      "visible": [
+        0.22933112109330978,
+        1.348415776729582,
+        -0.3124123098916722
+      ],
+      "hidden": [
+        0.6403513714325259,
+        1.6159717100249504,
+        -0.21506665580515144
+      ],
+      "separation": 0.5,
+      "heldError": null
+    }
+  ],
+  "release": {
+    "offset": 0,
+    "legacyGap": 0.4800000000000001,
+    "source": "visible-hand",
+    "releasedAt": 1016,
+    "events": 1
+  }
+}

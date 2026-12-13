@@ -1,0 +1,10 @@
+player visible-only player True 0.021 -0.00701 -14.01273 1e-05
+player hidden-only None True 0.021 -0.00701 -14.01273 0.49999
+player backside None True -0.021 0.00698 13.98254 1e-05
+player front-away None True 0.021 0.04898 13.98254 0.021
+player rear-deeper player False -0.021 -0.04901 -14.01273 0.021
+partner visible-only partner True 0.02102 -0.00699 -14.01607 7e-05
+partner hidden-only None True 0.021 -0.00701 -14.01607 0.49997
+partner backside None True -0.021 0.00698 13.97919 1e-05
+partner front-away None True 0.021 0.04898 13.97919 0.021
+partner rear-deeper partner False -0.02098 -0.04899 -14.01607 0.02098
