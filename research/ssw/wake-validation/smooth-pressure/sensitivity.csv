@@ -1,0 +1,13 @@
+mode,tie_band,swap_observed_labels,correct,n
+base,0.01,0,2,7
+base,0.01,1,4,7
+base,0.02,0,2,7
+base,0.02,1,4,7
+base,0.04,0,2,7
+base,0.04,1,4,7
+transfer,0.01,0,4,7
+transfer,0.01,1,2,7
+transfer,0.02,0,4,7
+transfer,0.02,1,0,7
+transfer,0.04,0,3,7
+transfer,0.04,1,1,7
