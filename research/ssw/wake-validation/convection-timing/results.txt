@@ -1,0 +1,45 @@
+speed_mps,rpm,D_mm,min_ms,max_ms,phase_min_deg,phase_max_deg
+31.29280,50.00000,74.00000,0.59119,18.91809,0.17736,5.67543
+31.29280,-50.00000,74.00000,0.59119,18.91809,-5.67543,-0.17736
+31.29280,0.00000,74.00000,0.59119,18.91809,0.00000,0.00000
+30.00000,600.00000,74.00000,0.61667,19.73333,2.22000,71.04000
+30.00000,1200.00000,74.00000,0.61667,19.73333,4.44000,142.08000
+30.00000,1800.00000,74.00000,0.61667,19.73333,6.66000,213.12000
+45.00000,2291.83118,75.00000,0.41667,13.33333,5.72958,183.34649
+period_phase_deg_50rpm [(73.2, 4.098), (98.0, 3.061)]
+hypothesis_deg,ms,D_over_U_units,baseball_periods,Uc_over_U_for_2D 10 33.3333 14.0959 3.2667 0.1419
+hypothesis_deg,ms,D_over_U_units,baseball_periods,Uc_over_U_for_2D 30 100.0000 42.2876 9.8000 0.0473
+hypothesis_deg,ms,D_over_U_units,baseball_periods,Uc_over_U_for_2D 35 116.6667 49.3355 11.4333 0.0405
+hypothesis_deg,ms,D_over_U_units,baseball_periods,Uc_over_U_for_2D 40 133.3333 56.3834 13.0667 0.0355
+tol,start_deg,end_deg,delta_top_deg,delta_lift_lbf
+18,90,130,-30.435,-0.0514
+18,120,170,12.681,0.3083
+18,170,200,2.874,-0.3836
+18,230,250,-12.174,0.0650
+18,250,280,3.382,-0.0147
+window,top_min_deg,lift_min_deg 90 140 130 120
+gap_deg,rounding_only_overlap -10 False
+window,top_min_deg,lift_min_deg 230 280 260 240
+gap_deg,rounding_only_overlap -20 False
+22,90,130,-30.435,-0.0514
+22,120,170,12.850,0.3083
+22,170,200,2.705,-0.3833
+22,230,250,-12.512,0.0650
+22,250,280,3.720,-0.0147
+window,top_min_deg,lift_min_deg 90 140 130 120
+gap_deg,rounding_only_overlap -10 False
+window,top_min_deg,lift_min_deg 230 280 260 240
+gap_deg,rounding_only_overlap -20 False
+28,90,130,-30.435,-0.0509
+28,120,170,12.681,0.3084
+28,170,200,2.874,-0.3824
+28,230,250,-12.512,0.0670
+28,250,280,3.720,-0.0156
+window,top_min_deg,lift_min_deg 90 140 130 120
+gap_deg,rounding_only_overlap -10 False
+window,top_min_deg,lift_min_deg 230 280 260 240
+gap_deg,rounding_only_overlap -20 False
+diameter_sensitivity_mm,min_deg,max_deg
+73.0 0.175 5.5987
+74.0 0.1774 5.6754
+76.2 0.1826 5.8442
