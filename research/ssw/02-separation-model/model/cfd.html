@@ -1,0 +1,19 @@
+<section class="cfd-rig" id="cfdRig">
+<header><div class="k">WIND TUNNEL / CFD DATA</div><h2>유동·압력 3D 분석</h2><p>해석 결과를 돌려 보는 화면. 아래 데이터는 계산 조건이 표시된 오프라인 해석이며, 실시간 투구 모델의 궤적이나 힘을 바꾸지 않아.</p></header>
+<details id="openCFD"><summary>3D 유동장 열기</summary>
+<div class="cfd-controls">
+<label>해석 케이스 <select id="cfdCase"></select></label>
+<label>표시 물리량 <select id="cfdMetric"><option value="cp">압력계수 Cₚ</option><option value="speed">속력 |u|/U∞</option><option value="curl">와도 크기 |ω|R/U∞</option></select></label>
+<label>절단면 <select id="cfdPlane"><option value="z">XY</option><option value="y">XZ</option><option value="x">YZ</option><option value="none">숨기기</option></select></label>
+<label>절단 위치 <input id="cfdSlice" type="range" aria-label="절단 위치"></label>
+<label><input id="cfdLines" type="checkbox" checked> 계산 유선</label>
+<label><input id="cfdSurface" type="checkbox" checked> 비교 형상 표시</label>
+<button id="cfdReset">시점 초기화</button>
+<label>유동장 가져오기 <input id="cfdFile" type="file" accept=".json,application/json"></label>
+</div>
+<div id="cfdCanvas" aria-label="포인터 드래그로 회전하는 3D 유동장"></div>
+<div class="cfd-legend"><output id="cfdRange"></output><output id="cfdProbe"></output></div>
+<p class="tiny" id="cfdMeta"></p><p class="tiny" id="cfdState" role="status"></p>
+<p class="tiny">유선은 선택된 시각의 유속장을 따라 적분한 선이야. 입자 궤적·난류 에너지가 아냐. 반투명 단면이 유체 샘플 값을 나타내고 공 표면은 비교 형상의 위치 기준이지 압력 지도가 아냐. 표면 압력·전단력 적분과 SSW 판정은 실구속 검증 데이터가 필요해.</p>
+</details>
+</section>

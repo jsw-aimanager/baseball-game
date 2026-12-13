@@ -12,7 +12,7 @@
 
 ```sh
 python3 game/v0721/build.py
-python3 game/v0721/evaluate.py quick --baseline "game/캐치볼-0.7.2.html" --candidate "game/캐치볼-0.7.2.1.html" --out results-quick
+python3 game/v0721/evaluate.py quick --baseline "game/캐치볼-0.7.2.html" --candidate "game/캐치볼-0.7.2.1.html" --out results-local/quick
 ```
 
 공개 실행본 SHA-256은 `35584f7370061462a0709c4d3e01b5649d9b8016546b5ad626645ae1e83515c3`이다. 릴리스 폴더는 0.7.2의 공용 런타임 모듈과 0.7.1에 포함된 CC0 시험 인체를 읽는다.
@@ -20,3 +20,5 @@ python3 game/v0721/evaluate.py quick --baseline "game/캐치볼-0.7.2.html" --ca
 Linux Chromium/Playwright에서 같은 해시의 공개 HTML과 0.7.2 기준 HTML을 열어 `quick`을 실행했다. 두 버전에서 8m 벽시계 포구·인계·재송구와 일반 조작·Esc·W 두 탭 검사가 통과했다. 고정시간 연쇄 동작 검사에는 저공 회수 전이의 왼손목 경고 3건이 남았다. 16m·28m의 전체 `full` 검사, Windows/macOS 실기, 실기 120fps는 이번 공개본에서 확인하지 않았다.
 
 [검증 모드와 Windows 명령](OFFLINE-EVALUATOR.md), [모션 출처](../v072/docs/MOTION-SOURCES.md), [Quaternius UAL 라이선스](../v071/assets/QUATERNIUS-UAL1-LICENSE.txt), [시험 인체 라이선스](../v071/assets/QUATERNIUS-LICENSE.txt).
+
+기존 비교 결과: [0.7.2.1 아카이브](../../research/archive/catchball-0.7.2.1-quick/).

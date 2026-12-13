@@ -1,0 +1,72 @@
+{
+  "input": {
+    "mph": 90,
+    "range": 16.764,
+    "rpm": 1200,
+    "elevationDeg": -1.5,
+    "off": true,
+    "dt": 0.0005
+  },
+  "flightTimeS": 0.43955520761013067,
+  "jacobianColumnsMPerDeg": [
+    [
+      0.2929298733921615,
+      -0.0009821405569193642
+    ],
+    [
+      -0.0005754999836302122,
+      0.2938021285633849
+    ]
+  ],
+  "dtConvergenceMPerDeg": 1.503293600713107e-9,
+  "results": [
+    {
+      "h": 0.6604,
+      "referenceDeltaMm": [
+        85.66750218768078,
+        199.57438856176674
+      ],
+      "yawPitchEquivDeg": [
+        0.29378701786340233,
+        0.6802637192738661
+      ],
+      "finiteDifferencePredictionErrorMm": 0.0028118991204247076,
+      "constantAccelEqMps2": [
+        0.8867868421869488,
+        2.065893568676156
+      ],
+      "constantForceEqN": [
+        0.12858409211710756,
+        0.2995545674580426
+      ],
+      "constantCoeffEqUsingReleaseQ": [
+        0.03081706813426778,
+        0.07179265617770315
+      ]
+    },
+    {
+      "h": 0.889,
+      "referenceDeltaMm": [
+        122.67706865609657,
+        237.79450138182318
+      ],
+      "yawPitchEquivDeg": [
+        0.4203861768989926,
+        0.8107748601431017
+      ],
+      "finiteDifferencePredictionErrorMm": 0.005356897100602748,
+      "constantAccelEqMps2": [
+        1.2698912369822246,
+        2.461528929696413
+      ],
+      "constantForceEqN": [
+        0.18413422936242255,
+        0.3569216948059799
+      ],
+      "constantCoeffEqUsingReleaseQ": [
+        0.04413047522974035,
+        0.08554153166487075
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+rpm,top_mean_deg,bottom_mean_deg,top_sd_deg,bottom_sd_deg,role
+0,98.4,103.5,3.1,3.8,reference
+300,96.1,102.9,2.8,3.2,train
+600,94.7,104.2,2.9,3.2,holdout
+900,94.0,106.1,2.8,3.2,train
+1200,93.4,108.8,2.9,3.6,holdout
+1500,95.0,110.5,3.6,4.3,train
+1800,93.4,115.0,3.3,3.6,holdout
