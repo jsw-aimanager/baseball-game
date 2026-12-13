@@ -1,0 +1,104 @@
+{
+  "source": "https://baseball.physics.illinois.edu/LyuDragLiftSpin.pdf",
+  "sha256": "9f755b57d2eac58a8cd05df0a91bc2670f12bf99602728c2ab4c50c2c65b1966",
+  "PDFpage": 5,
+  "figure": 7,
+  "summary": [
+    {
+      "grip": "two",
+      "s": 0.05,
+      "nPlotted": 53,
+      "rawMin": -42.79301385391943,
+      "rawMax": 37.35837369298864,
+      "rawNegative": 22,
+      "curveMean": 0.8581766458508993,
+      "curveMin": -14.185460332118453,
+      "curveMax": 16.255490383411328,
+      "curveNegativeFraction": 0.4861111111111111
+    },
+    {
+      "grip": "two",
+      "s": 0.1,
+      "nPlotted": 48,
+      "rawMin": -23.091938983668385,
+      "rawMax": 24.013075344343363,
+      "rawNegative": 26,
+      "curveMean": 0.5715917083595218,
+      "curveMin": -11.523795737438753,
+      "curveMax": 12.91579191595207,
+      "curveNegativeFraction": 0.4875
+    },
+    {
+      "grip": "two",
+      "s": 0.15,
+      "nPlotted": 47,
+      "rawMin": -11.744838232287194,
+      "rawMax": 24.829037352059142,
+      "rawNegative": 10,
+      "curveMean": 7.830909957930744,
+      "curveMin": 1.0207803204294024,
+      "curveMax": 14.707107138658955,
+      "curveNegativeFraction": 0.0
+    },
+    {
+      "grip": "two",
+      "s": 0.2,
+      "nPlotted": 19,
+      "rawMin": -13.227277209189978,
+      "rawMax": 36.07287283651533,
+      "rawNegative": 4,
+      "curveMean": 9.15857281829146,
+      "curveMin": -1.8962465708383434,
+      "curveMax": 20.42341262497144,
+      "curveNegativeFraction": 0.17777777777777778
+    },
+    {
+      "grip": "four",
+      "s": 0.05,
+      "nPlotted": 47,
+      "rawMin": -16.74319869237587,
+      "rawMax": 33.53663813439188,
+      "rawNegative": 14,
+      "curveMean": 8.111407342645599,
+      "curveMin": -3.5149215296705307,
+      "curveMax": 20.036493665317497,
+      "curveNegativeFraction": 0.2611111111111111
+    },
+    {
+      "grip": "four",
+      "s": 0.1,
+      "nPlotted": 58,
+      "rawMin": -20.215572348873835,
+      "rawMax": 42.106932393704774,
+      "rawNegative": 13,
+      "curveMean": 10.829036504984325,
+      "curveMin": -1.1798237251545132,
+      "curveMax": 23.061379077174784,
+      "curveNegativeFraction": 0.13333333333333333
+    },
+    {
+      "grip": "four",
+      "s": 0.15,
+      "nPlotted": 49,
+      "rawMin": -14.697035902060932,
+      "rawMax": 36.26078360620302,
+      "rawNegative": 9,
+      "curveMean": 8.92769252186379,
+      "curveMin": -1.7548709758974894,
+      "curveMax": 19.826688444968863,
+      "curveNegativeFraction": 0.17777777777777778
+    },
+    {
+      "grip": "four",
+      "s": 0.2,
+      "nPlotted": 17,
+      "rawMin": -4.152110118342279,
+      "rawMax": 28.75990105867301,
+      "rawNegative": 2,
+      "curveMean": 11.552121726876702,
+      "curveMin": 3.1878949651238386,
+      "curveMax": 19.94966619199004,
+      "curveNegativeFraction": 0.0
+    }
+  ]
+}
