@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>캐치볼 음향 실험실</title>
+<style>
+:root{color-scheme:light;--paper:#f4f1e8;--card:#fffdf7;--ink:#192820;--muted:#4c5b52;--line:#b7bdb0;--green:#1d5743;--clay:#973a26}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}main{max-width:1120px;margin:auto;padding:24px 22px 64px}header{border-block:4px solid var(--ink);padding:20px 0 26px}small,.tag{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.13em}.tag{color:var(--clay)}h1{font-size:clamp(2.3rem,7vw,4.25rem);line-height:1;letter-spacing:-.06em;margin:12px 0}h2{font-size:1.2rem;margin:0 0 14px}.sub{color:var(--muted);margin:0}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:17px 0 0}button,select{font:inherit}button,select{border:1px solid var(--line);padding:8px 12px;background:#fffdf6;color:var(--ink);border-radius:4px}button{cursor:pointer;font-weight:650;min-height:42px}button:hover{border-color:var(--green);background:#ebf3ed}button.primary{background:var(--green);color:white;border-color:var(--green)}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--clay);outline-offset:3px}input[type=range]{accent-color:var(--green);width:100%}.layout{display:grid;grid-template-columns:1fr 1.45fr;gap:18px;margin-top:18px}.panel{background:var(--card);border:1px solid var(--line);padding:18px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.grid button{text-align:left}label.control{display:block;margin-bottom:13px}.control span:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:630}.val,output{color:var(--green);font-variant-numeric:tabular-nums}.choices{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}.choices label{display:inline-flex;align-items:center;gap:5px}#metrics{background:#e7eee5;display:flex;gap:12px;flex-wrap:wrap;padding:10px;margin-bottom:14px;font-size:13px}canvas{width:100%;height:140px;display:block;background:#182b23;border-radius:3px}.section{margin:18px 0 0;border-top:1px solid var(--line);padding-top:14px}.section p{color:var(--muted);margin:6px 0}a{color:var(--green)}fieldset{border:0;margin:0;padding:0}.hint{color:var(--muted);font-size:13px}.status{min-height:26px;font-weight:650;margin:8px 0}.level{display:flex;gap:8px;align-items:center;min-width:150px}.level input{max-width:94px}@media(max-width:720px){main{padding:15px 12px 40px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:12px}h1{letter-spacing:-.05em}}
+</style></head><body><main>
+<header><div class="tag">CATCHBALL / FIELD AUDIO / LAB 01</div><h1>캐치볼 음향 실험실</h1><p class="sub">귀로 고르는 포구감. 같은 공으로 포켓, 일반, 빗맞음을 비교하세요.</p><div class="toolbar">
+<button type="button" class="primary" data-k="rally">▶ 전체 장면</button><button type="button" data-k="compare">포구 A/B/C</button><button type="button" id="stop">■ 정지</button>
+<label class="level">볼륨 <input type="range" min="0" max="100" value="32" id="master"><output id="mVal">32%</output></label></div><p class="hint">처음엔 볼륨을 낮게. 자동 재생 없음 · 음원 다운로드 없이 오프라인 실행</p></header>
+<div class="layout"><section class="panel"><h2>01 / 실험 조건</h2>
+<label class="control"><span>공의 도착 속도 <output id="speedO"></output></span><input id="speed" type="range" min="20" max="170" value="105"></label>
+<label class="control"><span>회전수 <output id="rpmO"></output></span><input id="rpm" type="range" min="0" max="3600" step="25" value="2200"></label>
+<label class="control"><span>입사각 (포켓 정면 0°) <output id="angleO"></output></span><input id="angle" type="range" min="0" max="75" value="12"></label>
+<label class="control"><span>받아주는 글러브 속도 <output id="retreatO"></output></span><input id="retreat" type="range" min="0" max="5" step=".1" value="1"></label>
+<label class="control"><span>발 디딤 강도 <output id="stepO"></output></span><input id="step" type="range" min="1" max="100" value="58"></label>
+<label class="control"><span>팔끝 속도 <output id="armO"></output></span><input id="arm" type="range" min="2" max="28" value="14"></label>
+<div class="choices"><label>바닥 <select id="surface"><option value="grass">잔디</option><option value="dirt">흙</option><option value="hard">단단한 바닥</option></select></label><label>전체 장면 결말 <select id="ending"><option value="pop">포켓</option><option value="normal">일반</option><option value="edge">빗맞음</option><option value="miss">미스</option></select></label></div>
+<div id="metrics" aria-live="polite"></div>
+<fieldset class="choices"><legend>전체 장면 / 공 비행 레이어</legend><label><input type="checkbox" id="wind" checked> 공의 접근음</label><label><input type="checkbox" id="spin"> 고회전 연출음</label></fieldset>
+<p class="hint">접근음은 작게, 고회전 연출은 기본 꺼짐. 회전수를 바꿔도 포구음은 커지지 않습니다.</p></section>
+<section class="panel"><h2>02 / 단독 청취</h2><div class="grid">
+<button type="button" data-k="step">발소리</button><button type="button" data-k="arm">팔 스윙</button>
+<button type="button" data-k="wind">접근음만</button><button type="button" data-k="spin">고회전음만</button>
+<button type="button" data-k="normal">A · 일반 포구</button><button type="button" data-k="pop">B · 정중앙 팡!</button>
+<button type="button" data-k="edge">C · 빗맞은 포구</button><button type="button" data-k="miss">미스 · 포구음 없음</button></div>
+<div class="choices"><label><input id="matched" type="checkbox"> A/B/C 피크 맞춤 (음색만 비교)</label></div><div class="status" id="status" role="status">재생할 소리를 고르세요.</div><canvas width="960" height="220" id="wave" aria-label="재생 소리의 파형"></canvas>
+<div class="toolbar"><button type="button" id="export" disabled>최근 소리 WAV 저장</button><span id="peak" class="hint">피크는 디지털 출력 기준입니다.</span></div>
+<section class="section"><h2>03 / 무엇이 다른가</h2><p><b>공의 속도와 포구 소리는 단순 비례하지 않습니다.</b> 포켓에 들어오는 방향의 상대속도로 에너지 지표를 계산하고, 압축된 곡선으로 재생 음량을 정합니다. 실측 dB가 아니라 게임용 가설입니다.</p>
+<p><b>정중앙은 짧고 또렷한 첫 타격음.</b> 일반 포구는 가죽의 둔한 몸통음, 가장자리에 닿으면 두 번에 걸친 둔탁한 타격과 가죽 스치는 소리로 구분했습니다. 실제 총소리나 중계 음원을 사용하지 않았습니다.</p>
+<p><b>고회전 = 큰 소리가 아닙니다.</b> 실제로 실밥을 귀로 식별할 수 있다는 근거는 없어, 접근음과 고회전 연출을 따로 뒀습니다.</p>
+<p class="hint">참고: <a href="https://www.mlb.com/video/nottingham-spooked-by-glove-pop-c1227936883">MLB 글러브 팝 관찰</a> · <a href="https://doi.org/10.3951/biomechanisms.26.127">실제 포구 소리와 투수 평가 연구</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20968327/">충돌의 음향 방사 실험(야구공 아님)</a> · <a href="https://webaudio.github.io/web-audio-api/">Web Audio 규격</a></p>
+</section></section></div></main>
+<script>
+'use strict';
+const SR=48000, TAU=2*Math.PI;
+const names={rally:'전체 장면',compare:'A 일반 → B 포켓 → C 빗맞음',normal:'일반 포구',pop:'포켓 팡!',edge:'빗맞은 포구',step:'발소리',arm:'팔 스윙',wind:'공 접근음',spin:'고회전 연출',miss:'미스 — 포구음 없음'};
+const $=id=>document.getElementById(id), mix=(a,b,t)=>a+(b-a)*t, clip=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), smooth=x=>{x=clip(x);return x*x*(3-2*x)}, dB=x=>x>1e-10?20*Math.log10(x):-Infinity;
+function seed(s){return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return (s>>>0)/2147483648-1}}
+function env(t,a,d){return (1-Math.exp(-t/a))*Math.exp(-t/d)}
+function data(){let x={}; for(const i of ['speed','rpm','angle','retreat','step','arm'])x[i]=Number($(i).value);for(const i of ['wind','spin'])x[i]=$(i).checked;x.matched=$('matched').checked;x.ending=$('ending').value;x.surface=$('surface').value;return x}
+function energy(s){let vn=Math.max(0,s.speed/3.6*Math.cos(s.angle*Math.PI/180)-s.retreat);return {vn,E:.5*.145*vn*vn}}
+function make(kind,s){const dur=({rally:2.2,compare:2.1,wind:1.35,spin:1.35,step:.8,arm:.54,normal:.46,pop:.46,edge:.46,miss:.6})[kind], n=Math.ceil(dur*SR), L=new Float32Array(n),R=new Float32Array(n),notes=[];
+const emit=(start,len,f,pan=0)=>{let a=Math.round(start*SR),m=Math.min(n-a,Math.ceil(len*SR));const p=(clip(pan,-1,1)+1)*Math.PI/4;for(let j=0;j<m;j++){let y=f(j/SR,j);L[a+j]+=y*Math.cos(p);R[a+j]+=y*Math.sin(p)}};
+function catchSound(k,start,pan=0){
+ if(k==='miss')return;
+ let {E}=energy(s), A=.31*Math.pow(E/(E+31),.55), r=seed(572321), l=0,h=0,P={pop:[.00049,.0038,510, .73, 1],normal:[.00125,.009,273,.52,.91],edge:[.003,.018,164,.20,.76]}[k];
+ notes.push({start,type:k,E});
+ emit(start,.30,(t)=>{
+  const w=r();l+=.18*(w-l);h+=.025*(w-h);
+  let crack=P[3]*(w-.63*l)*env(t,P[0],P[1]);
+  let body=.48*(Math.sin(TAU*P[2]*t)+.18*Math.sin(TAU*(P[2]*1.89)*t))*env(t,.00165,k==='pop'?.025:.037)+.29*(l-h)*env(t,.0029,.027);
+  let tail=.11*h*env(t,.012,.057);
+  if(k==='edge'&&t>.019){const u=t-.019;tail+=.36*(l-h)*env(u,.002,.035)+.12*Math.sin(TAU*132*u)*env(u,.0023,.032)}
+  return A*P[4]*(crack+body+tail);
+ },pan);
+}
+function step(t,i){let rng=seed(2763789+i*118), hi=0,lo=0,g=0;
+ const p={grass:[91,.55,.090,.13],dirt:[125,.73,.068,.38],hard:[151,1,.034,.04]}[s.surface],gain=.22*Math.pow(s.step/100,.64);
+ notes.push({start:t,type:'step'});emit(t,.34,(u,j)=>{let x=rng();hi+=.27*(x-hi);lo+=.041*(x-lo);g=.965*g+(Math.abs(x)>.94?x:0)*p[3];let heel=env(u,.002,.025),toe=u>.07?env(u-.07,.006,.04):0;return gain*(.7*Math.sin(TAU*p[0]*u)*heel+p[1]*(hi-lo)*env(u,.006,p[2])+.25*g*env(u,.008,p[2])+.38*lo*toe)},i%2?.28:-.28)}
+function arm(t){let r=seed(7187),l=0,h=0, q=clip(s.arm/28);notes.push({start:t,type:'arm'});emit(t,.30,(u)=>{let a=r();l+=(.12+.16*q)*(a-l);h+=.025*(a-h);return .17*Math.pow(q,.8)*(l-h)*Math.pow(Math.sin(Math.PI*clip(u/.30)),3)*(.58+.42*Math.cos(TAU*10*u))},.24)}
+function flight(t,contact,wind,spin,k){
+ let r=seed(950823),l=0,h=0,phase=0;let f=(s.rpm/60)*2;let v=s.speed/3.6, flight=Math.min(.98,.50+18/(v+16)), miss=k==='miss', end=miss?contact+.16:contact;let start=Math.max(t,contact-flight);
+ notes.push({start,type:wind&&spin?'wind+spin':wind?'wind':'spin'});
+ emit(start,end-start,(u)=>{let w=r(), d=Math.hypot(v*(contact-(start+u)),miss?1.0:.38);let amp=Math.pow(v/38,1.28)*Math.min(1,1.55/(d+1.12));let taper=smooth(u/.075)*smooth((end-start-u)/.017);
+  l+=(.09+.18*amp)*(w-l);h+=.025*(w-h);phase+=TAU*f/SR;let W=wind?.105*(l-h):0;
+  let Z=spin&&s.rpm>0?.061*smooth(s.rpm/2600)*((w-l)*(.58+.26*Math.cos(phase)+.13*Math.cos(2*phase))+(l-h)*.23*Math.cos(phase)):0;
+  return (W+Z)*amp*taper
+ },miss?.45:-.10);
+}
+if(kind==='rally'){step(.09,0);step(.37,1);arm(.59);if(s.wind||s.spin)flight(.52,1.51,s.wind,s.spin,s.ending);catchSound(s.ending,1.51,-.13)}
+else if(kind==='compare'){catchSound('normal',.12,-.13);catchSound('pop',.80,-.13);catchSound('edge',1.48,-.13)}
+else if(kind==='step'){step(.055,0);step(.39,1)}
+else if(kind==='arm')arm(.055);
+else if(kind==='wind'||kind==='spin')flight(.04,1.04,kind==='wind',kind==='spin','normal');
+else if(kind==='miss')flight(.04,.44,true,false,'miss');else catchSound(kind,.07,-.13);
+for(let i=0;i<n;i++){L[i]=.65*Math.tanh(L[i]/.65);R[i]=.65*Math.tanh(R[i]/.65)}
+if(kind==='compare'&&s.matched){const ranges=notes.map(e=>[Math.round(e.start*SR),Math.min(n,Math.round((e.start+.30)*SR))]);const peaks=ranges.map(([a,b])=>{let p=0;for(let i=a;i<b;i++)p=Math.max(p,Math.abs(L[i]),Math.abs(R[i]));return p}),target=Math.min(...peaks);
+for(let j=0;j<ranges.length;j++){const [a,b]=ranges[j],g=peaks[j]>0?target/peaks[j]:1;for(let i=a;i<b;i++){L[i]*=g;R[i]*=g}}}
+return {L,R,notes,SR,n,kind};
+}
+let ctx=null,master=null,playing=null,recent=null,session=0;
+function gain(){return Math.pow(Number($('master').value)/100,1.42)}
+function kill(){session++;if(playing){try{playing.stop()}catch{}playing=null}}
+function waveform(d){const c=$('wave'),a=c.getContext('2d'),W=c.width,H=c.height;a.clearRect(0,0,W,H);a.fillStyle='#182b23';a.fillRect(0,0,W,H);a.strokeStyle='#50665b';a.beginPath();a.moveTo(0,H/2);a.lineTo(W,H/2);a.stroke();if(!d)return;
+ a.strokeStyle='#bddeca';a.beginPath();for(let x=0;x<W;x++){let m=0,i0=Math.floor(x*d.n/W),i1=Math.floor((x+1)*d.n/W);for(let i=i0;i<i1;i++)m=Math.max(m,Math.abs(d.L[i]),Math.abs(d.R[i]));let h=m*H/.5;a.moveTo(x,H/2-h);a.lineTo(x,H/2+h)}a.stroke();
+ a.strokeStyle='#f5a98d';for(const e of d.notes.filter(e=>e.E!==undefined)){let x=e.start*SR/d.n*W;a.beginPath();a.moveTo(x,0);a.lineTo(x,H);a.stroke()}}
+function measure(d){let peak=0,ss=0;for(let i=0;i<d.n;i++){peak=Math.max(peak,Math.abs(d.L[i]),Math.abs(d.R[i]));ss+=(d.L[i]**2+d.R[i]**2)/2}return {peak,rms:Math.sqrt(ss/d.n)}}
+function showPeak(){if(!recent)return;let x=measure(recent).peak*gain();$('peak').textContent='현재 볼륨 기준 피크: '+(x>0?dB(x).toFixed(1)+' dBFS':'무음')}
+async function play(k){kill();let id=session;try {if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=gain();master.connect(ctx.destination)}await ctx.resume();if(id!==session)return;let d=make(k,data()), b=ctx.createBuffer(2,d.n,SR);b.copyToChannel(d.L,0);b.copyToChannel(d.R,1);let a=ctx.createBufferSource();a.buffer=b;a.connect(master);playing=a;recent=d;waveform(d);showPeak();$('export').disabled=false;$('status').textContent=names[k]+(k==='compare'&&$('matched').checked?' · 피크 맞춤':'')+(measure(d).peak===0?' · 설정상 무음':' · 재생 중');a.onended=()=>{if(playing===a){playing=null;$('status').textContent=names[k]+' · 재생 완료'}};a.start();}catch(e){$('status').textContent='재생 불가: '+e.message}}
+function labels(){const s=data(),un={speed:' km/h',rpm:' RPM',angle:'°',retreat:' m/s',step:'%',arm:' m/s'};for(const i in un)$(i+'O').value=s[i]+un[i];let {vn,E}=energy(s);$('metrics').innerHTML='<span>공 운동에너지 <b>'+(.5*.145*(s.speed/3.6)**2).toFixed(1)+' J</b></span><span>정면 충돌 지표 <b>'+E.toFixed(1)+' J</b></span><span>법선 방향 상대속도 <b>'+vn.toFixed(1)+' m/s</b></span>'}
+function wav(d,vol=1){let b=new ArrayBuffer(44+d.n*4),v=new DataView(b),str=(o,s)=>{for(let j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))};
+ str(0,'RIFF');v.setUint32(4,b.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,SR,true);v.setUint32(28,SR*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,d.n*4,true);for(let i=0;i<d.n;i++){v.setInt16(44+4*i,Math.round(32767*clip(d.L[i]*vol,-1,1)),true);v.setInt16(46+4*i,Math.round(32767*clip(d.R[i]*vol,-1,1)),true)}return b}
+for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('click',()=>play(b.dataset.k));
+$('stop').onclick=()=>{kill();$('status').textContent='정지'};
+$('master').oninput=()=>{$('mVal').value=$('master').value+'%';if(master)master.gain.setTargetAtTime(gain(),ctx.currentTime,.012);showPeak()};
+$('export').onclick=()=>{if(!recent)return;let url=URL.createObjectURL(new Blob([wav(recent,gain())],{type:'audio/wav'})),a=document.createElement('a');a.href=url;a.download='Catchball-'+recent.kind+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+for(const k of ['speed','rpm','angle','retreat','step','arm','surface','wind','spin','ending'])$(k).addEventListener('input',labels);
+labels();waveform(null);window.catchAudioLab=Object.freeze({make,measure,wav,energy,data,info:()=>({state:ctx?.state||'not created',playing:!!playing})});
+</script></body></html>
