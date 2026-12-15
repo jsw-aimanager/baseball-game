@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.025682414589324055,
+          "edge": false,
+          "speed": -21.810581766654327,
+          "sim": 1330
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          23147.799999999814
+        ],
+        [
+          "arm",
+          1000,
+          24742.099999999627
+        ],
+        [
+          "wind",
+          1024,
+          25454.89999999944
+        ],
+        [
+          "pop",
+          1330,
+          29991.099999999627
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1330
+        ],
+        [
+          "catch",
+          1330
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 37.5,
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    }
+  ],
+  "errors": []
+}
