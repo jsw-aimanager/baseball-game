@@ -1,0 +1,371 @@
+{
+  "rows": [
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.025682414589324055,
+          "edge": false,
+          "speed": -21.810581766654327,
+          "sim": 1330
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          10056.5
+        ],
+        [
+          "arm",
+          1000,
+          13502.199999999255
+        ],
+        [
+          "wind",
+          1024,
+          14965.199999999255
+        ],
+        [
+          "pop",
+          1330,
+          17466.099999999627
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1330
+        ],
+        [
+          "catch",
+          1330
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 123.59999999962747,
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.05760526957102755,
+          "edge": false,
+          "speed": -21.801900008457082,
+          "sim": 1332
+        }
+      ],
+      "starts": [],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1332
+        ],
+        [
+          "catch",
+          1332
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.8000000007450581,
+      "index": 1,
+      "x": 4,
+      "y": 0,
+      "muted": true,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.03358849169907626,
+          "edge": false,
+          "speed": -21.813400497793555,
+          "sim": 1330
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          54903.799999999814
+        ],
+        [
+          "arm",
+          1000,
+          55190.299999999814
+        ],
+        [
+          "wind",
+          1024,
+          55239.299999999814
+        ],
+        [
+          "pop",
+          1330,
+          56864.299999999814
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1330
+        ],
+        [
+          "catch",
+          1330
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.6000000005587935,
+      "index": 2,
+      "x": -4,
+      "y": 0,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.020871882666067945,
+          "edge": false,
+          "speed": -21.808610114821153,
+          "sim": 1330
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          99352.79999999981
+        ],
+        [
+          "arm",
+          1000,
+          99389.19999999925
+        ],
+        [
+          "wind",
+          1024,
+          99417.89999999944
+        ],
+        [
+          "pop",
+          1330,
+          99560.59999999963
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1330
+        ],
+        [
+          "catch",
+          1330
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.7000000001862645,
+      "index": 3,
+      "x": 0,
+      "y": 4,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.0667493725756112,
+          "edge": true,
+          "speed": -21.806712779266633,
+          "sim": 1332
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          122151.19999999925
+        ],
+        [
+          "arm",
+          1000,
+          122750.39999999944
+        ],
+        [
+          "wind",
+          1024,
+          122770
+        ],
+        [
+          "edge",
+          1332,
+          126476.59999999963
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1332
+        ],
+        [
+          "edge",
+          1332
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.5,
+      "index": 4,
+      "x": 0,
+      "y": -4,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [],
+      "starts": [
+        [
+          "step",
+          888,
+          144661.89999999944
+        ],
+        [
+          "arm",
+          1000,
+          149196.39999999944
+        ],
+        [
+          "wind",
+          1024,
+          149232.89999999944
+        ],
+        [
+          "ground",
+          1666,
+          157469.89999999944
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "ground",
+          1666
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.40000000037252903,
+      "index": 5,
+      "x": 7,
+      "y": 0,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    },
+    {
+      "hits": [
+        {
+          "side": "player",
+          "radial": 0.05877291054566816,
+          "edge": false,
+          "speed": -21.809854590399517,
+          "sim": 1332
+        }
+      ],
+      "starts": [
+        [
+          "step",
+          888,
+          172358.59999999963
+        ],
+        [
+          "arm",
+          1000,
+          173130.69999999925
+        ],
+        [
+          "wind",
+          1024,
+          174983.89999999944
+        ],
+        [
+          "normal",
+          1332,
+          177391.5
+        ]
+      ],
+      "events": [
+        [
+          "release",
+          1000
+        ],
+        [
+          "pocket-contact",
+          1332
+        ],
+        [
+          "catch",
+          1332
+        ]
+      ],
+      "locked": true,
+      "contexts": 1,
+      "startMs": 0.7999999998137355,
+      "index": 6,
+      "x": -7,
+      "y": 0,
+      "muted": false,
+      "unlocked": true,
+      "pauseExtra": 0,
+      "resumeExtra": []
+    }
+  ],
+  "errors": []
+}
