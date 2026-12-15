@@ -1,0 +1,1 @@
+[{"key": "q", "owner": null, "errors": [], "events": [["start", 0, null], ["lock", 8, null]]}, {"key": "e", "owner": "player", "errors": [], "events": [["start", 0, null], ["lock", 32, null], ["pickup-request", 1204, "glove"], ["pocket-contact", 1768, null], ["edge", 1768, "glove"]]}]
