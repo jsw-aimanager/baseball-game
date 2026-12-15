@@ -1,0 +1,230 @@
+[
+  {
+    "distance": 8,
+    "shift": false,
+    "missIntent": false,
+    "errors": [],
+    "peak": 0.0390341617166996,
+    "contexts": 1,
+    "notes": [
+      {
+        "n": 14400,
+        "t": 888
+      },
+      {
+        "n": 23280,
+        "t": 1000
+      },
+      {
+        "n": 56395,
+        "t": 1024
+      },
+      {
+        "n": 18720,
+        "t": 1330
+      }
+    ],
+    "events": [
+      [
+        "start",
+        0
+      ],
+      [
+        "lock",
+        30
+      ],
+      [
+        "ready-retry",
+        70
+      ],
+      [
+        "prepare",
+        302
+      ],
+      [
+        "aim-sample",
+        334
+      ],
+      [
+        "setup-ready",
+        334
+      ],
+      [
+        "prepared",
+        334
+      ],
+      [
+        "transfer",
+        504
+      ],
+      [
+        "delivery",
+        608
+      ],
+      [
+        "release",
+        1000
+      ],
+      [
+        "pocket-contact",
+        1330
+      ],
+      [
+        "catch",
+        1330
+      ]
+    ]
+  },
+  {
+    "distance": 16,
+    "shift": true,
+    "missIntent": false,
+    "errors": [],
+    "peak": 0.021903058513998985,
+    "contexts": 1,
+    "notes": [
+      {
+        "n": 14400,
+        "t": 888
+      },
+      {
+        "n": 23280,
+        "t": 1000
+      },
+      {
+        "n": 56395,
+        "t": 1280
+      },
+      {
+        "n": 18720,
+        "t": 1710
+      }
+    ],
+    "events": [
+      [
+        "start",
+        0
+      ],
+      [
+        "lock",
+        16
+      ],
+      [
+        "ready-retry",
+        48
+      ],
+      [
+        "prepare",
+        302
+      ],
+      [
+        "aim-sample",
+        304
+      ],
+      [
+        "setup-ready",
+        304
+      ],
+      [
+        "prepared",
+        304
+      ],
+      [
+        "transfer",
+        504
+      ],
+      [
+        "delivery",
+        608
+      ],
+      [
+        "release",
+        1000
+      ],
+      [
+        "parry",
+        1016
+      ],
+      [
+        "pocket-contact",
+        1710
+      ],
+      [
+        "catch",
+        1710
+      ]
+    ]
+  },
+  {
+    "distance": 30,
+    "shift": false,
+    "missIntent": true,
+    "errors": [],
+    "peak": 0.0047690002247691154,
+    "contexts": 1,
+    "notes": [
+      {
+        "n": 14400,
+        "t": 888
+      },
+      {
+        "n": 23280,
+        "t": 1000
+      },
+      {
+        "n": 56395,
+        "t": 2048
+      },
+      {
+        "n": 14400,
+        "t": 2688
+      }
+    ],
+    "events": [
+      [
+        "start",
+        0
+      ],
+      [
+        "lock",
+        14
+      ],
+      [
+        "ready-retry",
+        30
+      ],
+      [
+        "prepare",
+        302
+      ],
+      [
+        "aim-sample",
+        302
+      ],
+      [
+        "setup-ready",
+        302
+      ],
+      [
+        "prepared",
+        366
+      ],
+      [
+        "transfer",
+        504
+      ],
+      [
+        "delivery",
+        608
+      ],
+      [
+        "release",
+        1000
+      ],
+      [
+        "ground",
+        2688
+      ]
+    ]
+  }
+]
