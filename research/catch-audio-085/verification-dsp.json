@@ -1,0 +1,114 @@
+{
+  "runtime": "v24.24.0",
+  "noAudioContextOnLoad": true,
+  "metrics": {
+    "rally": {
+      "peak": -17.806396634525896,
+      "rms": -42.48403408304185
+    },
+    "compare": {
+      "peak": -17.806396634525896,
+      "rms": -41.90317577213663
+    },
+    "step": {
+      "peak": -21.298779080053087,
+      "rms": -40.41689815895454
+    },
+    "arm": {
+      "peak": -30.7177766949617,
+      "rms": -50.72533536127259
+    },
+    "wind": {
+      "peak": -32.05986345585744,
+      "rms": -56.93519798474901
+    },
+    "spin": {
+      "peak": -32.3676366955475,
+      "rms": -55.015163613845644
+    },
+    "normal": {
+      "peak": -18.262856150403863,
+      "rms": -39.251240545015364
+    },
+    "pop": {
+      "peak": -17.806396634525896,
+      "rms": -40.1815043089206
+    },
+    "edge": {
+      "peak": -21.909415279627535,
+      "rms": -40.979066928105524
+    },
+    "miss": {
+      "peak": -33.31246860934119,
+      "rms": -51.538193232575125
+    }
+  },
+  "timings": {
+    "normal": {
+      "early4msEnergyFraction": 0.11390547869415726,
+      "highFrequencyProxy": 0.2654791490433037
+    },
+    "pop": {
+      "early4msEnergyFraction": 0.234955605041526,
+      "highFrequencyProxy": 0.31778688758561274
+    },
+    "edge": {
+      "early4msEnergyFraction": 0.06805542243783479,
+      "highFrequencyProxy": 0.11856353924752236
+    }
+  },
+  "velocities": [
+    {
+      "speed": 20,
+      "E": 1.4254743969256778,
+      "peak": -30.485972538301844
+    },
+    {
+      "speed": 40,
+      "E": 7.06030205555162,
+      "peak": -23.631610424708953
+    },
+    {
+      "speed": 70,
+      "E": 23.541018409178523,
+      "peak": -19.642765646993713
+    },
+    {
+      "speed": 105,
+      "E": 54.94504103470337,
+      "peak": -17.806396634525896
+    },
+    {
+      "speed": 130,
+      "E": 85.40496063290914,
+      "peak": -17.167246425898234
+    },
+    {
+      "speed": 170,
+      "E": 148.05685509056417,
+      "peak": -16.61469701407236
+    }
+  ],
+  "matchedPeaks": [
+    -21.909415279627535,
+    -21.909415279627535,
+    -21.909415279627535
+  ],
+  "windEarlyPeak": -60.367280303978454,
+  "windNearPeak": -33.086339283282456,
+  "mixSweep": {
+    "cases": 96,
+    "maxPeak": -16.66469003276204
+  },
+  "checks": [
+    "finite/active all layers",
+    "levels monotone vs speed under fixed conditions",
+    "zero spin silence",
+    "miss has no glove impact",
+    "catch gain independent of RPM",
+    "deterministic",
+    "equal peak A/B/C",
+    "tapered near fly-by stronger than early segment",
+    "zero relative normal impact is silent"
+  ]
+}
