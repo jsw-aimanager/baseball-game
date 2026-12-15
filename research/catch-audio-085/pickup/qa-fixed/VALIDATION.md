@@ -31,3 +31,7 @@
 Chrome for Testing 144.0.7559.109 및 131.0.6778.204 headless shell에서 실행했다. 131에서는 시작·접지·팔·접근·포구·정지·복귀를 확인했다. Windows와 Mac은 오프라인이어서 실기 4K/144 Hz, Safari, 스피커 청감은 미검증이다. [Chrome 131 기록](chrome131.json)
 
 Playwright Python과 SwiftShader 가능 Chromium을 준비한 후 스크립트의 브라우저 경로를 환경에 맞춘다. rallies.py가 관측용 HTML을 만들며, 그 뒤 continuous.py로 연속 랠리를 실행한다. flight-pause.py와 settled.py는 정지 처리, startup.py는 이전 Q HTML과 최종 HTML을 비교한다. 원래 Q 검증과 공력 적용·보류 근거는 [게임 문서](../README.md)에 있다.
+
+## 자연 바운드와 Q 재송구
+
+16 m, seed 15, 40 km/h 투구가 다섯 번 바운드한 뒤 멈췄다. 실제 이동 키로 접근한 두 시도에서 맨손 도달 범위를 벗어나 소유권을 얻지 못했다. 같은 투구에서 앞선 성공 위치를 향해 보행 입력을 조정한 결과 Q 요청 20184 ms, 맨손 포구 20688 ms, 그립 선택 후 플레이어 재송구 23440 ms를 기록했다. 페이지 오류는 없었다. [실패 입력](unreachable-pickup.json) · [성공 입력과 이벤트](natural-pickup.json) · [재현 스크립트](../qa-reach.py)
