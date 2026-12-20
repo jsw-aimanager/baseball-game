@@ -7,13 +7,19 @@ class Server(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),Server)
 Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--enable-unsafe-swiftshader'])
+ b=w.chromium.launch(proxy={'server':os.environ['HTTPS_PROXY']} if len(sys.argv)>1 and os.getenv('HTTPS_PROXY') else None,executable_path=os.environ.get('CHROME'),args=['--enable-unsafe-swiftshader'])
  page=b.new_page(viewport={'width':640,'height':412})
+ page.on('response',lambda r: print(r.status,r.headers.get('content-type'),r.url.split('/')[-1]))
  page.on('pageerror',lambda e: print('ERROR',e))
  page.on('console',lambda e: print(e.text[:120]) if e.type in ('error','log') else None)
  page.on('requestfailed',lambda r:print(r.url,r.failure))
- page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:%s/campus-v1/index.html'%server.server_port)
- page.wait_for_selector('canvas',timeout=45000)
+ page.set_default_navigation_timeout(90000)
+ page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:%s/campus-v1/index.html'%server.server_port,wait_until='domcontentloaded')
+ if page.title().startswith('External Content Notice'):
+  print('Notice',page.url)
+  page.get_by_text('Open the page',exact=True).click(timeout=60000)
+  print(page.url)
+ page.wait_for_selector('canvas',timeout=100000)
  page.wait_for_timeout(450)
  def show():
   print(page.locator('body').inner_text(),page.evaluate('!!document.pointerLockElement'),flush=True)
