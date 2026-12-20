@@ -1,0 +1,10 @@
+{
+  "referenceSha256": "17241af5ef2da9c4fda0290979dec7f92c9c33b3443872059daa7a9b3f29ba98",
+  "cases": [],
+  "blockedStage": "browser-launch-before-WebGL2",
+  "launchFailure": [
+    "[pid=18][err] [18:18:1221/000957.998304:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)",
+    "[pid=18][err] [1221/000957.998891:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)",
+    "- [pid=18][err] [18:18:1221/000957.998304:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)"
+  ]
+}
