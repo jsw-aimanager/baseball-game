@@ -1,0 +1,37 @@
+{
+  "referenceSha256": "17241af5ef2da9c4fda0290979dec7f92c9c33b3443872059daa7a9b3f29ba98",
+  "node": "v24.24.0",
+  "scope": "Q physics kernel only; frame partition harness is not the game loop or rendering",
+  "rows": [
+    {
+      "distance": 8,
+      "ticks": 500,
+      "arrival": {
+        "tick": 137,
+        "time": 0.2740000000000002,
+        "p": [
+          -0.013975960982776882,
+          2.138178295528337,
+          -8.017994713958926
+        ]
+      },
+      "partitionedKernelEquivalent": true,
+      "repeatedExactly": true
+    },
+    {
+      "distance": 16,
+      "ticks": 500,
+      "arrival": {
+        "tick": 281,
+        "time": 0.5620000000000004,
+        "p": [
+          -0.054647362690115255,
+          1.8879421906654763,
+          -16.048339930311865
+        ]
+      },
+      "partitionedKernelEquivalent": true,
+      "repeatedExactly": true
+    }
+  ]
+}

@@ -57,14 +57,51 @@ def module_links(text):
     quoted=re.compile(r"(?m)^[ \t]*(?:import[ \t]+(?:[^'\";]+?[ \t]+from[ \t]+)?|export[^'\";\n]*?[ \t]+from[ \t]+)['\"](\.{1,2}/[^'\"]+)['\"]")
     yield from ((text.count('\n',0,m.start())+1,m[1]) for m in quoted.finditer(text))
 
+JS_CACHE = {}
+
+def javascript_source(rel, code, read_text):
+    # cfd.js is a build input. Check the actual JSON expansion used by its builder.
+    if rel == 'research/ssw/02-separation-model/model/cfd.js':
+        marker = '/*__CFD_FIELDS__*/'
+        if code.count(marker) != 1:
+            raise ValueError('Expected one CFD data marker')
+        data = read_text('research/ssw/02-separation-model/model/fields.json')
+        json.loads(data)
+        return code.replace(marker, data, 1)
+    return code
+
+def generated_import(rel, uri):
+    # Exact build-time rewrites, not a general exemption for missing imports.
+    return {
+        ('game/v05-unified/rig.js', './vendor/three.module.js'):
+            ('game/v05-unified/build.py', 'game/v05-release/vendor/three.module.js'),
+        ('game/v0721/view.js', './skin.js'):
+            ('game/v0721/build.py', 'game/v072/skin.js'),
+        ('game/v0721/view.js', './walk.js'):
+            ('game/v0721/build.py', 'game/v072/walk.js'),
+        ('game/v08/base/human.js', '../v05-release/vendor/three.module.js'):
+            ('game/v08/base/build.py', 'game/v05-release/vendor/three.module.js'),
+        ('game/v08/base/human.js', './asset.js'):
+            ('game/v08/base/build.py', 'game/v0731/mpfb-player.json'),
+    }.get((rel, uri))
+
 def check_js(code, module):
-    return subprocess.run(['node','--check','--input-type='+('module' if module else 'commonjs')],
+    key = (sha256(code.encode('utf-8')).hexdigest(), module)
+    if key in JS_CACHE:
+        return JS_CACHE[key]
+    error = subprocess.run(['node','--check','--input-type='+('module' if module else 'commonjs')],
                           input=code, text=True, capture_output=True).stderr
+    JS_CACHE[key] = error
+    return error
 
 def scan(extra=(), commit=None):
     counts, sizes, duplicate, issues = Counter(),Counter(),defaultdict(list),[]
     parsed=Counter()
+    JS_CACHE.clear()
     nodes=list(files(extra,commit))
+    def tracked_text(path):
+        return (subprocess.check_output(['git','show',f'{commit}:{path}'],cwd=ROOT).decode('utf-8')
+                if commit else (ROOT/path).read_text(encoding='utf-8'))
     available={p.relative_to(ROOT).as_posix() for p in nodes}
     for f in nodes:
         rel=f.relative_to(ROOT).as_posix()
@@ -91,7 +128,12 @@ def scan(extra=(), commit=None):
         elif suffix in {'.js','.mjs','.cjs'}:
             parsed['js_sources']+=1
             links=list(module_links(text))
-            if e:=check_js(text,suffix!='.cjs'):issues.append([rel,0,'js syntax',e.splitlines()[-3]])
+            try:
+                checked = javascript_source(rel, text, tracked_text)
+                if checked != text: parsed['expanded_js_templates'] += 1
+                if e:=check_js(checked,suffix!='.cjs'):issues.append([rel,0,'js syntax',e.splitlines()[-3]])
+            except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                issues.append([rel,0,'js template input',str(error)])
         elif suffix in {'.html','.in'}:
             h=HTML();h.feed(text);h.close()
             links=h.links;parsed['html_or_template']+=1
@@ -112,7 +154,10 @@ def scan(extra=(), commit=None):
             candidate=target.relative_to(ROOT).as_posix()
             present=candidate in available or any(p.startswith(candidate.rstrip('/')+'/') for p in available)
             if not present:
-                if rel=='game/v0731/human.js' and uri=='./asset.js':
+                rewrite=generated_import(rel,uri)
+                if rewrite and all(path in available for path in rewrite):
+                    parsed['build_time_imports']+=1
+                elif rel=='game/v0731/human.js' and uri=='./asset.js':
                     parsed['generated_imports']+=1 # build.py embeds the verified MPFB2 JSON.
                 elif rel in {'game/v071/tests/baseline/rig-motion-pass.js','game/v072/tests/baseline/rig-motion-pass.js'} and uri=='../v05-release/vendor/three.module.js':
                     parsed['baseline_text_imports']+=1 # Comparison harness replaces this text before import.

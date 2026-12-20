@@ -1,0 +1,214 @@
+{
+  "extension_counts": {
+    "(none)": 7,
+    ".md": 124,
+    ".html": 103,
+    ".py": 271,
+    ".txt": 13,
+    ".json": 180,
+    ".webm": 22,
+    ".zip": 4,
+    ".png": 52,
+    ".js": 101,
+    ".in": 4,
+    ".pyc": 2,
+    ".cjs": 26,
+    ".glb": 2,
+    ".cmd": 1,
+    ".css": 3,
+    ".log": 34,
+    ".mp4": 2,
+    ".csv": 22,
+    ".mjs": 8,
+    ".sh": 4,
+    ".part": 10
+  },
+  "extension_bytes": {
+    "(none)": 589,
+    ".md": 884429,
+    ".html": 939118308,
+    ".py": 922936,
+    ".txt": 8878,
+    ".json": 13095820,
+    ".webm": 22518581,
+    ".zip": 21543867,
+    ".png": 5455862,
+    ".js": 6199062,
+    ".in": 15884,
+    ".pyc": 19232,
+    ".cjs": 83638,
+    ".glb": 1905232,
+    ".cmd": 145,
+    ".css": 12908,
+    ".log": 17032,
+    ".mp4": 419125,
+    ".csv": 124049,
+    ".mjs": 27960,
+    ".sh": 1583,
+    ".part": 236879
+  },
+  "checked": {
+    "markdown_files": 124,
+    "html_or_template": 107,
+    "html_inline_js": 1132,
+    "python_sources": 271,
+    "json_files": 180,
+    "js_sources": 135,
+    "build_time_imports": 5,
+    "baseline_text_imports": 2,
+    "generated_imports": 1,
+    "template_inline_skipped": 2,
+    "expanded_js_templates": 1
+  },
+  "duplicate_sets": [
+    [
+      "game/v04/model.js",
+      "game/v041/model.js"
+    ],
+    [
+      "game/v05-legacy-adapter/docs/MIGRATION.md",
+      "game/v05-unified/docs/MIGRATION-BASELINE.md"
+    ],
+    [
+      "game/v05-legacy-adapter/docs/parity041.json",
+      "game/v05-unified/docs/parity041.json"
+    ],
+    [
+      "game/v05-unified/contact.js",
+      "game/v06/contact.js",
+      "game/v07/contact.js",
+      "game/v071/contact.js",
+      "game/v072/contact.js"
+    ],
+    [
+      "game/v05-unified/docs/fps-fix/fps-final-offline.json",
+      "game/v05-unified/docs/socket-fix/socket-offline.json",
+      "game/v05-unified/docs/unified-offline.json"
+    ],
+    [
+      "game/v05-unified/docs/socket-fix/socket-recover-e2e.json",
+      "game/v05-unified/docs/socket-fix/socket-recover-overshoot.json"
+    ],
+    [
+      "game/v05-unified/index.html",
+      "game/캐치볼-0.5-손소켓수정.html"
+    ],
+    [
+      "game/v05-unified/seams.js",
+      "game/v06/seams.js",
+      "game/v07/seams.js",
+      "game/v071/seams.js",
+      "game/v072/seams.js"
+    ],
+    [
+      "game/v06/index.html",
+      "game/캐치볼-0.6.html"
+    ],
+    [
+      "game/v07/readiness.js",
+      "game/v071/readiness.js",
+      "game/v072/readiness.js"
+    ],
+    [
+      "game/v07/tests/browser_setup.py",
+      "game/v071/tests/browser_setup.py",
+      "game/v072/tests/browser_setup.py",
+      "game/v0721/tests/browser_setup.py"
+    ],
+    [
+      "game/v071/assets/UAL1-PROVENANCE.json",
+      "game/v072/assets/UAL1-PROVENANCE.json"
+    ],
+    [
+      "game/v071/assets/source-manifest.json",
+      "game/v072/assets/source-manifest.json"
+    ],
+    [
+      "game/v071/skin.js",
+      "game/v072/skin.js"
+    ],
+    [
+      "game/v071/tests/baseline/rig-motion-pass.js",
+      "game/v072/tests/baseline/rig-motion-pass.js"
+    ],
+    [
+      "game/v071/tests/motion_analyze.py",
+      "game/v072/tests/motion_analyze.py"
+    ],
+    [
+      "game/v072/tests/fixed_adapter.js",
+      "game/v0721/tests/fixed_adapter.js"
+    ],
+    [
+      "game/v0731/LICENSE.MPFB-ASSETS.md",
+      "lab/grip-spin-flight/vendor/MPFB2-LICENSE.ASSETS.md",
+      "lab/motion-stages/stage1/MPFB2-LICENSE.ASSETS.md",
+      "research/ssw/02-separation-model/model/vendor/MPFB2-LICENSE.ASSETS.md"
+    ],
+    [
+      "game/v0731/render_viewport.js",
+      "game/v08/base/render_viewport.js"
+    ],
+    [
+      "game/v08/control-tests/rear.json",
+      "game/v08/review02/opponents-after.json"
+    ],
+    [
+      "game/v08/review01/exact/phase-next.json",
+      "game/v08/review02/phase-after.json"
+    ],
+    [
+      "game/v08/review01/exact/rear-next.json",
+      "game/v08/review01/rear-base.json"
+    ],
+    [
+      "game/캐치볼-0.8.3-RC2.html",
+      "release/0.8.3/캐치볼-0.8.3.html"
+    ],
+    [
+      "lab/grip-spin-flight/contact-fit-test.json",
+      "research/ssw/02-separation-model/model/contact-fit-test.json"
+    ],
+    [
+      "lab/grip-spin-flight/field-view.js",
+      "research/ssw/02-separation-model/model/field-view.js"
+    ],
+    [
+      "lab/grip-spin-flight/vendor/ball-surface.js",
+      "research/ssw/02-separation-model/model/vendor/ball-surface.js"
+    ],
+    [
+      "lab/grip-spin-flight/vendor/grip-base.html",
+      "research/ssw/02-separation-model/model/vendor/grip-base.html"
+    ],
+    [
+      "lab/실험실-송구-0.2.html",
+      "lab/실험실.html"
+    ],
+    [
+      "research/ssw/01-looper-benchmark/ssw-model-sweep.json",
+      "research/ssw/02-separation-model/reference-orientations.json",
+      "research/ssw/03-public-data-checks/ssw-model-sweep.json"
+    ],
+    [
+      "research/ssw/02-separation-model/model/flight.js",
+      "research/ssw/03-public-data-checks/published-model/flight.js"
+    ],
+    [
+      "research/ssw/02-separation-model/model/separation.js",
+      "research/ssw/03-public-data-checks/published-model/separation.js"
+    ],
+    [
+      "research/ssw/02-separation-model/model/ssw-engine-quick.json",
+      "research/ssw/03-public-data-checks/published-model/reference-quick.json"
+    ]
+  ],
+  "issues": [
+    [
+      "game/v05-legacy-adapter/index.html",
+      1528,
+      "local link",
+      "../v05-release/seams.js"
+    ]
+  ]
+}
