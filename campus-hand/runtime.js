@@ -198,7 +198,7 @@ export async function players(T,scene,sites){
  return (p,ball,left)=>{
    for(const npc of waiting)npc.visible=Math.hypot(npc.position.x-p.x,npc.position.z-p.z)<42
    const t=performance.now(),dt=Math.min(.08,Math.max(.002,(t-before)/1000))
-   human.root.scale.x=1;human.root.updateWorldMatrix(true,true)
+   human.root.scale.x=1;human.root.updateMatrixWorld(true)
    rig.root.rotation.y=p.yaw
    rig.root.position.set(p.x,0,p.z)
    vel.copy(rig.root.position).sub(last).multiplyScalar(before?1/dt:0)
@@ -209,7 +209,7 @@ export async function players(T,scene,sites){
    if(gait)rig.bones.Rupper_arm.rotation.x+=gait.weight*gait.freeArm*.75
    rig.root.updateMatrixWorld(true)
    human.pose({dt,reset:!before,receiving:false,headPitch:p.tilt,hasBall:p.held,gripGoal:p.held?rig.grip.getWorldPosition(new T.Vector3()):null})
-   human.root.scale.x=left?1:-1;human.root.updateWorldMatrix(true,true)
+   human.root.scale.x=left?1:-1;human.root.updateMatrixWorld(true)
    if(p.held)human.visibleGrip.getWorldPosition(ball.position)
    before=t
  }

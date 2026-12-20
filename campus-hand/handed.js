@@ -10,7 +10,7 @@ export function handed(code,pen){
    return ${pen?"bridge.left && (mound16 ? side==='partner' : side==='player')":"!bridge.left && side==='player'"}
  }
  function localSide(v,point=true){
-   if(!swapped('player'))return v
+   if(!swapped('player'))return v.clone()
    const root=player.root,x=new T.Vector3(1,0,0).applyQuaternion(root.quaternion)
    return v.clone().addScaledVector(x,-2*(v.dot(x)-(point?root.position.dot(x):0)))
  }
@@ -18,10 +18,10 @@ export function handed(code,pen){
  function syncVisibleStep(h){
    const skin=humanBodies.player.root
    // Restore the native solver basis before reading last frame's rig.
-   if(swapped('player')){skin.scale.x=${pen?-1:1};skin.updateWorldMatrix(true,true)}
+   if(swapped('player')){skin.scale.x=${pen?-1:1};skin.updateMatrixWorld(true)}
  `)
  swap('poseHumans();\n finishVisiblePoseEvents',`poseHumans();
- if(swapped('player')){skin.scale.x=${pen?1:-1};skin.updateWorldMatrix(true,true)}
+ if(swapped('player')){skin.scale.x=${pen?1:-1};skin.updateMatrixWorld(true)}
  finishVisiblePoseEvents`)
  // External points are in world space, authored offsets stay in rig space.
  swap('target=V(a.reflex.goal);','target=side==="player"?localSide(V(a.reflex.goal)):V(a.reflex.goal);')
