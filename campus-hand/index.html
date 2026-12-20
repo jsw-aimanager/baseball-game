@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠퍼스 · 내 선수</title>
+<style>
+body{margin:0;background:#132540;color:white;font:15px/1.6 system-ui;overflow:hidden;user-select:none}
+canvas{display:block}section,footer,#dot,#welcome{position:fixed;pointer-events:none}
+section,footer,#welcome{background:#0a2036e8;border:1px solid #ffffff30;border-radius:14px;padding:12px 20px}
+section{left:3%;top:5%;border-left:4px solid #c2ef72}
+small{color:#c2ef72;font:bold 12px monospace;letter-spacing:2px}
+strong{display:block;font-size:21px}
+footer,#welcome{left:50%;transform:translateX(-50%);text-align:center}
+footer{bottom:4%;width:max-content;max-width:90vw}
+#welcome{top:59%;width:min(460px,80%)} #dot{left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:white;border-radius:50%;box-shadow:0 0 2px 1px #152532}
+#hint{color:#d3ff95;font-weight:bold} #keys{font-size:13px;color:#deebfa}
+body:has(#welcome:not([hidden])) footer{display:none}
+@media(max-height:490px){#welcome{top:57%;font-size:13px}section,footer{padding:6px 12px}strong{font-size:16px}}
+
+#profile{margin-top:8px;display:flex;gap:5px;align-items:center;pointer-events:auto}
+#profile[hidden]{display:none}button{font:inherit;font-weight:700;color:white;border:1px solid #ffffff60;background:#1e3b57;border-radius:7px;cursor:pointer;padding:3px 11px}
+button[aria-pressed=true]{background:#c2ef72;color:#102338;border-color:#c2ef72}
+#storage{font-size:12px;color:#ffcc83}
+</style>
+<section><small>APR  /  15:00　 ·　 CAMPUS 02  /  HAND</small><strong id="zone">통합 캠퍼스</strong><div id="score"></div><div id="profile" hidden>내 선수 <button id="rh">우투</button><button id="lh">좌투</button></div><div id="storage"></div></section>
+<div id="dot"></div><div id="welcome">운동장 준비 중…</div>
+<footer><div id="hint"></div><div id="keys">WASD 이동　X 미세 이동　마우스·방향키 시점　F 훈련 / 종료　Esc 일시정지</div></footer>
+<script type="module">
+import('./main.js').catch(e=>document.getElementById('welcome').textContent='시작 실패 · WebGL 2와 네트워크를 확인하세요. '+e.message)
+</script></html>
