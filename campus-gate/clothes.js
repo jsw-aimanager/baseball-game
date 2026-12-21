@@ -50,7 +50,7 @@ function createPitcher9(detail=true){
      const center=m===pants?(o.name.endsWith('UpLeg')?.37:.077):o===rib?-.015:o===spine?.053:.118;
      const u=y-center+.021*Math.sin(t+.7)+.014*Math.sin(t*2);
      const compression=Math.exp(-u*u/.004)*Math.min(1,w/.06);
-     fold=compression*(.0036*Math.sin(139*u)+.0016*Math.cos(222*u+t))*(o===rib?.48+.52*Math.abs(Math.sin(t)):1);
+     fold=compression*.29*(.0036*Math.sin(139*u)+.0016*Math.cos(222*u+t))*(o===rib?.48+.52*Math.abs(Math.sin(t)):1);
     }
     pts.push((w+fold)*Math.sin(t),y,f+(d+fold)*Math.cos(t));if(j)idx.push(k-N,n-N,k,k,n-N,n)
    }
@@ -60,12 +60,12 @@ function createPitcher9(detail=true){
  function cord(o,m,r,...p){return mesh(o,new T.TubeGeometry(new T.CatmullRomCurve3(p.map(a=>v(...a))),detail?Math.max(6,3*p.length):Math.max(3,p.length),r,detail?6:4),m)}
  function band(o,m,y,w,d,h){return cut(o,m,[[y,w,d],[y+h,w,d]])}
  // Waist and jersey. Split waist, lumbar and chest overlap through rotation.
- ell(hips,pants,0,-.035,-.015,.169,.122,.134);
+ ell(hips,pants,0,-.027,-.008,.153,.103,.112);
  cut(hips,pants,[[-.13,.06,.062],[-.115,.115,.09],[-.086,.153,.108],[.04,.151,.115],[.075,.136,.102]]);
  band(hips,navy,.025,.157,.123,.041);
  mesh(hips,new T.BoxGeometry(.059,.029,.014),trim,v(0,.047,.123));
- cut(spine,shirt,[[-.064,.142,.11],[-.025,.163,.129],[.01,.17,.129],[.085,.155,.116],[.16,.178,.135],[.21,.173,.12]]);
- const chestRows=[[-.109,.151,.119],[-.029,.174,.135],[.053,.185,.137],[.116,.202,.141],[.177,.214,.131],[.201,.217,.111],[.23,.15,.091],[.248,.082,.074],[.249,0,0]];
+ cut(spine,shirt,[[-.064,.142,.11],[-.025,.155,.119],[.01,.158,.12],[.085,.157,.12],[.16,.162,.124],[.21,.166,.124]]);
+ const chestRows=[[-.109,.157,.12],[-.029,.166,.124],[.053,.183,.13],[.116,.2,.132],[.177,.211,.122],[.201,.205,.103],[.23,.15,.091],[.248,.082,.074],[.249,0,0]];
  cut(rib,shirt,chestRows,32);
  // H29. Map the placket, embroidery and seams to the same jersey surface as the folds.
  // Front/back islands use the triangle centroid, avoiding a UV wrap across the back.
@@ -149,24 +149,24 @@ function createPitcher9(detail=true){
  for(const sign of [-1,1]){
   const side=sign<0?'Right':'Left',make=(n,p)=>bone(side+n,p);
   const thigh=make('UpLeg',hips),shin=make('Leg',thigh),foot=make('Foot',shin),toe=make('Toe',foot);legs.push({sign,thigh,shin,foot,toe});
-  cut(thigh,pants,[[-.08,.064,.078],[0,.102,.117],[.136,.102,.108],[.29,.084,.092],[.36,.074,.082],[.39,.078,.079],[.406,.075,.078],[.445,.071,.074]]);
-  ell(shin,pants,0,.006,0,.074,.079,.079);
-  cut(shin,pants,[[0,.071,.077],[.09,.075,.079],[.216,.068,.075],[.313,.057,.059],[.33,.057,.061],[.37,.049,.052],[.40,.041,.047]]);
+  cut(thigh,pants,[[-.08,.064,.078],[0,.096,.11],[.09,.097,.11],[.2,.089,.102],[.29,.078,.087],[.36,.07,.079],[.41,.068,.074],[.445,.067,.071]]);
+  ell(shin,pants,0,.004,0,.067,.069,.072);
+  cut(shin,pants,[[0,.067,.071],[.07,.068,.074],[.135,.071,.076],[.213,.066,.07],[.313,.054,.059],[.37,.049,.052],[.40,.041,.047]]);
   cut(shin,navy,[[.34,.045,.05],[.445,.04,.045]]);
-  for(const [p,y,x] of [[thigh,.421,.099],[shin,.32,.07]])cord(p,navy,.004,[sign*(p===thigh?.093:.069),0,0],[sign*x,.122,0],[sign*(p===thigh?.07:.057),y,0]);
+  for(const [p,y,x] of [[thigh,.421,.095],[shin,.32,.07]])cord(p,navy,.004,[sign*(p===thigh?.091:.066),0,0],[sign*x,.122,0],[sign*(p===thigh?.066:.054),y,0]);
   ell(foot,navy,0,-.019,.008,.058,.051,.086);
   ell(foot,cream,0,-.046,.05,.061,.025,.123);
   ell(toe,navy,0,.014,0,.06,.036,.077);
   for(const j of [0,1,2])cord(foot,cream,.003,[-.031,.02-j*.008,.043+j*.017],[0,.027-j*.007,.044+j*.017],[.031,.02-j*.008,.043+j*.017]);
   const scap=make('Scapula',rib),clav=make('Clavicle',scap),arm=make('Arm',clav),fore=make('ForeArm',arm),roll=make('Pronator',fore),hand=make('Hand',roll);
   arms8.push({sign,scap,clav,arm,fore,roll,hand});
-  ell(clav,shirt,-.033*sign,-.017,-.002,.091,.077,.084);
-  ell(scap,shirt,.033*sign,-.02,.002,.092,.085,.111);
-  cut(arm,shirt,[[-.084,0,0],[-.078,.024,.027],[-.062,.042,.046],[-.047,.065,.064],[-.032,.076,.074],[-.01,.083,.082],[.012,.084,.084],[.084,.078,.075],[.129,.073,.073],[.145,.078,.073],[.163,.075,.073],[.18,.075,.072]]);
-  band(arm,navy,.161,.076,.075,.019);band(arm,cream,.166,.077,.076,.006);
-  cut(arm,navy,[[.14,.067,.067],[.232,.06,.057],[.312,.047,.049]]);
-  ell(fore,navy,0,0,0,.05,.051,.052);
-  cut(fore,navy,[[-.012,.046,.047],[.031,.053,.049],[.073,.051,.05],[.115,.049,.048]]);
+  ell(clav,shirt,-.045*sign,-.027,0,.073,.058,.064);
+  ell(scap,shirt,.028*sign,-.025,0,.075,.052,.078);
+  cut(arm,shirt,[[-.081,0,0],[-.074,.034,.034],[-.057,.057,.055],[-.031,.071,.068],[0,.077,.074],[.04,.076,.073],[.084,.073,.07],[.129,.069,.067],[.16,.067,.066],[.18,.067,.066]]);
+  band(arm,navy,.161,.068,.067,.019);band(arm,cream,.166,.069,.068,.006);
+  cut(arm,navy,[[.14,.061,.062],[.205,.058,.056],[.254,.052,.051],[.316,.045,.045]]);
+  ell(fore,navy,0,0,0,.045,.046,.046);
+  cut(fore,navy,[[-.012,.045,.046],[.031,.049,.047],[.073,.05,.048],[.115,.049,.048]]);
   cut(roll,skin,[[-.01,.048,.047],[.04,.045,.043],[.094,.036,.034],[.147,.031,.027],[.173,.032,.03]]);
   band(roll,navy,-.009,.053,.054,.023);
   ell(hand,skin,0,.036,0,.041,.056,.023);
@@ -202,13 +202,13 @@ function createPitcher9(detail=true){
 return {bones}}
  const donor=createPitcher9()
  const leather=new Function('T',"function fieldTexture(width, height, paint) {\n  const canvas = document.createElement('canvas');\n  canvas.width = width;\n  canvas.height = height;\n  paint(canvas.getContext('2d'), width, height);\n  const texture = new T.CanvasTexture(canvas);\n  texture.colorSpace = T.SRGBColorSpace;\n  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());\n  return texture;\n}\n"+"function repeatableFieldRandom() {\n  let seed = 707;\n  return () => {\n    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;\n    return seed / 4294967296;\n  };\n}\n\n"+'const rand=repeatableFieldRandom(),renderer={capabilities:{getMaxAnisotropy:()=>8}};'+"const grain=fieldTexture(256,256,(g)=>{for(let i=0;i<65536;i++){let c=180+Math.floor(rand()*76);g.fillStyle='rgb('+c+','+c+','+c+')';g.fillRect(i%256,i>>8,1,1)}});\ngrain.wrapS=grain.wrapT=T.RepeatWrapping;\nfunction leather(mat){\n mat.roughness=.54;mat.onBeforeCompile=sh=>{\n sh.uniforms.pore={value:grain};sh.vertexShader='varying vec3 localHide;\\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\\nlocalHide=position;');\n sh.fragmentShader='uniform sampler2D pore;varying vec3 localHide;\\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n float hide=texture2D(pore,localHide.xy*6.+localHide.z*.77).r;\n diffuseColor.rgb*=vec3(1.15,.91,.75)*(.70+.39*hide);\n diffuseColor.rgb*=.68+.32*smoothstep(.02,.115,length(localHide.xy));`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\\nroughnessFactor+=.18*(1.-hide);')\n }}\n"+'return leather')(T)
- function dress(human,first=false){
+ function dress(human,first=false,protectedKit=false){
    const g=human.visualGlove
-   g.traverse(o=>{if(o.isMesh&&o.material?.color){o.material=o.material.clone();o.material.color.multiplyScalar(.46);leather(o.material)}})
+   if(!protectedKit)g.traverse(o=>{if(o.isMesh&&o.material?.color){o.material=o.material.clone();o.material.color.multiplyScalar(.46);leather(o.material)}})
 
    const bones=Object.fromEntries(human.body.skeleton.bones.map(b=>[b.name,b]))
    // Keep the original hand skin, finger transforms, pocket and shoe contact geometry.
-   for(const mesh of [human.body,human.arms].filter(Boolean)){
+   if(!protectedKit)for(const mesh of [human.body,human.arms].filter(Boolean)){
      const g=mesh.geometry,s=g.attributes.skinIndex,w=g.attributes.skinWeight
      const idx=g.index.array,out=[]
      function keep(i){
@@ -238,23 +238,32 @@ return {bones}}
    }
    wear('Hips','Hips',-.014);wear('Lumbar','Spine',-.03,1.25)
    wear('Thorax','Spine2',-.045,1.04);wear('Cervical','Neck',-.015)
-   wear('Head','Head',.065)
+   if(!protectedKit)wear('Head','Head',.065)
    for(const side of ['Right','Left']){
      const limb=(a,b,size)=>wear(side+a,side+a,0,size,side+b)
+     if(!protectedKit){
      const shoe=wear(side+'Foot',side+'Foot',0)
      const toe=new T.Group();toe.position.set(0,-.043,.104);shoe.add(toe)
      for(const m of donor.bones[side+'Toe'].children)if(m.isMesh)toe.add(m.clone())
-     limb('UpLeg','Leg',.438);limb('Leg','Foot',.438)
+     }
+     limb('UpLeg','Leg',.438);if(!protectedKit)limb('Leg','Foot',.438)
      limb('Arm','ForeArm',.319)
      const fore=limb('ForeArm','Hand',.282)
      const roll=new T.Group();roll.position.y=.11;fore.add(roll)
      for(const m of donor.bones[side+'Pronator'].children)if(m.isMesh)roll.add(m.clone())
-     wear(side+'Scapula',side+'Shoulder',-.018)
-     wear(side+'Clavicle',side+'Arm',0)
+
+
    }
  }
  const mitt=new Function('T','h',"  const g=h.visualGlove;\n  for(const node of [...g.children])if(node!==h.visiblePocket)g.remove(node);\n  const hide=new T.MeshStandardMaterial({color:0x18191b,roughness:.34,side:T.DoubleSide});\n  const rim=new T.MeshStandardMaterial({color:0x09090b,roughness:.30});\n  const lace=new T.MeshStandardMaterial({color:0x64584b,roughness:.54});\n  function add(geo,mat){const m=new T.Mesh(geo,mat);g.add(m);m.castShadow=true;m.receiveShadow=true;return m}\n  function pipe(points,r,mat,closed=false){\n   return add(new T.TubeGeometry(new T.CatmullRomCurve3(points,closed),closed?64:12,r,8,closed),mat)\n  }\n  const pt=(a,r,z)=>{\n   const thumb=Math.max(0,Math.cos(a+.16))**4,heel=Math.max(0,-Math.sin(a))**5;\n   const size=r*(1+.105*thumb-.24*heel-.11*Math.max(0,Math.cos(a-.96))**12);\n   // Curl the outer leather toward the incoming ball; preserve the central seat.\n   // Same rest surface for skin, laces, swept seat triangles and rim capsules.\n   const x=.116*size*Math.cos(a),y=-.125*size*Math.sin(a),d=Math.hypot(x,y);\n   const u=Math.max(0,d-.060),arc=.077,bend=Math.min(1.12,u/arc),tail=u-arc*bend;\n   const fold=1-.83*heel;\n   const k=1-fold*(u-arc*Math.sin(bend)-tail*Math.cos(bend))/Math.max(d,1e-8);\n   return new T.Vector3(x*k,y*k,z+.015*heel*r-fold*.45*(arc*(1-Math.cos(bend))+tail*Math.sin(bend)))\n  };\n  const ring=(r,z)=>Array.from({length:48},(_,i)=>pt(i*Math.PI/24,r,z));\n  // Local origin is the actual pocket. -Z opens toward the incoming ball.\n  const vertices=[],idx=[];\n  for(let i=0;i<=12;i++)for(let j=0;j<48;j++){\n   const u=i/12;vertices.push(...pt(j*Math.PI/24,u,.037-.057*u*u).toArray());\n   if(i){const k=i*48+j,l=i*48+(j+1)%48;idx.push(k-48,k,l,l,l-48,k-48)}\n  }\n  const bowl=new T.BufferGeometry();bowl.setAttribute('position',new T.Float32BufferAttribute(vertices,3));bowl.setIndex(idx);bowl.computeVertexNormals();add(bowl,hide);\n  g.userData.seat6=Array.from({length:idx.length/3},(_,i)=>new T.Triangle(...idx.slice(3*i,3*i+3).map(j=>new T.Vector3().fromArray(vertices,3*j))));\n  g.userData.rim6=new T.CatmullRomCurve3(ring(1,-.016),true).getPoints(64);\n\n  pipe(ring(1,-.016),.026,hide,true);pipe(ring(1.19,-.014),.006,rim,true);\n  pipe(ring(.84,.006),.004,rim,true);pipe(ring(1,.015),.004,lace,true);\n  for(let i=0;i<32;i++){const a=i*Math.PI/16;pipe([pt(a,.89,.011),pt(a+.04,1.06,.021),pt(a+.09,1.19,.006)],.0027,lace)}\n  for(let i=0;i<6;i++){let a=.65+i*.14;pipe([pt(a,.55,.024),pt(a,.79,.028),pt(a,1,.022)],.007,rim)}\n  for(let i=0;i<3;i++){let u=.62+.1*i;pipe([.62,.88,1.14,1.42].map(a=>pt(a,u,.034)),.0026,lace)}\n  // Padded palm heel, thumb bolster, finger channels and cuff. The ball seat stays unobstructed.\n  const saddle=new T.MeshStandardMaterial({color:0x202022,roughness:.31});\n  const thread=new T.MeshStandardMaterial({color:0x080707,roughness:.87});\n  for(const [start,end,width,mat] of [[-.96,.53,.031,saddle],[1.46,3.98,.028,hide],[3.97,5.26,.024,rim]]){\n    const arc=(radius,z)=>Array.from({length:16},(_,i)=>pt(start+(end-start)*i/15,radius,z));\n    pipe(arc(.78,.027),width,mat);pipe(arc(.78,.027+width),.0024,rim);\n    pipe(arc(.62,.029),.0027,lace)\n  }\n\n  // Contoured dorsal leather panel, shaped at the wrist and finger roots.\n  // Deterministic fine leather grain, independent of the pitch RNG.\n  let grainSeed=781;\n  const pixels=new Uint8Array(256*256*4);\n  for(let i=0;i<pixels.length;i+=4){\n   grainSeed=(Math.imul(1664525,grainSeed)+1013904223)>>>0;\n   pixels[i]=pixels[i+1]=pixels[i+2]=grainSeed>>>24;pixels[i+3]=255\n  }\n  const grain=new T.DataTexture(pixels,256,256);\n  grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.magFilter=T.LinearFilter;\n  grain.minFilter=T.LinearMipmapLinearFilter;grain.generateMipmaps=true;grain.needsUpdate=true;\n  const profile=(t,u)=>{\n   const w=.054+.045*Math.sin(Math.PI*(.04+.92*t))**.84;\n   const x=w*u-.010*Math.sin(Math.PI*t),y=.117-.198*t+.015*u*u*t;\n   const z=.107-.051*t+.012*Math.sin(Math.PI*t)-.049*u*u-.004*u+\n    .0015*Math.cos(12*u+1.5*t)*Math.sin(t*Math.PI);\n   return new T.Vector3(x,y,z)\n  };\n  const panel7=(fn,mat,A=18,B=22)=>{\n   const a=[],ind=[],uv=[];\n   for(let i=0;i<=A;i++)for(let j=0;j<=B;j++){\n    a.push(...fn(i/A,2*j/B-1).toArray());uv.push(i/A,j/B);\n    const k=i*(B+1)+j;if(i*j)ind.push(k-B-2,k-1,k,k,k-B-1,k-B-2)\n   }\n   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(a,3));geo.setIndex(ind);geo.computeVertexNormals();\n   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));const m=mat.clone();m.side=T.DoubleSide;m.bumpMap=grain;m.bumpScale=.000135;add(geo,m)\n  };\n  panel7(profile,saddle);\n  const seams=[];\n  for(const u of [-.49,.47])for(let j=0;j<26;j++){\n   for(let a of [0,.58]){const v=profile(.255+.687*(j+a)/26,u);v.z+=.001;seams.push(...v.toArray())}\n  }\n  g.add(new T.LineSegments(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(seams,3)),new T.LineBasicMaterial({color:0x958573})));\n  const strip=(a,b,fn,n=15)=>Array.from({length:n},(_,i)=>fn(a+(b-a)*i/(n-1)));\n  function sew(list,width,mat){pipe(list,width,mat)}\n  for(const u of [-.97,.97,-.53,.42]){\n   sew(strip(.08,.99,t=>profile(t,u)),.0014,thread);\n   sew(strip(.09,.98,t=>profile(t,u+.025)),.00065,lace)\n  }\n  for(const t of [.24,.97])sew(strip(-1,1,u=>profile(t,u)),.0026,hide);\n  // Wide wrist strap, piped rolled edges, buckle and rivet.\n  const strap=(t,u)=>profile(.015+.195*t,u).add(new T.Vector3(0,0,.006));\n  panel7(strap,hide,6);\n  for(const t of [0,1])sew(strip(-1,1,u=>strap(t,u)),.0024,rim);\n  const pin=add(new T.SphereGeometry(.0055,12,8),lace);pin.position.copy(strap(.52,.49));\n  const gusset=add(new T.SphereGeometry(1,28,16),rim);gusset.position.set(0,.084,.066);gusset.scale.set(.048,.049,.039);\n  const cuff=add(new T.SphereGeometry(1,28,16),hide);cuff.position.set(0,.069,.052);cuff.scale.set(.064,.060,.039);\n  // Two bridge straps and knotted cross lacing across the thumb gap.\n  const web=(t,u)=>new T.Vector3(.069*u,-.073-.044*t+.009*u*u,.053-.041*t-.029*u*u);\n  for(let i=0;i<2;i++){\n   const band=(t,u)=>web(.06+.54*i+.32*t,u);\n   panel7(band,hide,5);\n   for(let t of [0,1])sew(strip(-1,1,u=>band(t,u)),.0017,rim);\n  }\n  for(const u of [-.85,-.49,.40,.75]){\n   const line=strip(-.08,1.07,t=>web(t,u+.12*t).add(new T.Vector3(0,0,.004*Math.cos(t*12)+.005)));\n   sew(line,.0038,lace)\n  }\n  for(let side of [-1,1]){\n   const p=web(.2,.83*side);p.z+=.008;\n   sew(strip(0,6.26,a=>p.clone().add(new T.Vector3(.007*Math.cos(a),.007*Math.sin(a),.005*Math.sin(a*2)))),.0037,lace);\n   for(let n of [-1,1])sew([p,p.clone().add(new T.Vector3(side*.011,-.009,.01)),p.clone().add(new T.Vector3(side*(.021+n*.006),-.017+n*.011,.008))],.0029,lace)\n  }\n  const tip=new T.Object3D();tip.name='tip5';tip.position.copy(pt(Math.PI/2,1,-.016));tip.position.y-=.026;g.add(tip)\n  // Roll thumb and finger wings toward each other. Leave cuff and pocket centre anchored.\n  const bend7=p=>{\n   const x=p.x,y=p.y,z=p.z;\n   const heel=1-T.MathUtils.smoothstep(y,.071,.143);\n   const d=Math.hypot(x,y*.49),a=Math.max(0,d-.030),angle=Math.min(1.49,a/.043);\n   const tail=Math.max(0,a-angle*.043);\n   const r=.030+.043*Math.sin(angle)+tail*Math.cos(angle);\n   const tuck=d>.030?heel*(1-r/d):0;\n   return new T.Vector3(x*(1-tuck),y*(1-.43*tuck),z-heel*(.044*(1-Math.cos(angle))+tail*Math.sin(angle)));\n  };\n  const skins=[],vertices7=[];\n  for(const o of g.children){\n   if(!o.geometry||o.geometry.type==='SphereGeometry'||o.position.lengthSq()!==0)continue;\n   const geom=o.geometry,src=geom.attributes.position,shape=src.clone(),v=new T.Vector3();\n   for(let k=0;k<src.count;k++){const b=bend7(v.fromBufferAttribute(src,k));shape.setXYZ(k,b.x,b.y,b.z)}\n   geom.morphAttributes.position=[shape];\n   if(o.isMesh){\n    const tmp=new T.BufferGeometry();tmp.setIndex(geom.index);tmp.setAttribute('position',shape);tmp.computeVertexNormals();\n    geom.morphAttributes.normal=[tmp.attributes.normal]\n   }\n   o.updateMorphTargets();skins.push(o)\n  }\n  const save=p=>vertices7.push([p,p.clone(),bend7(p)]);\n  for(const t of g.userData.seat6){save(t.a);save(t.b);save(t.c)}\n  g.userData.rim6.forEach(save);save(tip.position);\n  let fold7=-1;\n  g.userData.fold7=(goal,h)=>{\n   const next=fold7<0?goal:fold7+T.MathUtils.clamp(goal-fold7,-13*h,8*h);\n   if(next===fold7)return;\n   fold7=next;\n   for(const o of skins)o.morphTargetInfluences[0]=fold7;\n   for(const [p,a,b] of vertices7)p.lerpVectors(a,b,fold7);\n   g.userData.curl7=fold7\n  };\n"+'g.userData.fold7(.18,0);')
  function receiver(h,waiting){
+   // Replace only segmented clothing. Keep chest protector, kneecaps, guards and hand skin.
+   const skeleton=h.body.skeleton
+   for(const b of skeleton.bones){
+     if(!/^(Hips|Spine1|(Left|Right)(UpLeg|Arm|ForeArm))$/.test(b.name))continue
+     for(const m of [...b.children])if(m.isMesh&&/^(Cylinder|Sphere)Geometry$/.test(m.geometry.type))b.remove(m)
+   }
+   dress(h,!waiting,true)
    const head=h.body.skeleton.getBoneByName('Head')
    for(const m of [...head.children])if(m.isMesh)head.remove(m)
    const face=new T.Group()

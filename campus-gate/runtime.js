@@ -1,3 +1,4 @@
+import {tailor} from './uniform.js'
 import {outdoor,floorAt,surfaces} from './surface.mjs'
 import {studio,finish} from './studio.js'
 import {sites as fields} from './world.js'
@@ -21,13 +22,14 @@ async function read(kind,signal){
  const html=compact(new TextDecoder().decode(data));return kind==="catch"?flatDriver(html):html
 }
 function adapt(code,pen,boxes,indoor,layers,origin){
+ if(pen)code=tailor(code)
+ if(pen)code=code.replace('const arms=humanBodies.player.arms;', 'bridge.receiver(humanBodies.player,false);const arms=humanBodies.player.arms;')
  if(indoor)return handed(code,pen)
  code=outdoor(code,boxes,layers,origin)
    .replace('const player=makeRig(', 'bridge.backdrop(scene6,T,camera,renderer,sun);const player=makeRig(')
  if(pen)code=code.replace('group.add(mat);','group.add(mat);mat.userData.keep=true;')
    .replace(' apply27();\n}', ' apply27();for(const m of group.children)if(!m.userData.keep&&m!==mat&&Math.abs(m.position.y-.256)>.001)m.visible=false;\n}')
  if(!code.includes('const campus=')||!code.includes('bridge.backdrop'))throw Error('지원하지 않는 장면 구조')
- if(pen)code=code.replace('const arms=humanBodies.player.arms;', 'bridge.receiver(humanBodies.player,false);const arms=humanBodies.player.arms;')
  if(!pen)code=code.replace("if(h===humanBodies.partner){\n const head=sk.getBoneByName('Head')","if(h===humanBodies.partner && !bridge.dress){\n const head=sk.getBoneByName('Head')").replace('const arms=humanBodies.player.arms;', 'bridge.dress(humanBodies.player,true);bridge.dress(humanBodies.partner);const arms=humanBodies.player.arms;')
  return handed(code,pen)
 }
