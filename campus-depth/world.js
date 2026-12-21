@@ -73,8 +73,14 @@ export function build(scene, asset = ()=>null){
  for(let i=-74;i<=61;i+=7){
    wall(0x755743,44,1.7,i,.36,3.4,.36)
    put(crown,i%3?0x558343:0x7ca246,44,4,i,2.8,2.4,2.8)
-   put(crown,0xf5cbd2,-38+i,5,60,4,4,4)
-   box(0x795134,-38+i,2,60,.45,4,.45)
+   // The spring trees are scenery beyond the south perimeter. Keep
+   // both trunks and foliage outside every reachable recovery path.
+   const x=i-38,z=72+1.5*Math.sin(i),y=5.7+.48*Math.cos(i)
+   box(0x795134,x,y*.5,z,.36,y,.36)
+   for(let j=0;j<5;j++){
+     const angle=i+j*2.4,r=j===0?0:1.7
+     put(crown,0xf5cbd2,x+Math.cos(angle)*r,y+(j===0?1:.36*Math.sin(angle)),z+r*Math.sin(angle),2.35,1.7,2.3)
+   }
  }
  wall(white,57,8,17,11,16,66)
  for(let f=0;f<4;f++){

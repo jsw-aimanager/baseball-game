@@ -5,6 +5,23 @@ import {sweep,surfaces,outdoor} from './surface.mjs'
 const R=.0366
 const net=[0,1,0,.005,.02,.02,'net']
 const corner=[0,1,0,.02,.02,.02,'pad']
+// Pin the two old failure modes against the unchanged Field source.
+const old=fs.readFileSync(new URL('../campus-field/runtime.js',import.meta.url),'utf8')
+const prior=new Function(old.slice(old.indexOf('function contacts('),old.indexOf('function adapt('))+';return contacts')()
+assert.equal(prior([[...net.slice(0,6),true]],[-.042,1,0],[.045,1,0],R).length,1)
+assert.equal(prior([[...corner.slice(0,6),false]],[-.07,1.09,0],[0,1.05,0],R)[1][0],0)
+// Straight path, 43.5 m/s. Subdivision should preserve time of contact.
+for(const width of [.003,.005,.03]){
+ for(const parts of [1,2,4,8]){
+  const point=i=>[-.075+.087*i/parts,1,0]
+  let first
+  for(let i=0;i<parts;i++){
+   const hit=sweep(point(i),point(i+1),[0,1,0,width,.02,.02,'net'],R)
+   if(hit){first=(i+hit.t)/parts;break}
+  }
+  assert.ok(Math.abs(first-(.075-width-R)/.087)<1e-8)
+ }
+}
 assert.equal(sweep([-.042,1,0],[.045,1,0],net,R).axis,0)
 assert.equal(sweep([-.07,1.09,0],[0,1.05,0],corner,R).axis,1)
 assert.equal(sweep([-.07,1.05,.05],[.07,1.05,.05],corner,R),undefined)
@@ -23,7 +40,10 @@ for(const [path,digest] of [[process.argv[2],'17241af5ef2da9c4fda0290979dec7f92c
  const native=lab(code)
  for(const id of ['turf','clay','concrete','track']){
   const candidate=outdoor(code,[net],[[0,0,100,100,id,0]],[0,0,1])
-  const live=lab(candidate),predict=new Function('P','C','return ('+new Function(candidate.slice(candidate.indexOf('function labKernel(')).split('const Lab=window.CatchLab')[0]+';return labKernel')().toString()+')(P,C)')(w.BallPhysics,w.SphereContact)
+  const live=lab(candidate)
+  const definition=candidate.slice(candidate.indexOf('function labKernel(')).split('const Lab=window.CatchLab')[0]
+  const serialized=new Function(definition+';return labKernel')().toString()
+  const predict=new Function('P','C','return ('+serialized+')(P,C)')(w.BallPhysics,w.SphereContact)
   let drop=init([1,1+R,0],[0,0,0]),mirror=structuredClone(drop),peak=0,impacts=0
   for(let j=0;j<550;j++){
    drop=live.step(drop,air);mirror=predict.step(mirror,air)
