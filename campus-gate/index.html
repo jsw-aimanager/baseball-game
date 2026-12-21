@@ -20,7 +20,8 @@ body:has(#welcome:not([hidden])) footer{display:none}
 button[aria-pressed=true]{background:#c2ef72;color:#102338;border-color:#c2ef72}
 #storage{font-size:12px;color:#ffcc83}
 dialog{background:#12263b;color:white;border:1px solid #48637c;padding:26px;border-radius:16px;max-width:min(420px,78vw)}dialog::backdrop{background:#05111f96}dialog h2{margin:8px 0}progress{width:100%;accent-color:#c2ef72}dialog p{color:#dce8ef}#again{background:#c2ef72;color:#102338}</style>
-<section><small>APR  /  15:00　 ·　 CAMPUS  /  H29 ROOM</small><strong id="zone">통합 캠퍼스</strong><div id="score"></div><div id="profile" hidden>내 선수 <button id="rh">우투</button><button id="lh">좌투</button></div><div id="storage"></div></section>
+<section><small>APR  /  15:00　 ·　 CAMPUS  /  H29 ROOM</small><strong id="zone">통합 캠퍼스</strong><div id="score"></div><div id="profile" hidden>내 선수 <button id="rh">우투</button><button id="lh">좌투</button>
+<select aria-label="렌더 해상도 상한" id="pixels" style="color:white;background:#1e3b57;border:1px solid #ffffff60;padding:4px;border-radius:6px"><option value="1">절전 1×</option><option value="1.5" selected>기본 1.5×</option><option value="2">고밀도 2×</option></select></div><div id="storage"></div></section>
 <div id="dot"></div><div id="welcome">운동장 준비 중…</div>
 <footer><div id="hint"></div><div id="keys">WASD 이동　X 미세 이동　마우스·방향키 시점　F 훈련 / 종료　Esc 일시정지</div></footer>
 <script type="module">

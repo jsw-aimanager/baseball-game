@@ -27,25 +27,42 @@ export async function players(T,scene,sites,layers){
    }
    return group
  })
+ // Sole extents from the two static stance meshes, in metres.
+ const shade=document.createElement('canvas');shade.width=shade.height=64
+ const ink=shade.getContext('2d'),fall=ink.createRadialGradient(32,32,0,32,32,32)
+ fall.addColorStop(0,'rgba(0,0,0,.68)');fall.addColorStop(.5,'rgba(0,0,0,.38)');fall.addColorStop(1,'transparent')
+ ink.fillStyle=fall;ink.fillRect(0,0,64,64)
+ const sole=new T.Mesh(new T.PlaneGeometry(.30,.49),new T.MeshBasicMaterial({map:new T.CanvasTexture(shade),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}))
+ sole.rotation.x=-Math.PI/2
  const npcs=sites.map(s=>{
    const g=groups[+(s.kind==='pitch')].clone()
    g.position.set(s.x,0,s.z-s.len-.19)
+   g.position.y=floorAt(layers,g.position.x,g.position.z)[5]
+   for(const sign of [-1,1]){
+     const foot=sole.clone()
+     foot.position.set(sign*(s.kind==='pitch'?.271:.12),.002,.073)
+     g.add(foot)
+   }
    scene.add(g);return g
  })
  const body=groups[2],socket=new T.Object3D()
  socket.position.set(grip[0],grip[1]-.031,grip[2]-33)
  body.add(socket);scene.add(body)
- let ctx,clip,volume=.6**1.42,px,pz,walk=0
+ let ctx,clip,pending,volume=.6**1.42,px,pz,walk=0
  const step=async()=>{
    if(!ctx||ctx.state!=='running')return
    if(!clip){
      const audio=ctx
+     if(pending===audio)return
+     pending=audio
+     try{
      const response=await fetch(new URL('step.pcm',import.meta.url))
      if(audio!==ctx||!response.ok)return
      const samples=new Int16Array(await response.arrayBuffer())
      if(audio!==ctx)return
      clip=audio.createBuffer(1,samples.length,48000)
      clip.getChannelData(0).set(Float32Array.from(samples,v=>v/32768))
+     }finally{if(pending===audio)pending=null}
    }
    const m=surfaces[floorAt(layers,px,pz)[4]],sound=ctx.createBufferSource(),gain=ctx.createGain()
    sound.buffer=clip;sound.playbackRate.value=m.step;gain.gain.value=volume*.4

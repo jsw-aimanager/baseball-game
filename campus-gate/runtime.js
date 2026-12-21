@@ -22,6 +22,7 @@ async function read(kind,signal){
  const html=compact(new TextDecoder().decode(data));return kind==="catch"?flatDriver(html):html
 }
 function adapt(code,pen,boxes,indoor,layers,origin){
+ code=code.replace('Math.min(1.5,devicePixelRatio)','Math.min(bridge.pixelCap,devicePixelRatio)')
  if(pen)code=tailor(code)
  if(pen)code=code.replace('const arms=humanBodies.player.arms;', 'bridge.receiver(humanBodies.player,false);const arms=humanBodies.player.arms;')
  if(indoor)return handed(code,pen)
@@ -97,7 +98,7 @@ export async function load(site,solids,left,layers,signal,progress,detach){
  host.hidden=true;document.body.append(host)
  const env=environment(host,root,body,head)
  const life=lifetime(env.scope)
- const bridge={left,gpu:life.gpu,watch:life.watch,receiver:art.receiver,dress:art.dress,
+ const bridge={left,pixelCap:Number(document.getElementById("pixels").value),gpu:life.gpu,watch:life.watch,receiver:art.receiver,dress:art.dress,
    // Sweep from the start of each recorded motion, never through the other player.
    walk(f,m){
      const other=this.other?.()

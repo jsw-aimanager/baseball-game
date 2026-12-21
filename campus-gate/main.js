@@ -24,9 +24,10 @@ renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
 const {p,step,pickup,distance}=game(sites,world.solids)
 function resize(){
  if(!renderer)return
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight)
+ renderer.setPixelRatio(Math.min(devicePixelRatio,Number(el("pixels").value)));renderer.setSize(innerWidth,innerHeight)
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
+el('pixels').onchange=()=>{resize();render()}
 resize();addEventListener('resize',resize)
 function oval(parent,color,x,y,z,a,b,c){
  const mesh=new T.Mesh(new T.SphereGeometry(1,16,12),new T.MeshStandardMaterial({color}))
@@ -54,6 +55,8 @@ function showProfile(){
 }
 const baseball=oval(scene,0xfffaed,0,0,0,.0366,.0366,.0366)
 
+import {seam} from './seam.js'
+seam(T,baseball)
 let active=false,drag=false,acc=0,last=0,sensitivity=.002
 let lockX,lockY
 const keys=new Set()
