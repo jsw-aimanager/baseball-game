@@ -56,7 +56,7 @@ export function handed(code,pen){
     const approach=taking?smooth(elapsed/.146):1;
     const retract=taking?action.transferred?smooth((sim-ball.caughtAt)/110):0:1;
     const finish=taking?0:smooth((phase-.16)/.18);
-    const point=world(...ex.start.toArray()).lerp(world(-.064-.28*retract,.92-height-.12*retract,-.47-.06*retract),approach);
+    const point=world(...ex.start.toArray()).lerp(world(-.064-.28*retract,1.15-height-.26*retract,-.548-.04*retract),approach);
     const facing=new T.Vector3(.86,-.16,.63).normalize().applyQuaternion(root.quaternion);
     const start=ex.face.clone().applyQuaternion(root.quaternion);
     const normal=start.clone().applyQuaternion(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(start,facing),approach));
@@ -85,7 +85,7 @@ export function handed(code,pen){
     if(taking){
      a.rig.passing=true;
      // Reach the open side first, then approach the pocket along its normal.
-     const guide=new T.Vector3(-.0026,.0062,-.0099);
+     const guide=new T.Vector3(-.0026,.0042,-.0128);
      const matrix=humanBodies.player.visualGlove.matrixWorld;
      guide.applyMatrix4(matrix).sub(new T.Vector3().setFromMatrixPosition(matrix));
      const clear=.32*retract+.139*(1-smooth((elapsed-.114)/.083));
@@ -106,7 +106,7 @@ export function handed(code,pen){
    // fingers close, then retain the original final grip and release timing.
    swap('const keep=ball.heldOffset?1-smooth((sim-ball.caughtAt)/250):0;',`
     const exchange=ball.owner==='player'&&ball.attachment==='bare'&&actors.player.action?.exchange;
-    const slack=exchange?1-.64*smooth((sim-ball.caughtAt)/26):1;
+    const slack=exchange?1-.84*smooth((sim-ball.caughtAt)/26):1;
     const keep=ball.heldOffset?slack*(1-smooth((sim-ball.caughtAt)/250)):0;`)
 
    // Make room on the glove side of the gather. Solve the elbow and wrist
