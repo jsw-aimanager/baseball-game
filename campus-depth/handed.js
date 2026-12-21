@@ -117,6 +117,12 @@ export function handed(code,pen){
     if(get)clearance.y-=.025*pulse(age,.055,.154,.17,.211);
     const target28=()=>gloveGoal.clone().add(clearance.clone().sub(glove.position).applyQuaternion(q));
 `)
+   // Allow the receiving elbow to travel back down from the wind-up.
+   // Both the iterative wrist constraint and the final arm use the same
+   // pole hemisphere and the native angular speed limit.
+   swap('b.name!=="RightArm"&&b.pole&&pole.dot(b.pole)<0','b.name!=="RightArm"&&!b.receiving&&b.pole&&pole.dot(b.pole)<0')
+   swap('const pole28=()=>', 'arm.receiving=!!read&&!get&&!pitch; const pole28=()=>')
+   swap('solve(shoulder,{pole:arm.pole},target28()', 'solve(shoulder,{pole:arm.pole,receiving:arm.receiving},target28()')
    // Keep the wrist constraint active through follow-through and ready pose.
    swap('const poseWeight28=pitch?1-S(.82,.99):get?1:closed28;', 'const poseWeight28=1;')
    swap('for(let pass=0;pass<5;pass++){','for(let pass=0;pass<9;pass++){')
