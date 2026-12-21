@@ -36,6 +36,79 @@ export function handed(code,pen){
  swap('ball.lastThrower=side;',`bridge.release={side,time:sim,position:arr(ball.p),velocity:arr(ball.v),spin:[...ball.w],gap:socket.distanceTo(ball.p)};
  ball.lastThrower=side;`)
  if(pen){
+   // H29 receiving hand only. All targets below use the authored right-handed
+   // rig frame. Reflect the solved player once, as in syncVisibleStep.
+   swap('  humanBodies[side].pose({',`
+  let restoreExchange;
+  if(side==='player'&&!mound16&&action&&!action.editOnly){
+   const taking=action.kind==='extract';
+   const root=a.rig.root;
+   const world=(x,y,z)=>new T.Vector3(x,y,z).applyQuaternion(root.quaternion).add(root.position);
+   const local=v=>v.clone().applyQuaternion(root.quaternion.clone().invert());
+   if(taking&&ball.attachment==='glove'&&!action.exchange){
+    const cf=contactFrame('player');
+    action.exchange={start:local(cf.position.clone().sub(root.position)),face:local(cf.normal),
+      grip:local(wp(humanBodies.player.visibleGrip).sub(root.position))};
+   }
+   const ex=action.exchange;
+   if(ex&&(taking||action.kind==='delivery'&&phase<.34)){
+    const height=(a.low||0)*.18;
+    const approach=taking?smooth(elapsed/.146):1;
+    const retract=taking?action.transferred?smooth((sim-ball.caughtAt)/110):0:1;
+    const finish=taking?0:smooth((phase-.16)/.18);
+    const point=world(...ex.start.toArray()).lerp(world(-.064-.28*retract,.92-height-.12*retract,-.47-.06*retract),approach);
+    const facing=new T.Vector3(.86,-.16,.63).normalize().applyQuaternion(root.quaternion);
+    const start=ex.face.clone().applyQuaternion(root.quaternion);
+    const normal=start.clone().applyQuaternion(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(start,facing),approach));
+    const rest=new T.Vector3(0,0,-1).transformDirection(a.rig.glove.matrixWorld);
+    normal.applyQuaternion(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(normal,rest),finish));
+    a.rig.recv9={point:point.lerp(wp(a.rig.pocket),finish),normal};
+    // In the unreflected solver, -Z is the palm normal and -Y points
+    // down the fingers. Rotate the throwing palm into the open mitt.
+    const weight=taking?smooth(elapsed/.132):1-smooth(elapsed/.102);
+    if(weight>0){
+     const hand=a.rig.bones.Rhand,q=hand.quaternion.clone();
+     const z=new T.Vector3(-.86,-.16,.63).normalize();
+     const y=new T.Vector3(-.26,.85,.47);
+     const x=y.clone().cross(z).normalize();
+     y.crossVectors(z,x);
+     // Oppose the glove with the fingers outside the leather rim.
+     const back=z.clone().negate();
+     const heel=new T.Vector3(Math.sin(1.28),-Math.cos(1.28),0);
+     const span=heel.clone().cross(back).normalize();heel.crossVectors(back,span);
+     const plane=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(span,heel,back));
+     const bevel=plane.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.691,.368,.104,'ZYX'))).multiply(plane.invert());
+     const target=hand.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(root.quaternion).multiply(bevel).multiply(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z)));
+     hand.quaternion.slerp(target,weight);hand.updateMatrixWorld(true);
+     restoreExchange=()=>{hand.quaternion.copy(q);hand.updateMatrixWorld(true)};
+    }
+    if(taking){
+     a.rig.passing=true;
+     // Reach the open side first, then approach the pocket along its normal.
+     const guide=new T.Vector3(-.0026,.0062,-.0099);
+     const matrix=humanBodies.player.visualGlove.matrixWorld;
+     guide.applyMatrix4(matrix).sub(new T.Vector3().setFromMatrixPosition(matrix));
+     const clear=.32*retract+.139*(1-smooth((elapsed-.114)/.083));
+     rightGoal=world(...ex.grip.toArray()).lerp(point.clone().add(guide).addScaledVector(facing,clear),smooth(elapsed/.134));
+    }else if(elapsed<.096&&rightGoal&&a.rig.lastGrip5){
+     ex.depart??=local(a.rig.lastGrip5.clone().sub(root.position));
+     rightGoal=world(...ex.depart.toArray()).lerp(rightGoal,smooth(elapsed/.096));
+    }
+   }
+  }
+  humanBodies[side].pose({`)
+   swap("fold7(ball.owner==='player'&&ball.attachment==='glove'?1:", "fold7(actors.player.action?.exchange&&actors.player.action.kind==='extract'?.08:ball.owner==='player'&&ball.attachment==='glove'?1:")
+   swap("cuff.position.set(0,.069,.052)", "cuff.position.set(0,.074,.058)")
+
+   swap("headPitch:side==='player'?-cameraLook:0\n  });", "headPitch:side==='player'?-cameraLook:0\n  });restoreExchange?.();")
+
+   // Preserve a continuous centre at transfer. Take up slack while the
+   // fingers close, then retain the original final grip and release timing.
+   swap('const keep=ball.heldOffset?1-smooth((sim-ball.caughtAt)/250):0;',`
+    const exchange=ball.owner==='player'&&ball.attachment==='bare'&&actors.player.action?.exchange;
+    const slack=exchange?1-.64*smooth((sim-ball.caughtAt)/26):1;
+    const keep=ball.heldOffset?slack*(1-smooth((sim-ball.caughtAt)/250)):0;`)
+
    // Make room on the glove side of the gather. Solve the elbow and wrist
    // against the displaced glove instead of shifting a solved wrist.
    swap('const target28=()=>gloveGoal.clone().sub(glove.position.clone().applyQuaternion(q));',`

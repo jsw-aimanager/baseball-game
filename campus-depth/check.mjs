@@ -38,6 +38,29 @@ for(const [path,digest] of [[process.argv[2],'17241af5ef2da9c4fda0290979dec7f92c
  const code=html.slice(html.indexOf('<script type="module">'))
  const lab=s=>new Function('P','C',s.slice(s.indexOf('function labKernel(')).split('const Lab=window.CatchLab')[0]+';return labKernel(P,C)')(w.BallPhysics,w.SphereContact)
  const native=lab(code)
+ // Same elevation on both sides. First contact can precede the seam.
+ for(const direction of [-1,1])for(const ms of [.5,1.5]){
+  const layers=[[-5,0,5,10,'clay',0],[5,0,5,10,'turf',0]]
+  const expected=direction*(ms-1)<0?'clay':'turf'
+  const candidate=outdoor(code,[],layers,[0,0,1])
+  const definition=candidate.slice(candidate.indexOf('function labKernel(')).split('const Lab=window.CatchLab')[0]
+  const cloned=new Function(definition+';return labKernel')().toString()
+  const prediction=new Function('P','C','return ('+cloned+')(P,C)')(w.BallPhysics,w.SphereContact)
+  const fixture=()=>init([-.0435*direction,R+.01*ms,0],[43.5*direction,-10,0])
+  const still={...air,airOff:true}
+  const before=lab(candidate).step(fixture(),still)
+  const control=lab(outdoor(code,[],[[0,0,10,10,expected,0]],[0,0,1])).step(fixture(),still)
+  const ev=before.events[0]
+  console.log('boundary',direction,ms,ev.at,ev.surface,ev.outgoing[1],expected)
+  assert.equal(ev.surface,expected)
+  assert.deepEqual(before,prediction.step(fixture(),still))
+  assert.deepEqual(ev.outgoing,control.events[0].outgoing)
+  const audio=candidate.match(/const m=Lab\.surfaces\[ev\.surface\].*?m\.rate\)/)[0]
+  const calls=[]
+  new Function('Lab','ev','playFoley',audio)(lab(candidate),ev,(...a)=>calls.push(a))
+  assert.equal(calls.length,1)
+  assert.equal(calls[0][2],surfaces[expected].rate)
+ }
  for(const id of ['turf','clay','concrete','track']){
   const candidate=outdoor(code,[net],[[0,0,100,100,id,0]],[0,0,1])
   const live=lab(candidate)

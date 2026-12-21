@@ -80,7 +80,9 @@ export function outdoor(code,boxes,layers,origin){
      let lo=0,hi=left
      if(x.p[1]<=level&&x.v[1]<=0)hi=0
      else for(let j=0;j<20;j++){const mid=(lo+hi)/2;if(fly(mid).p[1]>level)lo=mid;else hi=mid}
-     first=hi;touch.push([1,1,level,'ground',ground[4],[0,1,0]])
+     const atImpact=floor(fly(hi).p)
+     const material=atImpact[5]===ground[5]?atImpact[4]:ground[4]
+     first=hi;touch.push([1,1,level,'ground',material,[0,1,0]])
    }
    for(const box of campus.boxes){
      if(Math.abs(x.p[0]-box[0])>box[3]+C.R+Math.abs(y.p[0]-x.p[0])||Math.abs(x.p[2]-box[2])>box[5]+C.R+Math.abs(y.p[2]-x.p[2]))continue
