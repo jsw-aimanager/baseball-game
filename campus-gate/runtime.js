@@ -1,3 +1,4 @@
+import {mittArt,skin} from './art.js'
 import {roomDetail} from "./room.js"
 import {fitBack} from './kit.js'
 import {tailor} from './uniform.js'
@@ -28,6 +29,7 @@ function adapt(code,pen,boxes,indoor,layers,origin){
  if(pen)code=fitBack(tailor(code))
  if(pen)code=code.replace('const arms=humanBodies.player.arms;', 'bridge.receiver(humanBodies.player,false);const arms=humanBodies.player.arms;')
  if(indoor){
+   code=code.replace('  g.userData.fold7(.91,0);','  g.userData.fold7(.91,0);bridge.mittArt(T,g,bend7,bowl,pt);').replace(' switch28(lens);',' switch28(lens);bridge.skin(T,partner);')
    const anchor=' apply27();\n}'
    if(!code.includes(anchor))throw Error('H29 room mismatch')
    return handed(code.replace(anchor,' bridge.room(T,group,turf,faces);'+anchor),pen)
@@ -104,7 +106,7 @@ export async function load(site,solids,left,layers,signal,progress,detach){
  host.hidden=true;document.body.append(host)
  const env=environment(host,root,body,head)
  const life=lifetime(env.scope)
- const bridge={left,room:roomDetail,pixelCap:Number(document.getElementById("pixels").value),gpu:life.gpu,watch:life.watch,receiver:art.receiver,dress:art.dress,
+ const bridge={mittArt,skin,left,room:roomDetail,pixelCap:Number(document.getElementById("pixels").value),gpu:life.gpu,watch:life.watch,receiver:art.receiver,dress:art.dress,
    // Sweep from the start of each recorded motion, never through the other player.
    walk(f,m){
      const other=this.other?.()
