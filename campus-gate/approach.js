@@ -19,6 +19,12 @@ export function approach(kind){
   if(hash!==digest)throw Error('훈련 원본 검증 실패')
   return bytes
  })()
+ // Parse only one nearby source. No scene, worker or audio instance until F.
+ job.ready.then(async bytes=>{
+   if(slot!==job)return
+   const {prepare}=await import('./runtime.js')
+   if(slot===job)await prepare(kind,bytes)
+ }).catch(()=>{})
  job.ready.catch(()=>{if(slot===job)slot=null})
 }
 export async function take(kind,signal){

@@ -68,7 +68,7 @@ bar.hidden=true;document.body.append(bar)
 const gate=document.createElement('dialog')
 gate.innerHTML='<small></small><h2 aria-live="polite"></h2><progress></progress><p>준비되면 설정을 확인하고 시작을 눌러 주세요.</p><button id="again">다시 시도</button> <button id="exitGate">캠퍼스로 돌아가기</button>'
 document.body.append(gate)
-let ticket,role='catch',origin,warm,lastSetupView=0
+let ticket,role='catch',origin,warm,handoff=false
 function zone(){
  const options=sites.map(s=>{
   const dx=Math.abs(p.x-s.x),along=s.z-p.z
@@ -86,8 +86,9 @@ gate.querySelector('p').style.margin='3px'
 el('exitGate').textContent='취소 · C'
 const cancel=()=>{
  if(!loading)return
- ticket?.abort();ticket=null;loading=false;warm=null;if(document.pointerLockElement)document.exitPointerLock()
- gate.close();restore();reset();render()
+ if(handoff)return
+ ticket?.abort();ticket=null;loading=false;p.ready=false
+ gate.close();restore();resume();inform('훈련 취소 · 자유 이동');render()
 }
 gate.oncancel=e=>{e.preventDefault();cancel()}
 el('exitGate').onclick=cancel
@@ -101,12 +102,26 @@ async function enter(){
  origin={x:p.x,z:p.z,yaw:p.yaw,tilt:p.tilt}
  warm=site.kind
  const job=ticket=new AbortController(),signal=job.signal
- loading=true;current=site;keys.clear();p.ttl=0
+ const chosen=role,hand=left
+ loading=true;current=site;p.ttl=0
+ function acquire(){
+  signal.throwIfAborted()
+  const point=zone()
+  if(!point.valid||point.s!==site||role!==chosen||left!==hand||!p.held||p.ball?.loose||document.hidden||!active){
+   cancel();signal.throwIfAborted()
+  }
+  handoff=true;active=false;keys.clear();pose.sleep()
+  origin={x:p.x,z:p.z,yaw:p.yaw,tilt:p.tilt}
+  renderer.resetState()
+  renderer.shadowMap.autoUpdate=true
+  renderer.shadowMap.needsUpdate=true
+  return renderer
+ }
  el('welcome').hidden=true
  gate.querySelector('small').textContent=site.name+'  /  '+label()
  el('again').hidden=false
  
- gate.querySelector('p').textContent='시점 이동 가능 · C 취소'
+ gate.querySelector('p').textContent='이동 가능 · 레인을 벗어나거나 C로 취소'
  el('again').hidden=true
  gate.show()
  const slow=setTimeout(()=>{
@@ -116,22 +131,22 @@ async function enter(){
  async function progress(message){
    signal.throwIfAborted()
    gate.querySelector('h2').textContent=message
-   await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
+   if(!p.ready)await new Promise(resolve=>requestAnimationFrame(resolve))
    signal.throwIfAborted()
  }
  try{
    await progress('훈련 준비')
    const {load}=await import('./runtime.js')
    signal.throwIfAborted()
-   const next=await load(site,world.solids.filter(s=>!s.npc),left,world.layers,signal,progress,detach,role)
+   const next=await load(site,world.solids.filter(s=>!s.npc),left,world.layers,signal,progress,acquire,chosen)
    if(ticket!==job){next.close();return}
    session=next;loading=false;ticket=null;gate.close()
-   canvas.remove();el('freeze')?.remove();active=false;keys.clear()
+   handoff=false;active=false;keys.clear()
    p.held=false;bar.hidden=!!site.nativeRoom
    showProfile()
  }catch(e){
    if(ticket!==job)return
-   console.error(e);restore();reset();render();if(document.pointerLockElement)document.exitPointerLock()
+   console.error(e);handoff=false;restore();reset();render();if(document.pointerLockElement)document.exitPointerLock()
    gate.querySelector('h2').textContent='훈련을 준비하지 못했습니다'
    gate.querySelector('p').textContent=e.message
    el('again').hidden=false
@@ -159,7 +174,7 @@ function leave(){
  render()
 }
 addEventListener('keydown',e=>{
- if(loading&&['Escape','KeyC'].includes(e.code)){cancel();return}
+ if(loading&&['Escape','KeyC'].includes(e.code)){cancel();e.stopImmediatePropagation();return}
  if(e.code==='KeyF'&&!session&&!e.repeat){
    e.preventDefault();e.stopImmediatePropagation()
    if(loading){if(!el('again').hidden&&gate.querySelector('h2').textContent.includes('못했습니다'))el('again').click();return}
@@ -177,26 +192,11 @@ function reset(){
 }
 function resume(){active=true;showProfile();el('welcome').hidden=true;last=performance.now()}
 reset()
-function detach(){
- if(!renderer)return
- active=false;pose.sleep()
- origin={x:p.x,z:p.z,yaw:p.yaw,tilt:p.tilt}
- renderer.render(scene,camera)
- const frozen=document.createElement('canvas')
- frozen.width=canvas.width;frozen.height=canvas.height
- frozen.getContext('2d').drawImage(canvas,0,0)
- frozen.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'
- frozen.id='freeze';document.body.append(frozen)
- renderer.dispose();renderer.forceContextLoss()
- canvas.style.opacity='0';renderer=null
- sun.shadow.map?.dispose();sun.shadow.map=null
-}
 function restore(){
- if(renderer)return
- renderer=new T.WebGLRenderer({antialias:true})
- canvas.remove();el('freeze')?.remove();const next=renderer.domElement
- next.oncontextmenu=canvas.oncontextmenu;next.onmousedown=canvas.onmousedown
- canvas=next;document.body.insertBefore(canvas,bar)
+ if(!canvas.parentElement||canvas.parentElement!==document.body)document.body.insertBefore(canvas,bar)
+ canvas.removeAttribute('id');canvas.removeAttribute('style')
+ renderer.resetState()
+ renderer.renderLists.dispose()
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1
@@ -217,7 +217,7 @@ canvas.onmousedown=async e=>{
 }
 document.onpointerlockchange=()=>session||loading?null:document.pointerLockElement?resume():reset()
 document.onpointerlockerror=()=>{if(!session&&!loading)resume()}
-addEventListener('blur',()=>{if(session||loading)return;if(document.pointerLockElement)document.exitPointerLock();reset()})
+addEventListener('blur',()=>{if(session||handoff)return;if(loading)cancel();if(document.pointerLockElement)document.exitPointerLock();reset()})
 addEventListener('mouseup',e=>{
  if(e.button===2)drag=false
 
@@ -235,7 +235,7 @@ addEventListener('keydown',e=>{
  keys.add(e.code)
  switch(e.code){
    case 'Escape':reset();if(document.pointerLockElement)document.exitPointerLock();break
-   case 'KeyR':if(!loading)role=role==='catch'?'pitch':'catch';break
+   case 'KeyR':if(!handoff){if(loading)cancel();role=role==='catch'?'pitch':'catch'};break
    case 'KeyE':case 'KeyQ':pickup();break
    case 'KeyB':if(p.ball?.out){p.ball=null;p.held=true}break
    case 'ShiftLeft':case 'ShiftRight':if(p.site)p.reach=.48;break
@@ -288,9 +288,10 @@ function frame(now){
    if(location.hash==='#qa')bar.dataset.info=JSON.stringify(s)
  }else if(active){
    acc+=Math.min(.12,Math.max(0,(now-last)/1000))
-   while(acc>=dt){if(!loading)step(keys);acc-=dt}
+   while(acc>=dt){step(keys);acc-=dt}
    p.ready=loading
-   if(!loading||now-lastSetupView>90){render();lastSetupView=now}
+   if(loading){const point=zone();if(!point.valid||point.s!==current){cancel();last=now;requestAnimationFrame(frame);return}}
+   render()
  }
  last=now;requestAnimationFrame(frame)
 }

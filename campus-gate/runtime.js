@@ -11,14 +11,28 @@ import {handed} from './handed.js'
 // Only immutable, digest-checked source snapshots enter this adapter.
 import {build} from './world.js'
 import {take} from './approach.js'
-let prepared
-async function read(kind,signal){
- const data=await take(kind,signal)
- if(prepared?.data.deref()===data)return prepared.text
- prepared=null
- signal.throwIfAborted()
- const html=compact(new TextDecoder().decode(data));const text=kind==='catch'?await flatDriver(html):html
- signal.throwIfAborted();prepared={data:new WeakRef(data),text};return text
+const plans=new WeakMap()
+export async function prepare(kind,data){
+ if(!plans.has(data)){
+   const plan=(async()=>{
+     const html=compact(new TextDecoder().decode(data))
+     const text=kind==='catch'?await flatDriver(html):html
+     const template=new DOMParser().parseFromString(text,'text/html')
+     const mod=[...template.scripts].pop()
+   const imports=[],bindings=[]
+   const moduleCode=mod.textContent.replace(/^import (.*?) from '([^']+)';?/gm,(_,names,url)=>{
+     const i=imports.push(import(url))-1
+     bindings.push('const '+names.replace('* as ','')+'=libraries['+i+'];');return ''
+   })
+     mod.remove()
+     for(const tag of template.scripts)tag.type='text/plain'
+     const libraries=await Promise.all(imports)
+     return {template,moduleCode,bindings,libraries}
+   })()
+   plans.set(data,plan)
+   plan.catch(()=>plans.delete(data))
+ }
+ return plans.get(data)
 }
 function adapt(code,pen,boxes,indoor,layers,origin){
  code=code.replace('Math.min(1.5,devicePixelRatio)','Math.min(bridge.pixelCap,devicePixelRatio)')
@@ -85,19 +99,19 @@ function environment(host,root,body,head){
 export async function load(site,solids,left,layers,signal,progress,detach,role){
  const pen=site.kind==='pitch',sign=pen?-1:1,ox=site.x,oz=site.z-(pen?site.len:0)
  const boxes=solids.map(s=>[sign*(s.x-ox),s.y,sign*(s.z-oz),s.a,s.b,s.c,s.surface])
- const html=await read(site.kind,signal)
+ const data=await take(site.kind,signal)
+ signal.throwIfAborted()
+ const {template,moduleCode,bindings,libraries}=await prepare(site.kind,data)
  signal.throwIfAborted()
  await progress('선수와 장비 준비 중')
  const art=Object.assign(studio(Three),clothes(Three))
- const parsed=new DOMParser().parseFromString(html,'text/html')
- const tags=[...parsed.scripts],mod=tags.pop()
+ const parsed=template.cloneNode(true),tags=[...parsed.scripts]
  const host=document.createElement('div'),root=host.attachShadow({mode:'open'})
  const body=document.createElement('body'),head=document.createElement('div')
  host.style.cssText='position:fixed;inset:0;z-index:50;overflow:hidden'
  root.append(head,body)
  for(const style of parsed.head.querySelectorAll('style'))head.append(style.cloneNode(true))
- for(const tag of tags)tag.type='text/plain'
- mod.remove()
+
  body.append(...parsed.body.childNodes)
  host.hidden=true;document.body.append(host)
  const env=environment(host,root,body,head)
@@ -138,21 +152,15 @@ export async function load(site,solids,left,layers,signal,progress,detach,role){
    }
  }
  try{
-   const imports=[],bindings=[]
-   const moduleCode=mod.textContent.replace(/^import (.*?) from '([^']+)';?/gm,(_,names,url)=>{
-     const i=imports.push(import(url))-1
-     bindings.push('const '+names.replace('* as ','')+'=libraries['+i+'];');return ''
-   })
    env.doc.currentScript=root.getElementById('physics')
 
-   const libraries=await Promise.all(imports)
+
    signal.throwIfAborted()
    await progress('훈련장 연결 중')
-   detach()
    const common=tags.map(t=>t.textContent).join('\n;\n').replace(/requestAnimationFrame\(frame\);/g,'')
    const tracked=common.replace(/const gpu=(sprite\.getContext\('webgl',\{[^}]+\}\));/,'const gpu=bridge.watch($1);')
    const walking=site.nativeRoom?tracked:tracked.replace(/return (\{x:Math.max\([^\n]*?px\)\).*?\});/,'return bridge.walk($1,m);')
-   const code='with(scope){return (function(){const {Math,Array,Number,Float32Array,Float64Array,Uint32Array,Uint8Array,Object,Set,Map,WeakMap,JSON,performance,Date,Promise,Error,Infinity,console}=window;\n'+walking+'\n;return (function(){\n'+bindings.join("")+adapt(moduleCode,pen,boxes,site.nativeRoom,layers,[ox,oz,sign]).replace(/new T\.WebGLRenderer\(\{[^}]*\}\)/g,'bridge.gpu($&)')+
+   const code='with(scope){return (function(){const {Math,Array,Number,Float32Array,Float64Array,Uint32Array,Uint8Array,Object,Set,Map,WeakMap,JSON,performance,Date,Promise,Error,Infinity,console}=window;\n'+walking+'\n;return (function(){\n'+bindings.join("")+adapt(moduleCode,pen,boxes,site.nativeRoom,layers,[ox,oz,sign]).replace("renderer=new T.WebGLRenderer({antialias:true})","renderer=bridge.renderer").replace("document.body.append(renderer.domElement);","").replace(/new T\.WebGLRenderer\(\{[^}]*\}\)/g,'bridge.gpu($&)')+
    `\nbridge.other=()=>partner.root.position;return {
       async begin(role){
        if(menuState!=='home'||document.hidden)throw Error('훈련 화면을 활성화하세요')
@@ -173,16 +181,26 @@ export async function load(site,solids,left,layers,signal,progress,detach,role){
         yaw:cameraYaw,look:cameraLook,lock:document.pointerLockElement===canvas,glove:contactFrame('player').position.toArray(),action:actors.player.action?.kind,role:${pen?'role16.value':"'catchball'"}}),
       stop(){keys.clear();shiftKeys.clear();timedInput.clear();crouchHeld=false;
         if(menuState==='play')pauseGame()
-        running=false;scene6.traverse(m=>{m.geometry?.dispose();m.material?.dispose?.()})
+        running=false;const freed=new Set()
+        scene6.traverse(m=>{
+         m.geometry?.dispose();m.shadow?.dispose()
+         for(const mat of [m.material].flat())if(mat&&!freed.has(mat)){
+           freed.add(mat);for(const texture of Object.values(mat))if(texture?.isTexture)texture.dispose()
+           mat.dispose?.()
+         }
+        })
 
       }
    }})()})()}\n//# sourceURL=campus-${site.kind}.js`
-   const native=new Function('scope','bridge','libraries',code)(env.scope,bridge,libraries)
+   const factory=new Function('scope','bridge','libraries',code)
+   bridge.renderer=detach()
+   const native=factory(env.scope,bridge,libraries)
    signal.throwIfAborted()
    // Hide the standalone menu until start() has set play state.
    host.style.visibility='hidden';host.hidden=false
    bridge.locked=!!document.pointerLockElement
    await native.begin(role)
+   body.append(bridge.renderer.domElement)
    signal.throwIfAborted();env.enable(true);host.style.visibility='visible'
    return {...native,host,close(){
      env.enable(false)
@@ -198,7 +216,12 @@ function compact(source){
    if(!moduleURLs.has(url)){
      const encoded=url.slice(url.indexOf(',')+1)
      const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+     // Both SHA-verified games embed exactly our Three.js r170 distribution.
      const js=compact(new TextDecoder().decode(bytes))
+     if(bytes.length===1314681&&js.includes("const REVISION = '170';")){
+       moduleURLs.set(url,new URL('../game/v05-release/vendor/three.module.js',import.meta.url).href)
+       return prefix+moduleURLs.get(url)+"'"
+     }
      moduleURLs.set(url,URL.createObjectURL(new Blob([js],{type:'text/javascript'})))
    }
    return prefix+moduleURLs.get(url)+"'"
