@@ -1,3 +1,4 @@
+import {approach} from './approach.js'
 import {floorAt} from './surface.mjs'
 import * as T from '../game/v05-release/vendor/three.module.js'
 import {build,profile,sites} from './world.js'
@@ -67,31 +68,50 @@ bar.hidden=true;document.body.append(bar)
 const gate=document.createElement('dialog')
 gate.innerHTML='<small></small><h2 aria-live="polite"></h2><progress></progress><p>준비되면 설정을 확인하고 시작을 눌러 주세요.</p><button id="again">다시 시도</button> <button id="exitGate">캠퍼스로 돌아가기</button>'
 document.body.append(gate)
-let ticket
+let ticket,role='catch',origin,warm,lastSetupView=0
+function zone(){
+ const options=sites.map(s=>{
+  const dx=Math.abs(p.x-s.x),along=s.z-p.z
+  const valid=s.kind==='catch'?dx<=23&&along>=-18&&along<=36:
+    dx<=2.36&&along>=-2.5&&along<=s.len+1.8
+  return {s,valid,d:Math.hypot(dx,Math.max(0,-along,along-s.len))}
+ }).sort((a,b)=>a.d-b.d)
+ return options.find(o=>o.valid)||options[0]
+}
+function inform(message){p.msg=message;p.ttl=3}
+gate.style.cssText='position:fixed;top:auto;bottom:12%;margin:0 auto;max-width:88%;padding:8px 15px;border:0;border-radius:10px;background:#0a2036de;color:white;font:14px system-ui;z-index:110'
+gate.querySelector('h2').style.cssText='display:inline;margin:0 8px;font-size:14px'
+gate.querySelector('progress').remove()
+gate.querySelector('p').style.margin='3px'
+el('exitGate').textContent='취소 · C'
 const cancel=()=>{
  if(!loading)return
- ticket?.abort();ticket=null;loading=false
+ ticket?.abort();ticket=null;loading=false;warm=null;if(document.pointerLockElement)document.exitPointerLock()
  gate.close();restore();reset();render()
 }
 gate.oncancel=e=>{e.preventDefault();cancel()}
 el('exitGate').onclick=cancel
 el('again').onclick=()=>{cancel();enter()}
 async function enter(){
- const site=sites.find(s=>distance(s)<1.8)
- if(!site||loading||session||!p.held)return
+ if(loading||session)return
+ const {s:site,valid,d}=zone()
+ if(!p.held){if(!active)resume();inform('공을 먼저 회수하세요 · E / Q');return}
+ if(!valid){if(!active)resume();inform(site.name+' 쪽으로 이동 · 약 '+Math.ceil(d)+'m');return}
+ if(!active){pose.unlock();resume();canvas.requestPointerLock?.()?.catch(()=>{})}
+ origin={x:p.x,z:p.z,yaw:p.yaw,tilt:p.tilt}
+ warm=site.kind
  const job=ticket=new AbortController(),signal=job.signal
- loading=true;current=site;reset();document.exitPointerLock()
- pose.sleep();el('welcome').hidden=true
+ loading=true;current=site;keys.clear();p.ttl=0
+ el('welcome').hidden=true
  gate.querySelector('small').textContent=site.name+'  /  '+label()
  el('again').hidden=false
- gate.querySelector('progress').hidden=false
- gate.querySelector('p').textContent='준비되면 설정을 확인하고 시작을 눌러 주세요.'
+ 
+ gate.querySelector('p').textContent='시점 이동 가능 · C 취소'
  el('again').hidden=true
- gate.showModal()
+ gate.show()
  const slow=setTimeout(()=>{
    if(ticket!==job)return
-   el('again').hidden=false
-   gate.querySelector('p').textContent='평소보다 오래 걸립니다. 기다리거나 다시 시도할 수 있습니다.'
+   gate.querySelector('p').textContent='장비 준비 중 · C 취소'
  },8000)
  async function progress(message){
    signal.throwIfAborted()
@@ -100,20 +120,21 @@ async function enter(){
    signal.throwIfAborted()
  }
  try{
-   await progress('훈련 자료 불러오는 중')
+   await progress('훈련 준비')
    const {load}=await import('./runtime.js')
    signal.throwIfAborted()
-   const next=await load(site,world.solids.filter(s=>!s.npc),left,world.layers,signal,progress,detach)
+   const next=await load(site,world.solids.filter(s=>!s.npc),left,world.layers,signal,progress,detach,role)
    if(ticket!==job){next.close();return}
    session=next;loading=false;ticket=null;gate.close()
+   canvas.remove();el('freeze')?.remove();active=false;keys.clear()
    p.held=false;bar.hidden=!!site.nativeRoom
    showProfile()
  }catch(e){
    if(ticket!==job)return
-   console.error(e)
+   console.error(e);restore();reset();render();if(document.pointerLockElement)document.exitPointerLock()
    gate.querySelector('h2').textContent='훈련을 준비하지 못했습니다'
    gate.querySelector('p').textContent=e.message
-   gate.querySelector('progress').hidden=true;el('again').hidden=false
+   el('again').hidden=false
  }finally{clearTimeout(slow)}
 }
 
@@ -131,13 +152,19 @@ function leave(){
  const old=session;session=null;bar.hidden=true;delete bar.dataset.info
  pose.settings(old.host.shadowRoot||old.host)
  try{old.close()}finally{restore()}
- reset()
- // Exit always restores the marked station and its sightline.
- p.x=current.x;p.z=current.z;p.yaw=0;p.tilt=0
+ p.ready=false;reset()
+ // Restore the entry location and view.
+ Object.assign(p,origin)
  el('welcome').insertAdjacentHTML('beforeend','<br>훈련 시작 지점 복귀 · '+current.name)
  render()
 }
 addEventListener('keydown',e=>{
+ if(loading&&['Escape','KeyC'].includes(e.code)){cancel();return}
+ if(e.code==='KeyF'&&!session&&!e.repeat){
+   e.preventDefault();e.stopImmediatePropagation()
+   if(loading){if(!el('again').hidden&&gate.querySelector('h2').textContent.includes('못했습니다'))el('again').click();return}
+   enter();return
+ }
  if(session&&e.code==='KeyF'&&!e.repeat){
    e.preventDefault();e.stopImmediatePropagation();leave()
  }
@@ -152,14 +179,22 @@ function resume(){active=true;showProfile();el('welcome').hidden=true;last=perfo
 reset()
 function detach(){
  if(!renderer)return
+ active=false;pose.sleep()
+ origin={x:p.x,z:p.z,yaw:p.yaw,tilt:p.tilt}
+ renderer.render(scene,camera)
+ const frozen=document.createElement('canvas')
+ frozen.width=canvas.width;frozen.height=canvas.height
+ frozen.getContext('2d').drawImage(canvas,0,0)
+ frozen.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'
+ frozen.id='freeze';document.body.append(frozen)
  renderer.dispose();renderer.forceContextLoss()
- canvas.remove();renderer=null
+ canvas.style.opacity='0';renderer=null
  sun.shadow.map?.dispose();sun.shadow.map=null
 }
 function restore(){
  if(renderer)return
  renderer=new T.WebGLRenderer({antialias:true})
- const next=renderer.domElement
+ canvas.remove();el('freeze')?.remove();const next=renderer.domElement
  next.oncontextmenu=canvas.oncontextmenu;next.onmousedown=canvas.onmousedown
  canvas=next;document.body.insertBefore(canvas,bar)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
@@ -200,7 +235,7 @@ addEventListener('keydown',e=>{
  keys.add(e.code)
  switch(e.code){
    case 'Escape':reset();if(document.pointerLockElement)document.exitPointerLock();break
-   case 'KeyF':enter();break
+   case 'KeyR':if(!loading)role=role==='catch'?'pitch':'catch';break
    case 'KeyE':case 'KeyQ':pickup();break
    case 'KeyB':if(p.ball?.out){p.ball=null;p.held=true}break
    case 'ShiftLeft':case 'ShiftRight':if(p.site)p.reach=.48;break
@@ -218,7 +253,11 @@ function render(){
  if(p.ball)baseball.position.fromArray(p.ball.state.p)
  dome.position.copy(camera.position)
  canvas.dataset.pose=[p.x,p.eye,p.z,p.yaw,p.tilt].map(n=>n.toFixed(3)).join(',')
- const nearby=sites.find(s=>distance(s)<1.8)
+ const point=zone(),nearby=point.valid?point.s:null
+ if(active&&!loading){
+  const target=point.d<11?point.s.kind:point.d>17?null:warm
+  if(target!==warm){warm=target;approach(target)}
+ }
  const area=p.x<-39?'야구장':p.z<-39?'훈련센터':p.z<-7?'야외 불펜':'축구장'
  el('zone').textContent=p.site?.name||area+'  /  자유 이동'
  el('score').textContent=(p.held?'공 보유':'공 회수 필요')+' · '+label()
@@ -229,6 +268,7 @@ function render(){
    const arrow='↑↗→↘↓↙←↖'[(Math.round(a*4/Math.PI)%8+8)%8]
    hint=p.ball.out?'장외 · B 예비공':arrow+' 공 '+Math.hypot(x-p.x,z-p.z).toFixed(1)+' m  ·  근처에서 E / Q 회수'
  }else if(p.ttl>0&&!p.site)hint=p.msg
+ if(nearby&&p.held&&p.ttl<=0)hint=nearby.kind==='pitch'?'F  '+nearby.name+' · '+(role==='pitch'?'투수':'포수')+'  /  R 역할 변경':'F  캐치볼 시작'
  el('hint').textContent=hint
  renderer.render(scene,camera)
 }
@@ -248,8 +288,9 @@ function frame(now){
    if(location.hash==='#qa')bar.dataset.info=JSON.stringify(s)
  }else if(active){
    acc+=Math.min(.12,Math.max(0,(now-last)/1000))
-   while(acc>=dt){step(keys);acc-=dt}
-   render()
+   while(acc>=dt){if(!loading)step(keys);acc-=dt}
+   p.ready=loading
+   if(!loading||now-lastSetupView>90){render();lastSetupView=now}
  }
  last=now;requestAnimationFrame(frame)
 }

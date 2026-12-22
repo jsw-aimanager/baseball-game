@@ -10,19 +10,15 @@ import {clothes} from './clothes.js'
 import {handed} from './handed.js'
 // Only immutable, digest-checked source snapshots enter this adapter.
 import {build} from './world.js'
-const sources={
- catch:['0e56a729265e5ffed616433ae929bab1aaea7bd9/research/catch-audio-085/pickup/qa-fixed/Catchball-0.8.5-Q-audio-pause.html','17241af5ef2da9c4fda0290979dec7f92c9c33b3443872059daa7a9b3f29ba98'],
- pitch:['ece00acc79fe1c0051f26807b8bee16ff78a4ed8/bullpen-pitching/Bullpen-0.1.3.1-L9H29-3D.html','cb3db6f85d41ca01c851a9aeef76fbe2a0d6eb8b5527bb10a00b4945008917ab']
-}
+import {take} from './approach.js'
+let prepared
 async function read(kind,signal){
- const [path,digest]=sources[kind]
- const res=await fetch('https://raw.githubusercontent.com/jsw-aimanager/baseball-game/'+path,{signal})
- if(!res.ok)throw Error('HTTP '+res.status)
- const data=await res.arrayBuffer()
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('')
- if(hash!==digest)throw Error('원본 검증 실패')
+ const data=await take(kind,signal)
+ if(prepared?.data.deref()===data)return prepared.text
+ prepared=null
  signal.throwIfAborted()
- const html=compact(new TextDecoder().decode(data));return kind==="catch"?flatDriver(html):html
+ const html=compact(new TextDecoder().decode(data));const text=kind==='catch'?await flatDriver(html):html
+ signal.throwIfAborted();prepared={data:new WeakRef(data),text};return text
 }
 function adapt(code,pen,boxes,indoor,layers,origin){
  code=code.replace('Math.min(1.5,devicePixelRatio)','Math.min(bridge.pixelCap,devicePixelRatio)')
@@ -86,7 +82,7 @@ function environment(host,root,body,head){
  return {scope,doc,enable(on){active=on;host.hidden=!on},
    destroy(){active=false;for(const b of bindings)b.target.removeEventListener(b.type,b.wrapped,b.opts);host.remove()}}
 }
-export async function load(site,solids,left,layers,signal,progress,detach){
+export async function load(site,solids,left,layers,signal,progress,detach,role){
  const pen=site.kind==='pitch',sign=pen?-1:1,ox=site.x,oz=site.z-(pen?site.len:0)
  const boxes=solids.map(s=>[sign*(s.x-ox),s.y,sign*(s.z-oz),s.a,s.b,s.c,s.surface])
  const html=await read(site.kind,signal)
@@ -158,6 +154,19 @@ export async function load(site,solids,left,layers,signal,progress,detach){
    const walking=site.nativeRoom?tracked:tracked.replace(/return (\{x:Math.max\([^\n]*?px\)\).*?\});/,'return bridge.walk($1,m);')
    const code='with(scope){return (function(){const {Math,Array,Number,Float32Array,Float64Array,Uint32Array,Uint8Array,Object,Set,Map,WeakMap,JSON,performance,Date,Promise,Error,Infinity,console}=window;\n'+walking+'\n;return (function(){\n'+bindings.join("")+adapt(moduleCode,pen,boxes,site.nativeRoom,layers,[ox,oz,sign]).replace(/new T\.WebGLRenderer\(\{[^}]*\}\)/g,'bridge.gpu($&)')+
    `\nbridge.other=()=>partner.root.position;return {
+      async begin(role){
+       if(menuState!=='home'||document.hidden)throw Error('훈련 화면을 활성화하세요')
+       const selector=document.getElementById('role16')
+       if(selector)selector.value=role
+       readPitchSettings('player');readPitchSettings('partner')
+       if(bridge.locked){
+         try{await canvas.requestPointerLock()}catch{}
+       }
+       if(typeof setFreePointer==='function')setFreePointer(document.pointerLockElement!==canvas)
+       start()
+       if(menuState!=='play')throw Error('훈련을 시작하지 못했습니다')
+       canvas.focus();wakeFoley()
+      },
       tick:real=>window.V06.tick(real),
       status:()=>({owner:ball?.owner,phase:ball?.phase}),info:()=>({left:bridge.left,release:bridge.release,playerGrip:arr(contactFrame('player','bare').position),partnerGrip:arr(contactFrame('partner','bare').position),partnerPocket:arr(contactFrame('partner').position),normal:arr(contactFrame('player').normal),menu:menuState,phase:ball?.phase,owner:ball?.owner,attachment:ball?.attachment,
         side:ball?.lastThrower,pos:ball?.p.toArray(),v:ball?.v.toArray(),time:sim,feet:feet(sim),
@@ -169,7 +178,12 @@ export async function load(site,solids,left,layers,signal,progress,detach){
       }
    }})()})()}\n//# sourceURL=campus-${site.kind}.js`
    const native=new Function('scope','bridge','libraries',code)(env.scope,bridge,libraries)
-   signal.throwIfAborted();env.enable(true)
+   signal.throwIfAborted()
+   // Hide the standalone menu until start() has set play state.
+   host.style.visibility='hidden';host.hidden=false
+   bridge.locked=!!document.pointerLockElement
+   await native.begin(role)
+   signal.throwIfAborted();env.enable(true);host.style.visibility='visible'
    return {...native,host,close(){
      env.enable(false)
      try{native.stop()}finally{life.close();env.destroy()}
@@ -182,7 +196,8 @@ const moduleURLs=new Map()
 function compact(source){
  return source.replace(/(import [^'\n]+ from ')(data:text\/javascript;base64,[A-Za-z0-9+/=]+)'/g,(_,prefix,url)=>{
    if(!moduleURLs.has(url)){
-     const bytes=Uint8Array.from(atob(url.slice(url.indexOf(',')+1)),c=>c.charCodeAt(0))
+     const encoded=url.slice(url.indexOf(',')+1)
+     const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
      const js=compact(new TextDecoder().decode(bytes))
      moduleURLs.set(url,URL.createObjectURL(new Blob([js],{type:'text/javascript'})))
    }
