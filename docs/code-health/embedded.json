@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "entry": "code-health-Q-reference.html",
+      "new_unique_modules": 6
+    },
+    {
+      "entry": "Bullpen-0.1.3.1-L9H28-3D.html",
+      "new_unique_modules": 1
+    },
+    {
+      "entry": "code-health-contact-candidate.html",
+      "new_unique_modules": 2
+    }
+  ],
+  "unique_modules": 9,
+  "scope": "syntax only; not runtime import resolution or WebGL"
+}
