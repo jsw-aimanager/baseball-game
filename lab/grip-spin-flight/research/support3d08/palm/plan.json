@@ -1,0 +1,6 @@
+{
+  "base": "e97a9da91e380e69465f48e1960b7d42729d5483",
+  "inputs": "Reuse chain/case1.json fixed P001 friction case. New Galilean boost (+.2,-.1)m/s for BOTH hands and ball. One synthetic combined case, zero start, midpoint between MCP bases accelerates (0,+0.5)m/s², palm angle t² rad (2 rad/s²) over whole .25s. Arbitrary round constants, no fit or scheduled release. Same joints, drive, contact, dt and horizon. No palm mass in system. Prescribed support work for both bases includes constraint forces and proximal moments.",
+  "tests": "Require inherited gates, <=1e-10 SI P,L incl moving support and initial momentum; E<=1e-9 J incl base work; contact velocity vOrigin+omega cross arm+Jqdot reconstruction <=1e-10 m/s. Boost compare events, relative trajectory and spin vs fixed within 1e-8 SI. Compare lag, 20ms free, no recontact and convergence. No gain changes. Serial CPU only.",
+  "sources": "PMID 28632054 middle kinematics only in accessible abstract. DOI 10.1038/s41598-025-93632-y index marker, data on request. DOI 10.1371/journal.pone.0290042 synchronized 960fps digit and ball study reports MCP/PIP/DIP/nails but no wrist track in protocol; S1 DOCX not independently parsed. OpenBiomechanics 360Hz, no verified matched hand chain, no reuse. No simultaneous wrist, palm and two digit raw time series verified."
+}
