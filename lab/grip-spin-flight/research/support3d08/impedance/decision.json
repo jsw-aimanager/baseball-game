@@ -1,0 +1,6 @@
+{
+  "decision": "REJECT. Lag reduced but still 111.84 ms. 125us cases 1 and 3 fail residual penetration at 1.198 and 1.299 pm (limit 1 pm). Pulse case never disengaged then recontacted, final separation only 5.015 ms. Marker not evidence of rolling.",
+  "evidence": "At 100ms control middle DIP rad/s +1.654 (flexing), contact +9.347 against motor -9.495 mNm; PIP +19.423 vs -19.666. Increased impedance turns DIP velocity negative, but 130ms MCP is more flexed and middle impulse increases slightly. Moment balance includes inertia and damping. Attribution limited to this synthetic perturbation.",
+  "sources": "PMID 28632054 (14, 1000 Hz) middle IP extension and roll 8±1 ms, not a finger separation lag target. PMID 38894314 associations with length/force, no gain assignment. See protocol and parent chain fields.json. Archived control only. Python arm64 serial, no GPU. Cases 0-3, values sampled at 5ms and events. compare.mjs reconstructs ordinary joint histories from archived states.",
+  "next": "Decompose normal contact velocity into per-joint and ball terms using archived states and normal Jacobians before proposing further drives."
+}
