@@ -1,0 +1,7 @@
+{
+  "parent": "e23c2a041717899cae745b6b0ec785eb222760b9",
+  "evidence": "130ms neutral target reached. Middle remained 18.20/27.80/33.65 deg, load torque +25.31/+15.79/+7.94 mNm opposes extension command. Index unloaded. Original even mu0 exits 84.06 vs 222.17ms; friction alone does not explain it. P001 extensor hood 4283027d and tendon box bb92c4a3 failed transfer. No tendon fit assumed.",
+  "hypothesis": "PMID 28632054 middle IP extension and suggested co-contraction motivate synthetic IP impedance stress test: both digits, all times, K(PIP,DIP) x1.5, Kd x sqrt(1.5) to approximately retain damping ratio. Hypothetical factor, not measured. Same MCP, timing, target, caps, ROM, hand and contacts. PMID 38894314 associations do not specify gains. No imposed speed or separation.",
+  "budget": "1 candidate x cases 0/1/2/3 x original three dt; reuse frozen controls. No retuning.",
+  "gate": "Preserve all parent gates including disturbance, marker, conservation, ROM. Require smaller paired release lag and no loss of simultaneous contact on ordinary friction case at all dt; evaluate separation >=20 ms and both middle IP extension velocities immediately before off. No ranking by rpm. Any absent final separation: free=0, marker not evaluable."
+}
