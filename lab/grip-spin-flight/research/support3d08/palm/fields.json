@@ -1,0 +1,5 @@
+{
+  "scope": "Serial arm64 Mac Python 3.14.3, no GPU. Run python3 -B palm.py 1 > boost.json and 2 > moving.json. Compare function run in V8 using archived chain/case1.json. Three dt per mode. Only prescribed rigid base. Synthetic sensitivity, no identified physiological drive.",
+  "terms": "World-frame COM accelerations include translating base, alpha cross lever and total angular velocity squared for each link. Rotational inertia includes alpha. Fixed palm replaced by external base force and moment, power=sum(Fbase dot vbase + proximal drive torque times palm omega). Initial energy, linear and angular momenta subtracted. See chain/fields.json; work[4] now support work, peak[9] cross-product reconstruction error. Boost residuals t, joint q/v, ball x, ball v, angle/omega, contact 0 and 1 gap/compression/forces/slip. World speed not invariant.",
+  "verdict": "Combined acceleration shortened lag and increased free duration, also shortened dual contact and decreased ball speed. Neither translation nor rotation identified separately. Release validity HOLD. No biological calibration or changes to RL/game."
+}
