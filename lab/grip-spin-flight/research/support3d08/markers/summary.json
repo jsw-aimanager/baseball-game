@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "source": "https://doi.org/10.1038/s41598-025-93632-y Fig 6. Index only. 6 pitchers targeting 130 km/h. D02 is synthetic. Middle is exploratory.",
+    "baseline": "abdf52556b8ec53123002a661a8f7386e8a03664 dynamics/index.html, unmodified. Offline V8. Archive check: final 8 ms time, label, gap, normal load, lever arm, friction, torque and release time both dt. Also terminal p v w and paths for coarse. Full trajectory identity unavailable.",
+    "projection": "Fixed orthographic plane normal to archived coarse release spin axis for both. Positive by right hand about axis. Virtual orthogonal ball diagonals in plane at release transported by q. Use exact ball center. No camera distortion or Euler center correction required. Lateral distal rigid vertex proxy. Not skin tracking. -10 to +7.5ms sampled at 2 kHz. 4th order 180 Hz Butterworth forward/back on projected differences, odd padding 15. Interval angle by signed atan2 cross/dot, ball = mean diagonal rate. Window placement/padding/mark/axis are approximations.",
+    "metrics": "mm. signed=sum 37*(omega_fc-omega_ball)*dt_s [-8,0), absolute accumulates magnitudes, loaded and absLoaded restrict to normal force >0 with optical rate constant in each 0.5 ms bin. offAbsolute is remainder. path sums norm(vt)dt on loaded D02 contacts incl compliant stick with physical sphere radius 36.6mm. ghost is subset at undeformed gap>0, model shell=0.9 mm. No deformed physical surface available. Differences are definition sensitivities, not true slip errors.",
+    "timing": "t0 first empty sample confirmed by D02 events. on,last,off (first absent) relative ms. Series covers final releases from 0.5ms before earliest final off to +7.5ms. SI unless labeled.",
+    "series": [
+      "time_s",
+      "relative_ms",
+      "ball_m",
+      "quat_xyzw",
+      "omega_rad_s",
+      "Index_m",
+      "Middle_m",
+      "contacts"
+    ],
+    "contacts": [
+      "label",
+      "undeformedGap_m",
+      "shellGap_m",
+      "load_N",
+      "vt_m_s",
+      "stick"
+    ],
+    "movie": [
+      "start_ms",
+      "ball_rad_s",
+      "Index_rad_s",
+      "Middle_rad_s"
+    ]
+  },
+  "summary": [
+    {
+      "dt": 0.000125,
+      "release": 0.14775,
+      "speed_kmh": 53.38116910544058,
+      "events": {
+        "Thumb": [
+          {
+            "on": -147.75,
+            "last": -27.25,
+            "off": -27.125
+          }
+        ],
+        "Index": [
+          {
+            "on": -147.75,
+            "last": -3.25,
+            "off": -3.125
+          }
+        ],
+        "Middle": [
+          {
+            "on": -147.75,
+            "last": -25.5,
+            "off": -25.375
+          },
+          {
+            "on": -7.875,
+            "last": -0.125,
+            "off": 0
+          }
+        ]
+      },
+      "residual": 0,
+      "terminal": 0,
+      "traceLength": 102,
+      "fingers": [
+        {
+          "id": "Index",
+          "signed": -6.240511222475141,
+          "absolute": 6.240511222475141,
+          "loaded": -3.6600220744084675,
+          "absLoaded": 3.6600220744084675,
+          "path": 0.9338477467380157,
+          "ghost": 0,
+          "offAbsolute": 2.5804891480666736,
+          "absoluteMinusPath": 5.306663475737126,
+          "positiveGapImpulseShare": 0,
+          "minProjectedRadius_mm": 44.30912971468523
+        },
+        {
+          "id": "Middle",
+          "signed": -6.364601770185972,
+          "absolute": 6.364601770185972,
+          "loaded": -6.2816954540827545,
+          "absLoaded": 6.2816954540827545,
+          "path": 2.8645899523520284,
+          "ghost": 1.6743540883496728,
+          "offAbsolute": 0.08290631610321775,
+          "absoluteMinusPath": 3.500011817833944,
+          "positiveGapImpulseShare": 0.6486324109565182,
+          "minProjectedRadius_mm": 39.78993735891505
+        }
+      ]
+    },
+    {
+      "dt": 0.0000625,
+      "release": 0.14775,
+      "speed_kmh": 53.45607584025788,
+      "events": {
+        "Thumb": [
+          {
+            "on": -147.75,
+            "last": -27.5,
+            "off": -27.4375
+          }
+        ],
+        "Index": [
+          {
+            "on": -147.75,
+            "last": -3.5,
+            "off": -3.4375
+          }
+        ],
+        "Middle": [
+          {
+            "on": -147.75,
+            "last": -25,
+            "off": -24.9375
+          },
+          {
+            "on": -12.1875,
+            "last": -9.125,
+            "off": -9.0625
+          },
+          {
+            "on": -8.5625,
+            "last": -0.0625,
+            "off": 0
+          }
+        ]
+      },
+      "residual": 0,
+      "terminal": null,
+      "traceLength": 201,
+      "fingers": [
+        {
+          "id": "Index",
+          "signed": -6.38899265427023,
+          "absolute": 6.38899265427023,
+          "loaded": -3.561756568888434,
+          "absLoaded": 3.561756568888434,
+          "path": 0.668025105085754,
+          "ghost": 0,
+          "offAbsolute": 2.827236085381796,
+          "absoluteMinusPath": 5.720967549184476,
+          "positiveGapImpulseShare": 0,
+          "minProjectedRadius_mm": 44.57218539680635
+        },
+        {
+          "id": "Middle",
+          "signed": -6.489497442945817,
+          "absolute": 6.489497442945817,
+          "loaded": -6.489497442945817,
+          "absLoaded": 6.489497442945817,
+          "path": 1.870050437626545,
+          "ghost": 0.31202250406633186,
+          "offAbsolute": 0,
+          "absoluteMinusPath": 4.619447005319272,
+          "positiveGapImpulseShare": 0.20068200543181336,
+          "minProjectedRadius_mm": 40.005443820676106
+        }
+      ]
+    }
+  ],
+  "axis": [
+    -0.9678777325744968,
+    0.04093129832696027,
+    -0.24806717558701782
+  ],
+  "markers": [
+    {
+      "finger": "Index",
+      "bone": 3,
+      "j": 176,
+      "local_m": [
+        0.007128209999999996,
+        0.016823580000000005,
+        0.0037776500000000005
+      ]
+    },
+    {
+      "finger": "Middle",
+      "bone": 6,
+      "j": 245,
+      "local_m": [
+        0.0067669800000000006,
+        0.019007930000000006,
+        0.002874989999999999
+      ]
+    }
+  ]
+}
