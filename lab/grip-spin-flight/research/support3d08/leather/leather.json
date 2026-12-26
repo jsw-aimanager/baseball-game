@@ -1,0 +1,96 @@
+{
+  "protocol": {
+    "source": "Yamaguchi, Nasu & Masani (2022), doi:10.1038/s43246-022-00317-4, Results on MLB, Fig 2 and Fig 3a-c, Methods",
+    "scope": "Nine index fingers on flat untreated MLB leather sheets, ~100 mm/s, <60 N. Five increasing levels. Use paired Fz and Fy at peak Fy/Fz, not independent maxima or a kinetic coefficient.",
+    "selection": "Fig 2a,b,d,e (check g,h,j,k). Fig 5a,c,e,g repeat untreated MLB. Require five distinct trial pairs per participant and condition. No interpolation from slopes.",
+    "plan": "Sort by Fz, fit lowest three by least squares in N, Fy=mu Fz vs Fy=a+b Fz. Compare mean absolute error in N on two highest per subject. No inference at zero load. Load and order confounded.",
+    "decision": "HOLD. Accessible paper text lacks participant-linked scatter coordinates. Enlarged figure unavailable. No raw request or contact. No fits or held-out errors computed. Published through-origin R2>0.8 uses all five points.",
+    "interpretation": "Fig 3 confidence interval centers approximate means under symmetry and rounding. Variation across load cannot establish slope direction. Between-participant CV describes slopes. T/F in glass torsion has length units, Fy/Fz is dimensionless. No glass exponent, ball curvature, high speed release, middle finger, spin or control inference. Static gates, initial tension and history unchanged."
+  },
+  "results": {
+    "seam": {
+      "untreated_then_rosin": [
+        [
+          "a",
+          [
+            0.714,
+            1.029
+          ],
+          [
+            0.085,
+            0.135
+          ],
+          0.235
+        ],
+        [
+          "b",
+          [
+            1.028,
+            1.186
+          ],
+          [
+            0.062,
+            0.091
+          ],
+          0.093
+        ]
+      ],
+      "approx_mean_mu": [
+        0.8714999999999999,
+        1.107
+      ],
+      "approx_mean_within_CV": [
+        0.11000000000000001,
+        0.0765
+      ],
+      "pct_change_mu_withinCV_betweenCV": [
+        27.022375215146297,
+        -30.454545454545467,
+        -60.42553191489362
+      ]
+    },
+    "plain": {
+      "untreated_then_rosin": [
+        [
+          "d",
+          [
+            0.647,
+            0.91
+          ],
+          [
+            0.077,
+            0.146
+          ],
+          0.22
+        ],
+        [
+          "e",
+          [
+            0.923,
+            1.007
+          ],
+          [
+            0.034,
+            0.057
+          ],
+          0.056
+        ]
+      ],
+      "approx_mean_mu": [
+        0.7785,
+        0.965
+      ],
+      "approx_mean_within_CV": [
+        0.11149999999999999,
+        0.0455
+      ],
+      "pct_change_mu_withinCV_betweenCV": [
+        23.956326268465,
+        -59.19282511210761,
+        -74.54545454545453
+      ]
+    }
+  },
+  "eligible_series": 0,
+  "heldout_MAE_N": null
+}
