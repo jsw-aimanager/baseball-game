@@ -1,0 +1,168 @@
+{
+  "scope": "synthetic capacity, not measured or predicted spin",
+  "radius_m": 0.0366,
+  "rows": [
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0,
+      "window_ms": 7,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0,
+      "window_ms": 8,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0,
+      "window_ms": 9,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0.6,
+      "window_ms": 7,
+      "peak_Nm": 0.08784,
+      "capacity_Nms": 0.00030744,
+      "integrated_Nms": 0.00030743999999999997,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0.6,
+      "window_ms": 8,
+      "peak_Nm": 0.08784,
+      "capacity_Nms": 0.00035136,
+      "integrated_Nms": 0.00035136,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 0.6,
+      "window_ms": 9,
+      "peak_Nm": 0.08784,
+      "capacity_Nms": 0.00039528,
+      "integrated_Nms": 0.00039527999999999997,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 1,
+      "window_ms": 7,
+      "peak_Nm": 0.1464,
+      "capacity_Nms": 0.0005124,
+      "integrated_Nms": 0.0005124000000000001,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 1,
+      "window_ms": 8,
+      "peak_Nm": 0.1464,
+      "capacity_Nms": 0.0005856,
+      "integrated_Nms": 0.0005856,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 2,
+      "mu": 1,
+      "window_ms": 9,
+      "peak_Nm": 0.1464,
+      "capacity_Nms": 0.0006588000000000001,
+      "integrated_Nms": 0.0006588000000000001,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0,
+      "window_ms": 7,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0,
+      "window_ms": 8,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0,
+      "window_ms": 9,
+      "peak_Nm": 0,
+      "capacity_Nms": 0,
+      "integrated_Nms": 0,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0.6,
+      "window_ms": 7,
+      "peak_Nm": 1.7568000000000001,
+      "capacity_Nms": 0.0061488,
+      "integrated_Nms": 0.006148800000000001,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0.6,
+      "window_ms": 8,
+      "peak_Nm": 1.7568000000000001,
+      "capacity_Nms": 0.007027200000000001,
+      "integrated_Nms": 0.007027200000000002,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 0.6,
+      "window_ms": 9,
+      "peak_Nm": 1.7568000000000001,
+      "capacity_Nms": 0.0079056,
+      "integrated_Nms": 0.007905600000000002,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 1,
+      "window_ms": 7,
+      "peak_Nm": 2.928,
+      "capacity_Nms": 0.010248,
+      "integrated_Nms": 0.010248000000000007,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 1,
+      "window_ms": 8,
+      "peak_Nm": 2.928,
+      "capacity_Nms": 0.011712,
+      "integrated_Nms": 0.011712000000000002,
+      "opposingEqual_Nms": 0
+    },
+    {
+      "peakPerFinger_N": 40,
+      "mu": 1,
+      "window_ms": 9,
+      "peak_Nm": 2.928,
+      "capacity_Nms": 0.013176,
+      "integrated_Nms": 0.013176,
+      "opposingEqual_Nms": 0
+    }
+  ]
+}
