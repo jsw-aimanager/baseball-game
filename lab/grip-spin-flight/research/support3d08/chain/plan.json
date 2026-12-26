@@ -1,0 +1,10 @@
+{
+  "parent": "646403faf107c95a042bdcc64abfd93b07c8d622",
+  "source": [
+    "8304f86a947e3b6eadcbf2d7bc31b40567a89cd8",
+    "4680da5176b286c6aace60fc6db7b2cb5e38595a",
+    "17b536f7e260dd8cbfb5fa4799a1957ebe8ed57d"
+  ],
+  "protocol": "P001 contact data, fixed palm, planar no gravity, original bounded PD, original 3000/.6 Kelvin k,c and tanh sliding. 250ms. Active gap constraint d=-g0; free recovery d_dot=-kd/c, zero force. Common point at ball surface. 1 CPU. RK4 with event splits at 125,62.5,31.25 us. Four cases: original mu0, original mu.65, mirrored middle pair mu.65 cancellation, original mu.65 with synthetic external force on ball COM along initial middle normal (-5 N 80-84 ms, +10 N 90-94 ms) challenge, not pitching. No parameter search.",
+  "checks": "P001 release requires actual contact on both, final free >=20ms, no reentry except pulse requires reentry, asymmetric one-side release, compression <=1.5mm, stay within published surrogate bounds (prior excursion gate 2 deg); asym friction unforced |omega|>=.1, mirror and mu0 <=1e-10. New gates retained: no force >1e-12m open, deformed penetration <=1e-12m, dissipation and Coulomb direction, virtual work, P/L incl support errors <1e-10 SI, E <1e-9 J, two fine steps same event count, event change <10us, impulse and nonzero spin relative <.001, terminal speed change <=5%, both marker signed/abs change <.01mm last 8 ms. No analytic trajectory in nonlinear case. Preserve failures."
+}
