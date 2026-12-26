@@ -1,0 +1,35 @@
+{
+  "scope": "Prospective single deterministic group-mean transfer diagnostic, after viewing publication. Not blind. No fit, no repeat tuning, no athlete claim. Static 3D08 gates and initial tension HOLD unchanged.",
+  "source": "https://stacks.cdc.gov/view/cdc/214532/cdc_214532_DS1.pdf",
+  "citation": "Jindrich et al 2003 DOI 10.1016/S0021-9290(02)00438-4 eqs 1-3,7, p501 Fig4 solid relaxed normal and Table2 first column. n=8 x 15 taps. 10 kHz, 500 Hz LP, nail LED proxy. Table1 mean individual first peak 2.32 N at 3.7 ms is NOT peak of average trace.",
+  "context": "PMID 10211451 abstract 0-2N, approximate 4/70/1400 ms time constants, amplitudes not inferred. Do not borrow other paper's coefficients.",
+  "method": "Fig4 visual estimates. Axes on 1190 px wide page: x=135..358 for 0..100 ms, y=335..150 for 0..5 N, y=539..390 for 0..2 mm. Piecewise linear x between points is synthetic. Exact convolution of exponential Te using mean coefficients vs instantaneous same Te. Compare 12ms/4ms retention (8ms apart), not 8ms from release. Report 16 endpoint too. Analytic fixed x after t=4 control, no extra simulation. Check midpoint quadrature vs closed form within 1e-6 N at 0.001ms, show 0.002ms too. Compare to observed ratio envelope with +/-0.15N visual stress bounds. Check all 16 corner combinations +/-0.08mm displacement on nonzero samples. These perturbations are not confidence intervals. Reject transfer of this averaged reconstruction if central prediction outside force envelope. No rejection of per-tap study or validation of unloading/separation.",
+  "t_ms": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "x_mm": [
+    0,
+    1.56,
+    1.54,
+    1.52,
+    1.5
+  ],
+  "F_N": [
+    0,
+    1.95,
+    1.1,
+    0.85,
+    0.6
+  ],
+  "m": 2.48,
+  "b": 0.25,
+  "v": 243,
+  "c0": 0.82,
+  "c1": 0.18,
+  "dx": 0.08,
+  "dF": 0.15
+}
