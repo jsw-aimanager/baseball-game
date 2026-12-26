@@ -1,0 +1,257 @@
+{
+  "scope": "Single archived D02 left-hand four-seam replay at defaults, no interventions. Simulated only. HOLD. Node: node effort.mjs /path/to/abdf52556b8ec53123002a661a8f7386e8a03664/lab/grip-spin-flight/dynamics/index.html (use pinned trusted input only)",
+  "refs": {
+    "d": "abdf52556b8ec53123002a661a8f7386e8a03664",
+    "07": "7738a535ff392e062415a10407c45bc314dcb977",
+    "rl": "1bde11640b87d5c40359372d26b752b49ffde9ee",
+    "finger": "8304f86a947e3b6eadcbf2d7bc31b40567a89cd8",
+    "geom": "0baba7b1dc62e62ffde6a3b3cc469743dba4f312",
+    "hood": "4283027d09a883d1fd57f77656c85eb1303a4cd4"
+  },
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/28500954/",
+    "https://pubmed.ncbi.nlm.nih.gov/36175120/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310948/",
+    "https://doi.org/10.1177/23259671251374296",
+    "https://drivelinebaseball.com/blogs/blog/pitch-grips-changing-fastball-spin-rate",
+    "https://pubmed.ncbi.nlm.nih.gov/38894314/",
+    "https://pubmed.ncbi.nlm.nih.gov/41610835/"
+  ],
+  "notes": [
+    "Group ratios from Hyeamang tables 1-2, speed and elbow torque divided by group 100% mean. No paired spin or independent grip treatment.",
+    "Finger windows half-open. Relative path integrates norm of local relative tangential velocity including sticking compliance, not observed seam slip. Projection on final spin axis. Positive gap based on displayed undeformed surface. 0.9 mm shell. Middle extension programmed 1.6 ms later. No hand reaction.",
+    "Frozen trajectory sensitivity only. Axis derivative for transfer of scalar integrated tangential load from middle to index with each profile normalized to unit absolute impulse, holding contact windows, directions and lever arms fixed. Azimuth sensitivity to net +X impulse separately. Neither measures pitch accuracy, opening time effects or feasibility within friction bounds.",
+    "Proposed within-pitcher crossed effort x measured preload x fingertip separation, randomized repeats. Record separate 3D contact wrenches and gaps, MCP abduction and extension, wrist/forearm, seam registration, release and target scatter. Fixed friction. Do not infer preload from friction. No adoption."
+  ],
+  "result": {
+    "dt": 0.000125,
+    "supported": true,
+    "angularError": 5.285972069453808e-18,
+    "linearError": 1.1678148132942285e-14,
+    "release_s": 0.14775,
+    "position_m": [
+      0.01100085594196482,
+      1.6806827520496916,
+      0.35771618846717534
+    ],
+    "v_mps": [
+      -0.44119280531160054,
+      -1.9035887235602185,
+      14.69878646348684
+    ],
+    "unitDirection": [
+      -0.029753827533909965,
+      -0.12837709476314824,
+      0.9912789876151193
+    ],
+    "omegaRad_s": [
+      -98.18800460838139,
+      4.1523452534282494,
+      -25.165597017029736
+    ],
+    "axis": [
+      -0.9678777325744968,
+      0.04093129832696027,
+      -0.24806717558701782
+    ],
+    "angularMomentum": [
+      -0.007628665960285796,
+      0.00032261430524557603,
+      -0.0019552279741276764
+    ],
+    "fingers": {
+      "Index": {
+        "base_mm": [
+          26.98203,
+          106.08127,
+          -0.67096
+        ],
+        "betweenJoints_mm": [
+          27.59384192549127,
+          24.787124080994143
+        ],
+        "windows_s": [
+          [
+            0,
+            0.14462499999999998
+          ]
+        ],
+        "preloadMeanN_0_50ms": 13.024887596492972,
+        "all": {
+          "L_Nms": [
+            -0.0078061329408797946,
+            -0.014343355365993592,
+            -0.00521355922400753
+          ],
+          "frictionL": [
+            -0.007806132940879788,
+            -0.014343355365993593,
+            -0.005213559224007529
+          ],
+          "projection_Nms": 0.008261603004953927,
+          "normalImpulse_Ns": 2.584532182283239,
+          "positiveGap_Ns": 0.8113332362329877,
+          "absTangent_Ns": 0.6316852707269165,
+          "relativePath_mm": 13.62466869121391,
+          "peakN": 39.81139601196298
+        },
+        "last8ms": {
+          "L_Nms": [
+            -0.001854334286851124,
+            -0.00004125398367454938,
+            -0.0008513754349725866
+          ],
+          "frictionL": [
+            -0.0018543342868511238,
+            -0.00004125398367454942,
+            -0.000851375434972587
+          ],
+          "projection_Nms": 0.002004278585397472,
+          "normalImpulse_Ns": 0.11644458867687263,
+          "positiveGap_Ns": 0,
+          "absTangent_Ns": 0.0568706505436971,
+          "relativePath_mm": 0.933847746738016,
+          "peakN": 37.18065436692625
+        }
+      },
+      "Middle": {
+        "base_mm": [
+          0,
+          105.58428,
+          0
+        ],
+        "betweenJoints_mm": [
+          34.868427251962466,
+          27.347098215337226
+        ],
+        "windows_s": [
+          [
+            0,
+            0.122375
+          ],
+          [
+            0.139875,
+            0.14775
+          ]
+        ],
+        "preloadMeanN_0_50ms": 10.118215350948095,
+        "all": {
+          "L_Nms": [
+            0.00933532711135023,
+            0.0018933044470285422,
+            -0.0004981703505032496
+          ],
+          "frictionL": [
+            0.009335327111350227,
+            0.0018933044470285417,
+            -0.0004981703505032472
+          ],
+          "projection_Nms": -0.008834380116419266,
+          "normalImpulse_Ns": 1.8423104200750133,
+          "positiveGap_Ns": 0.7502585805427565,
+          "absTangent_Ns": 0.6008858516057495,
+          "relativePath_mm": 4.479353510101878,
+          "peakN": 27.348391089556003
+        },
+        "last8ms": {
+          "L_Nms": [
+            -0.0026556757965117746,
+            0.000515743348260551,
+            0.0009000426548596886
+          ],
+          "frictionL": [
+            -0.002655675796511776,
+            0.0005157433482605508,
+            0.0009000426548596886
+          ],
+          "projection_Nms": 0.002368208473929701,
+          "normalImpulse_Ns": 0.12058459067349359,
+          "positiveGap_Ns": 0.07821507377275302,
+          "absTangent_Ns": 0.07837998393777079,
+          "relativePath_mm": 2.864589952352029,
+          "peakN": 27.348391089556003
+        }
+      },
+      "Thumb": {
+        "base_mm": [
+          23.94284,
+          36.44255,
+          15.144950000000001
+        ],
+        "betweenJoints_mm": [
+          28.900215004567013,
+          39.33735318510639
+        ],
+        "windows_s": [
+          [
+            0,
+            0.120625
+          ]
+        ],
+        "preloadMeanN_0_50ms": 20.441240020758197,
+        "all": {
+          "L_Nms": [
+            -0.009157860130756259,
+            0.012772665224210592,
+            0.0037565016003830976
+          ],
+          "frictionL": [
+            -0.00915786013075625,
+            0.01277266522421059,
+            0.003756501600383097
+          ],
+          "projection_Nms": 0.00845462592721816,
+          "normalImpulse_Ns": 1.977279378294155,
+          "positiveGap_Ns": 0.5376484550224925,
+          "absTangent_Ns": 0.5188152595232576,
+          "relativePath_mm": 12.526648702870297,
+          "peakN": 20.92976276533892
+        },
+        "last8ms": {
+          "L_Nms": [
+            0,
+            0,
+            0
+          ],
+          "frictionL": [
+            0,
+            0,
+            0
+          ],
+          "projection_Nms": 0,
+          "normalImpulse_Ns": 0,
+          "positiveGap_Ns": 0,
+          "absTangent_Ns": 0,
+          "relativePath_mm": 0,
+          "peakN": 0
+        }
+      }
+    },
+    "sumError": 4.299145301834316e-17,
+    "groupRatios": [
+      [
+        "HS50",
+        0.8603988603988604,
+        0.7713458755426917
+      ],
+      [
+        "HS75",
+        0.9173789173789174,
+        0.8538350217076701
+      ],
+      [
+        "PRO75",
+        0.8967254408060453,
+        0.7937024972855592
+      ]
+    ]
+  },
+  "diagnostic": {
+    "speed": 14.82810252928905,
+    "rpm": 968.7446519212627,
+    "middleGapShare": 0.6486324109565182,
+    "axisSensitivity_deg_per_mNs": 0.19633908151924312,
+    "parallel_mNm_s_per_mNs": 0.0050283034949767024,
+    "azimuth_deg_per_mNs": 0.026858518533414366
+  }
+}
