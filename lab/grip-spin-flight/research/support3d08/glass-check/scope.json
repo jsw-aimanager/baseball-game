@@ -1,0 +1,6 @@
+{
+  "source": "Li et al. (2023), https://doi.org/10.1113/JP285271 Methods, Finger skin stiffness. Index, 30 deg, glass plate radius 54 mm, depth 3 mm, first contact near zero, 1 mm/s to 1 mm. Published reading 1.87 N. No paired participant traces available without request. Fig 11 area at 0.3 s is not endpoint area.",
+  "other": "https://www.sciencedirect.com/science/article/pii/S2215016122001613 uses impression material and corrected indentation rather than the same synchronized test.",
+  "method": "One archive-only monotonic bracket using raw.jsonl at 30 degrees. Sorted available loads checked for monotonicity. Assuming monotonicity between samples gives an interval, not a measured 1 mm value. 3D08 static model, prior reference from different finger and protocol. No calibration, holdout claim, rate correction or extrapolation.",
+  "decision": "HOLD. Discrepancy visible across meshes. Do not identify a unique modulus or prestrain. Retain 45-degree failure, area and low-load grid gates. Need synchronized individual raw normal force, indentation and apparent area, a shared zero and bone/skin geometry; 30/45 degrees, speed, dwell, hydration, support and friction, repeatability and edge strain. No high-speed baseball transfer."
+}
