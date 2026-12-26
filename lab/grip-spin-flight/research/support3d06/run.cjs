@@ -77,7 +77,7 @@ function grid(n,chi){
  const active=[]
  for(let i=0;i<N;i++){
   const [x,y]=orbits[i][0],count=orbits[i].length
-  let gap=g0[i];for(let j=0;j<N;j++)gap+=G[i][j]*p[j]
+  let gap=g0[i];for(let j=0;j<N;j++)gap+=G[j][i]*p[j] // stored by SOURCE columns; D4 orbit sizes differ
   minGap=Math.min(minGap,gap);minP=Math.min(minP,p[i]);roundoff=Math.max(roundoff,Math.abs(gap-g[i]))
   comp=Math.max(comp,Math.abs(gap*p[i]))
   if(gap>1e-10&&p[i]>0)ghost+=count
@@ -120,7 +120,8 @@ function solve(lo,hi,f){
  for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(f(mid)<0)lo=mid;else hi=mid}
  return (lo+hi)/2
 }
-if(ok)for(const h of [.0056,.0064,.0072])for(const z of prev.flat.filter(x=>x.primary)){
+// Record unvalidated diagnostics even if comparison against truncated expansion fails. No change to transfer gate.
+if(nodes.every(z=>z.feasible))for(const h of [.0056,.0064,.0072])for(const z of prev.flat.filter(x=>x.primary)){
  const r=z.angle===30?R0:.0145,d=z.depthFit_m
  const compliance=x=>4/3*Math.sqrt(r)*x**1.5*curve(r,x,h)[0]
  const f=solve(.02,2,y=>y/E(y,h)-compliance(d))
