@@ -1,0 +1,150 @@
+{
+  "evidence": {
+    "source": "https://doi.org/10.1038/s41598-025-93632-y Fig 6, Methods, limitations. Six pitchers targeting 130 km/h, four-seam. No individual trial data used.",
+    "paper": "2000 fps, 36 frames. Euler alignment of P1 with outline center P0, fourth order zero-lag 180 Hz Butterworth on transformed coordinates. Ball angular velocity = average of derivatives of two diagonal angles across P2-P5. Index angular velocity = derivative of polar angle of fixed fingertip mark relative to P1 in corrected XY. Signed integral 37 mm * integral(omega_fc - omega_ball) dt in rad/s and seconds from -8 ms to visual departure from index and middle. Thumb departure approximate. No axial slip, no middle measurement.",
+    "baseline": "d64a9ea8c44c43e1f6f84bf87f77281157689ecc. dynamics/index.html nearest, events, run. D02 R=36.6 mm. Integral of norm of 3D tangential relative material velocity at changing nearest contact while loaded including compliant stick. First empty sample confirmed by >=2 ms and clearance tests. 3D08 fibre.py static normal indentation has no such trajectory.",
+    "limits": "capacity.json has no fixed skin mark, P0-P5, camera, visual release or tangential velocity trace. r is a ball moment arm. effort.json contains coarse aggregate paths only. No marker substitution. No pitch replay. Positive undeformed gap with load is model shell dependence, not measured deformation. Impulse fractions cannot be used to apportion slip. All intervals clipped to final 8 ms and half open. Coarse full windows from effort.json establish recontact across window boundary. Fine prior history unavailable."
+  },
+  "coarseMiddleContact_ms": [
+    [
+      -147.75,
+      -25.375
+    ],
+    [
+      -7.875,
+      0
+    ]
+  ],
+  "archiveSpeed_kmh": 53.38116910544058,
+  "thumbEndRelative_ms": -27.124999999999996,
+  "conditions": [
+    {
+      "dt_ms": 0.125,
+      "reference_s": 0.14775,
+      "traceColumns": [
+        "s",
+        "finger",
+        "gap_m",
+        "N",
+        "r_m",
+        "Ft_N",
+        "tau_Nm"
+      ],
+      "fingers": [
+        {
+          "id": "Index",
+          "load_ms": [
+            [
+              -8,
+              -3.125
+            ]
+          ],
+          "nonpositiveGapLoaded_ms": [
+            [
+              -8,
+              -3.125
+            ]
+          ],
+          "positiveGapLoaded_ms": [],
+          "offThenOnAfterFirstLoadedSample": 0,
+          "normalImpulse_Ns": 0.11644458867687263,
+          "positiveGapShare": 0,
+          "archivedPath_mm": 0.933847746738016,
+          "markerSlip_mm": null,
+          "difference_mm": null
+        },
+        {
+          "id": "Middle",
+          "load_ms": [
+            [
+              -7.875,
+              0
+            ]
+          ],
+          "nonpositiveGapLoaded_ms": [
+            [
+              -2.375,
+              0
+            ]
+          ],
+          "positiveGapLoaded_ms": [
+            [
+              -7.875,
+              -2.375
+            ]
+          ],
+          "offThenOnAfterFirstLoadedSample": 0,
+          "normalImpulse_Ns": 0.12058459067349359,
+          "positiveGapShare": 0.6486324109565182,
+          "archivedPath_mm": 2.864589952352029,
+          "markerSlip_mm": null,
+          "difference_mm": null
+        }
+      ]
+    },
+    {
+      "dt_ms": 0.0625,
+      "reference_s": 0.14775,
+      "traceColumns": [
+        "s",
+        "finger",
+        "gap_m",
+        "N",
+        "r_m",
+        "Ft_N",
+        "tau_Nm"
+      ],
+      "fingers": [
+        {
+          "id": "Index",
+          "load_ms": [
+            [
+              -8,
+              -3.4375
+            ]
+          ],
+          "nonpositiveGapLoaded_ms": [
+            [
+              -8,
+              -3.4375
+            ]
+          ],
+          "positiveGapLoaded_ms": [],
+          "offThenOnAfterFirstLoadedSample": 0,
+          "normalImpulse_Ns": 0.0815856377749243,
+          "positiveGapShare": 0,
+          "archivedPath_mm": null,
+          "markerSlip_mm": null,
+          "difference_mm": null
+        },
+        {
+          "id": "Middle",
+          "load_ms": [
+            [
+              -8,
+              0
+            ]
+          ],
+          "nonpositiveGapLoaded_ms": [
+            [
+              -6.5625,
+              0
+            ]
+          ],
+          "positiveGapLoaded_ms": [
+            [
+              -8,
+              -6.5625
+            ]
+          ],
+          "offThenOnAfterFirstLoadedSample": 0,
+          "normalImpulse_Ns": 0.1430807184255701,
+          "positiveGapShare": 0.20068200543181336,
+          "archivedPath_mm": null,
+          "markerSlip_mm": null,
+          "difference_mm": null
+        }
+      ]
+    }
+  ]
+}
