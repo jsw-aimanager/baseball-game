@@ -1,0 +1,491 @@
+{
+  "machine": "arm64",
+  "python": "3.14.3",
+  "off": 0.006415392615730773,
+  "J": 0.023354410760065968,
+  "results": [
+    {
+      "new": false,
+      "mu": 0,
+      "us": 125,
+      "events": [
+        [
+          0.001,
+          true
+        ],
+        [
+          0.0045000000000000005,
+          false
+        ]
+      ],
+      "ghost_N": 14.00000000000003,
+      "penetration_m": 0,
+      "peak_N": 14.00000000000003,
+      "closure_P": 1.0408340855860843e-17,
+      "closure_L": 7.676151381197371e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023414957479522346,
+      "tangent_Ns": 0,
+      "support_Nms": 0.00012226153395123547,
+      "omega": 0,
+      "normalLoss_J": 0.004274439974125079,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 0.00035491152691558003,
+      "stopError_us": -1915.3926157307721,
+      "Jerr": 0.0025925175367689235,
+      "signed_mm": -10.847083772890588,
+      "absolute_mm": 10.847083772890588,
+      "integratedSlip_mm": 62.5,
+      "checks": false,
+      "priorFree_s": 0.0034999999999999996,
+      "signed8_mm": -18.86388416916215,
+      "absolute8_mm": 18.86388416916215
+    },
+    {
+      "new": false,
+      "mu": 0,
+      "us": 62.5,
+      "events": [
+        [
+          0.0010625,
+          true
+        ],
+        [
+          0.0045625,
+          false
+        ]
+      ],
+      "ghost_N": 14.484374999999224,
+      "penetration_m": 0,
+      "peak_N": 14.484374999999224,
+      "closure_P": 2.42861286636753e-17,
+      "closure_L": 7.171997370991612e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023614202603490307,
+      "tangent_Ns": 0,
+      "support_Nms": 0.0001262876333532435,
+      "omega": 0,
+      "normalLoss_J": 0.004033380659232476,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 0.00027455098066825334,
+      "stopError_us": -1852.8926157307728,
+      "Jerr": 0.011123887735526194,
+      "signed_mm": -10.992075835997237,
+      "absolute_mm": 10.992075835997237,
+      "integratedSlip_mm": 62.49999999999933,
+      "checks": false,
+      "priorFree_s": 0.0034375000000000005,
+      "signed8_mm": -18.87605611072084,
+      "absolute8_mm": 18.87605611072084
+    },
+    {
+      "new": false,
+      "mu": 0,
+      "us": 31.25,
+      "events": [
+        [
+          0.00103125,
+          true
+        ],
+        [
+          0.00459375,
+          false
+        ]
+      ],
+      "ghost_N": 14.242187499999144,
+      "penetration_m": 0,
+      "peak_N": 14.242187499999144,
+      "closure_P": 4.85722573273506e-17,
+      "closure_L": 8.313120157532605e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023482265306024364,
+      "tangent_Ns": 0,
+      "support_Nms": 0.00012460324373729701,
+      "omega": 0,
+      "normalLoss_J": 0.0039811185307087925,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 0.00034440909740746095,
+      "stopError_us": -1821.6426157307728,
+      "Jerr": 0.0054745352932226155,
+      "signed_mm": -11.061280889898448,
+      "absolute_mm": 11.061280889898448,
+      "integratedSlip_mm": 62.499999999998984,
+      "checks": false,
+      "priorFree_s": 0.0034062500000000004,
+      "signed8_mm": -18.87869490061349,
+      "absolute8_mm": 18.87869490061349
+    },
+    {
+      "new": false,
+      "mu": 0.65,
+      "us": 125,
+      "events": [
+        [
+          0.001,
+          true
+        ],
+        [
+          0.0045000000000000005,
+          false
+        ]
+      ],
+      "ghost_N": 14.00000000000003,
+      "penetration_m": 0,
+      "peak_N": 14.00000000000003,
+      "closure_P": 1.9949319973733282e-16,
+      "closure_L": 5.887217796596289e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023414957479522346,
+      "tangent_Ns": -0.015219722361689529,
+      "support_Nms": 0.00012767514584394017,
+      "omega": -7.169644979126402,
+      "normalLoss_J": 0.004274439974125079,
+      "frictionLoss_J": 0.03293725186247127,
+      "maxEnergyResidual_J": 0.00035491152691607963,
+      "stopError_us": -1915.3926157307721,
+      "Jerr": 0.0025925175367689235,
+      "signed_mm": -9.302780618775703,
+      "absolute_mm": 9.302780618775703,
+      "integratedSlip_mm": 47.10888010085894,
+      "checks": false,
+      "priorFree_s": 0.0034999999999999996,
+      "signed8_mm": -17.319581015047266,
+      "absolute8_mm": 17.319581015047266
+    },
+    {
+      "new": false,
+      "mu": 0.65,
+      "us": 62.5,
+      "events": [
+        [
+          0.0010625,
+          true
+        ],
+        [
+          0.0045625,
+          false
+        ]
+      ],
+      "ghost_N": 14.484374999999224,
+      "penetration_m": 0,
+      "peak_N": 14.484374999999224,
+      "closure_P": 1.734723475976807e-16,
+      "closure_L": 2.4299681190831368e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023614202603490307,
+      "tangent_Ns": -0.015349231692268709,
+      "support_Nms": 0.00013135916538649877,
+      "omega": -7.230653708436358,
+      "normalLoss_J": 0.004033380659232476,
+      "frictionLoss_J": 0.03317365493179296,
+      "maxEnergyResidual_J": 0.0002745509806681423,
+      "stopError_us": -1852.8926157307728,
+      "Jerr": 0.011123887735526194,
+      "signed_mm": -9.428678274829325,
+      "absolute_mm": 9.428678274829325,
+      "integratedSlip_mm": 47.012176214736364,
+      "checks": false,
+      "priorFree_s": 0.0034375000000000005,
+      "signed8_mm": -17.312658549552925,
+      "absolute8_mm": 17.312658549552925
+    },
+    {
+      "new": false,
+      "mu": 0.65,
+      "us": 31.25,
+      "events": [
+        [
+          0.00103125,
+          true
+        ],
+        [
+          0.00459375,
+          false
+        ]
+      ],
+      "ghost_N": 14.242187499999144,
+      "penetration_m": 0,
+      "peak_N": 14.242187499999144,
+      "closure_P": 3.0878077872387166e-16,
+      "closure_L": 4.1823098803628334e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023482265306024364,
+      "tangent_Ns": -0.015263472448915828,
+      "support_Nms": 0.00012977368347993144,
+      "omega": -7.190254592479665,
+      "normalLoss_J": 0.0039811185307087925,
+      "frictionLoss_J": 0.0330171949716951,
+      "maxEnergyResidual_J": 0.0003444090974066283,
+      "stopError_us": -1821.6426157307728,
+      "Jerr": 0.0054745352932226155,
+      "signed_mm": -9.476957607685174,
+      "absolute_mm": 9.476957607685174,
+      "integratedSlip_mm": 47.08747728104991,
+      "checks": false,
+      "priorFree_s": 0.0034062500000000004,
+      "signed8_mm": -17.294371618400213,
+      "absolute8_mm": 17.294371618400213
+    },
+    {
+      "new": true,
+      "mu": 0,
+      "us": 125,
+      "events": [
+        [
+          0.0027999999999999943,
+          true
+        ],
+        [
+          0.006414704022883159,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 7.15573433840433e-18,
+      "peak_N": 13.890203220825754,
+      "closure_P": 1.3877787807814457e-17,
+      "closure_L": 7.630072788866737e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.02336128929340818,
+      "tangent_Ns": 0,
+      "support_Nms": 0.00022819725476094096,
+      "omega": 0,
+      "normalLoss_J": 0.004341250280510698,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 5.551115123125783e-17,
+      "stopError_us": -0.6885928476134395,
+      "Jerr": 0.0002945282333550736,
+      "signed_mm": -15.366378805026821,
+      "absolute_mm": 15.366378805026821,
+      "integratedSlip_mm": 62.5,
+      "checks": true,
+      "priorFree_s": 0.001585295977116841,
+      "signed8_mm": -19.13340338393929,
+      "absolute8_mm": 19.13340338393929
+    },
+    {
+      "new": true,
+      "mu": 0,
+      "us": 62.5,
+      "events": [
+        [
+          0.0028000000000002858,
+          true
+        ],
+        [
+          0.0064152176609992275,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 5.204170427930421e-18,
+      "peak_N": 13.982396104370004,
+      "closure_P": 2.42861286636753e-17,
+      "closure_L": 1.8539857149502126e-16,
+      "frictionViolation": 0,
+      "normal_Ns": 0.02335615395908042,
+      "tangent_Ns": 0,
+      "support_Nms": 0.000228097829329185,
+      "omega": 0,
+      "normalLoss_J": 0.004341908985041218,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 5.551115123125783e-17,
+      "stopError_us": -0.17495473154504476,
+      "Jerr": 7.464110451604888e-05,
+      "signed_mm": -15.36737880865699,
+      "absolute_mm": 15.36737880865699,
+      "integratedSlip_mm": 62.49999999999933,
+      "checks": true,
+      "priorFree_s": 0.0015847823390007726,
+      "signed8_mm": -19.133216038243376,
+      "absolute8_mm": 19.133216038243376
+    },
+    {
+      "new": true,
+      "mu": 0,
+      "us": 31.25,
+      "events": [
+        [
+          0.002800000000000303,
+          true
+        ],
+        [
+          0.006415348643532552,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 0,
+      "peak_N": 13.982396104370025,
+      "closure_P": 3.8163916471489756e-17,
+      "closure_L": 3.0842841301781387e-16,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023354848604612514,
+      "tangent_Ns": 0,
+      "support_Nms": 0.0002280725592112013,
+      "omega": 0,
+      "normalLoss_J": 0.004342076308572965,
+      "frictionLoss_J": 0,
+      "maxEnergyResidual_J": 1.1102230246251565e-16,
+      "stopError_us": -0.0439721982202837,
+      "Jerr": 1.874783102184807e-05,
+      "signed_mm": -15.367633889664846,
+      "absolute_mm": 15.367633889664846,
+      "integratedSlip_mm": 62.499999999998984,
+      "checks": true,
+      "priorFree_s": 0.0015846513564674479,
+      "signed8_mm": -19.133168330284178,
+      "absolute8_mm": 19.133168330284178
+    },
+    {
+      "new": true,
+      "mu": 0.65,
+      "us": 125,
+      "events": [
+        [
+          0.0027999999999999943,
+          true
+        ],
+        [
+          0.006414704022883159,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 7.15573433840433e-18,
+      "peak_N": 13.890203220825754,
+      "closure_P": 1.700029006457271e-16,
+      "closure_L": 8.310409652101391e-17,
+      "frictionViolation": 0,
+      "normal_Ns": 0.02336128929340818,
+      "tangent_Ns": -0.015184838040715314,
+      "support_Nms": 0.00021979038489902003,
+      "omega": -7.15321181492148,
+      "normalLoss_J": 0.004341250280510698,
+      "frictionLoss_J": 0.032873448341561966,
+      "maxEnergyResidual_J": 4.440892098500626e-16,
+      "stopError_us": -0.6885928476134395,
+      "Jerr": 0.0002945282333550736,
+      "signed_mm": -13.821472754300064,
+      "absolute_mm": 13.821472754300064,
+      "integratedSlip_mm": 48.36307686488094,
+      "checks": true,
+      "priorFree_s": 0.001585295977116841,
+      "signed8_mm": -17.588497333212533,
+      "absolute8_mm": 17.588497333212533
+    },
+    {
+      "new": true,
+      "mu": 0.65,
+      "us": 62.5,
+      "events": [
+        [
+          0.0028000000000002858,
+          true
+        ],
+        [
+          0.0064152176609992275,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 5.204170427930421e-18,
+      "peak_N": 13.982396104370004,
+      "closure_P": 1.249000902703301e-16,
+      "closure_L": 1.8545278160364553e-16,
+      "frictionViolation": 0,
+      "normal_Ns": 0.02335615395908042,
+      "tangent_Ns": -0.015181500073402271,
+      "support_Nms": 0.00021969921161915635,
+      "omega": -7.1516393788403345,
+      "normalLoss_J": 0.004341908985041218,
+      "frictionLoss_J": 0.03286734037432029,
+      "maxEnergyResidual_J": 3.3306690738754696e-16,
+      "stopError_us": -0.17495473154504476,
+      "Jerr": 7.464110451604888e-05,
+      "signed_mm": -13.822000052866208,
+      "absolute_mm": 13.822000052866208,
+      "integratedSlip_mm": 48.36561914661674,
+      "checks": true,
+      "priorFree_s": 0.0015847823390007726,
+      "signed8_mm": -17.587837282452593,
+      "absolute8_mm": 17.587837282452593
+    },
+    {
+      "new": true,
+      "mu": 0.65,
+      "us": 31.25,
+      "events": [
+        [
+          0.002800000000000303,
+          true
+        ],
+        [
+          0.006415348643532552,
+          false
+        ]
+      ],
+      "ghost_N": 0,
+      "penetration_m": 0,
+      "peak_N": 13.982396104370025,
+      "closure_P": 1.7694179454963432e-16,
+      "closure_L": 1.8813618198054716e-16,
+      "frictionViolation": 0,
+      "normal_Ns": 0.023354848604612514,
+      "tangent_Ns": -0.015180651592998147,
+      "support_Nms": 0.000219676038743945,
+      "omega": -7.151239680138566,
+      "normalLoss_J": 0.004342076308572965,
+      "frictionLoss_J": 0.03286578770717405,
+      "maxEnergyResidual_J": 4.996003610813204e-16,
+      "stopError_us": -0.0439721982202837,
+      "Jerr": 1.874783102184807e-05,
+      "signed_mm": -13.822134790094994,
+      "absolute_mm": 13.822134790094994,
+      "integratedSlip_mm": 48.36626540446766,
+      "checks": true,
+      "priorFree_s": 0.0015846513564674479,
+      "signed8_mm": -17.587669230714326,
+      "absolute8_mm": 17.587669230714326
+    }
+  ],
+  "conv": [
+    {
+      "new": false,
+      "mu": 0,
+      "marker_mm": 0.06920505390121079,
+      "spin_relative": 0,
+      "checks": false,
+      "full8_mm": 0.0026387898926500952,
+      "full8check": true
+    },
+    {
+      "new": false,
+      "mu": 0.65,
+      "marker_mm": 0.04827933285584862,
+      "spin_relative": 0.005618593255229953,
+      "checks": false,
+      "full8_mm": 0.01828693115271207,
+      "full8check": false
+    },
+    {
+      "new": true,
+      "mu": 0,
+      "marker_mm": 0.0002550810078556509,
+      "spin_relative": 0,
+      "checks": true,
+      "full8_mm": 4.770795919739612e-05,
+      "full8check": true
+    },
+    {
+      "new": true,
+      "mu": 0.65,
+      "marker_mm": 0.00013473722878565297,
+      "spin_relative": 5.589222563440188e-05,
+      "checks": true,
+      "full8_mm": 0.00016805173826739406,
+      "full8check": true
+    }
+  ],
+  "columns": "SI t markerAngleMinusTheta g0 compression omega x y padX padY theta vx vy padVx padVy [next_h stepMeanOrControlN stepT deformedGap]"
+}
