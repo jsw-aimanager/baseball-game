@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "source": "https://doi.org/10.1098/rsif.2022.0809",
+    "title": "Biomechanics of the finger pad in response to torsion (2023), CC BY 4.0",
+    "data": "Sections 2.2, 2.3.2, 3.2, 3.3 and limitations. Figs 3a and 4a endpoint group means printed in text. Intermediate means not read. No raw trials.",
+    "protocol": "Seven right index fingers on smooth glass. 1 s pause then 80 deg at 20 deg/s. Five repeats per direction. Torque plateau over 0.5 s before 75 deg. Initial apparent area after loading, not ridge area or simultaneous plateau area. Imaging and torque on separate days.",
+    "context": "Mean of individual torque fit exponents 0.76 SD 0.06. Not used as parameters. At 2 N, plateau 11.06 to 14.96 mN m at 5 to 100 deg/s. Rate dependence not modeled.",
+    "design": "Pure full slip disk, A0 proxy, load invariant Coulomb mu per shape. Test ratio without fitting. Also calibrate only 0.5 N for absolute 10 N transfer. Same subjects, no independent cohort. No post hoc tuning.",
+    "audit": "ba53ca97e317678cc4c4e8101c3d6760cdc50220 lab/grip-spin-flight/dynamics/index.html nearest retains minimum gap per label. L354-360 uses r=-Rn, tau=r cross force, so a single contact lacks an intrinsic normal-axis couple. Separated labels can still form a couple. research/support3d08/fibre.py L101-105,166-178 applies normal forces only.",
+    "limits": "No partial slip, eccentricity, moisture, material history or evolving geometry. Observed slip starts at periphery with central adhesion. Cannot identify local friction separately from pressure shape or radius. No baseball, high load, skin validation or change to static gates or Pawluk history.",
+    "runtime": "arm64 python 3.14.3"
+  },
+  "inputs_N_mm2_mNm": [
+    [
+      0.5,
+      90.23,
+      3.91
+    ],
+    [
+      10.0,
+      182.22,
+      36.7
+    ]
+  ],
+  "observed_ratio": 9.38618925831202,
+  "constant_mu_fixed_shape_ratio": 28.42186276538567,
+  "required_high_over_low_mu_times_shape": 0.3302453936883843,
+  "observed_T_over_F_mm": [
+    7.82,
+    3.6700000000000004
+  ],
+  "uniform": {
+    "beta": 0,
+    "effective_radius_fraction": 0.666666666045785,
+    "analytic": 0.6666666666666666,
+    "mu_proxy_fit_low": 2.188756607627956,
+    "predicted_high_mNm": 111.12948341265796,
+    "high_error_percent": 202.80513191459931
+  },
+  "hertz_profile": {
+    "beta": 0.5,
+    "effective_radius_fraction": 0.589048672891831,
+    "analytic": 0.5890486225480862,
+    "mu_proxy_fit_low": 2.477165534096644,
+    "predicted_high_mNm": 111.12948341265798,
+    "high_error_percent": 202.80513191459937
+  }
+}
