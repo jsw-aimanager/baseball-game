@@ -1,0 +1,17 @@
+{
+  "execution": "Serial Python stdlib arm64. Initialization variable name error corrected before first integrated step. 12 completed trajectories. No tuning. Sampled states every 5ms plus events. Run chain.py with case 0..3 into case0.json etc, then reduce.py. Use summary.json for outcomes. Case 3 raw free_ms and marker use last event even though contact remains, masked by reducer. No actual full release in case 3.",
+  "cases": [
+    "independent frictionless",
+    "independent friction",
+    "mirror middle friction",
+    "independent friction with COM disturbance"
+  ],
+  "model": "M01 synthetic slabs and COM midpoint. P001 contact parameters and PD. Healthy group ROM surrogates. No validated tendon transfer to middle, physical skin, prestrain, dynamic viscosity calibration, patch torsion, thumb, seam, finger collisions or pitching. Horizontal plane. Support integrated from segment COM accelerations minus contact plus base torque for L. RK4 with switch bracketing at step endpoints, no guarantee against substep grazing. Gates sampled at accepted states. Recovery tracked by digit, not skin mesh. Static 3D08 rejection remains.",
+  "units": "SI except us, free_ms, marker mm, ROM excess deg. Events alternate on/off. Marker is tip-center proxy relative to ball over final 8ms.",
+  "trace": "t, state, two contacts, errors",
+  "state": "q0[3],dq0[3],q1[3],dq1[3],ball xy,vxy,angle,w,s[2],motorWork,dampingLoss,normalLoss,frictionLoss,externalWork,externalImpulseXY,externalAngularImpulse,ballImpulseXY,ballAngularImpulse,normalImpulses[2]",
+  "contact": "g0 compression deformedGap N T vt relativeBearing tipX tipY JTforce[3]",
+  "peak": "E P L ROMexcess virtualWorkOrFrictionViolation penetration compression ghostN peakN",
+  "convergence": "two finest steps max event difference s, spin change, speed change, impulse change, marker difference mm",
+  "marker": "index signed,abs,middle signed,abs"
+}
