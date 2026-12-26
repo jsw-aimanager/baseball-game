@@ -1,0 +1,6 @@
+{
+  "base": "0d9a0391aea927847c27ae09b0b2191e73f2472f",
+  "test": "Keep symmetric pair masses, orientation, initial conditions, k,c,mu, antirotation and sliding law. Synthetic external +25 N at pad A center along +x over [19,20) ms only, no applied torque about COM. Expect free motion throughout pulse (assert); no state reset. 32 ms total. Compare unchanged 0.9 mm shell and recovering unilateral surfaces. One CPU batch 2 methods x mu=0,.65 x 125,62.5,31.25 us.",
+  "reference": "Independent analytic symmetric first impact in normal mode, exponential free recovery, integrate constant acceleration pulse, solve gap zero and second damped oscillator from residual compression. B remains free. Compare times, separate normal impulses and signed spin about +z. No target speed.",
+  "gates": "Prior gates per pad except two contacts A and one B, no extras. All dt max event error <10 us and each impulse relative error <.001, nonzero final spin relative error <.001 or zero absolute <1e-10, expected sign. No load above 1e-12 m deformed gap, penetration <=1e-12 m. P,L incl support and drive <1e-10 SI, E incl drive and dissipations <1e-9 J, no friction reversal. Finest pair signed and absolute 8ms marker difference <.01 mm, spin difference <.001 relative or 1e-10 if zero. No tuning."
+}
