@@ -1,0 +1,53 @@
+{
+  "baseline": "fe97bbc4718383d9ec34602bc4897367273be76f",
+  "status": "HOLD_BEFORE_SIMULATION",
+  "newRuns": 0,
+  "hypothesis": "Tension-only subcutaneous radial fibres and nonlinear surface-fibre recruitment could change redistribution at the contact edge. Cannot isolate from friction or preload with these records.",
+  "constraints": "Keep 3D08 30-deg force fit, 45-deg holdout, area incl 0.02 N, strain directions, 5% grid, 20% prediction gates, contact and wrench checks. No fitting or extrapolation.",
+  "evidence": [
+    {
+      "doi": "10.64898/2026.02.08.704563v1",
+      "locations": "Eq 2, Table 1, Fig 11 PHYSIO and limitations",
+      "source": "https://www.biorxiv.org/content/10.64898/2026.02.08.704563v1.full.pdf",
+      "published": "10.1016/j.euromechsol.2026.106256",
+      "PHYSIO": {
+        "mu_ST_MPa": 0.004,
+        "mu_SK_over_ST": 6.5,
+        "k1_ST_over_mu_ST": 2.75,
+        "k1_SK_over_mu_SK": 5.77,
+        "k2": 15
+      },
+      "scope": "Calibrated HGO coefficients, not measured collagen. Spherical axisymmetric fixed inner bone, sticking plate, subcutaneous radial family and three surface directions 0, +/-120 deg. No verified equivalent orientation field, adhesion/slip or subject-specific layer map for our cut ellipsoid. 3D08 had two surface directions and unilateral small-strain springs."
+    },
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5332579/",
+      "supplement": "10.6084/m9.figshare.c.3675925",
+      "scope": "Dzidek: one finger, 30 and 45 deg, gross ink prints 0.02-2 N with 2 s dwell and four prints per load. Loading curves incl 8 mm/s. Fitted tables available. Not a verified time-registered force/area/strain sequence."
+    },
+    {
+      "source": "https://zenodo.org/records/21202990",
+      "scope": "Lovat et al. MRI stereo FE. Record lists Submission.pdf only, CC BY 4.0. PDF download inaccessible via search. No mesh, solver input or images listed."
+    },
+    {
+      "doi": "10.3390/app11125709",
+      "scope": "DigiTip, article CC BY 4.0, underlying data on request. No verified model-file grant."
+    },
+    {
+      "source": "https://github.com/abel-research/OpenHands",
+      "scope": "Synthetic bone geometry CC BY-SA 4.0. No registered skin mechanics. Not imported."
+    },
+    {
+      "doi": "10.17617/3.LF8H2Q",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9278764/",
+      "scope": "Corrected data link; dataset access and licence unverified. Two index fingers, approximately 0 deg up to 1 N, 5.76 s. Hydration-dependent area, not both angle tests."
+    },
+    {
+      "doi": [
+        "10.5061/dryad.0vt4b8hbz",
+        "10.5061/dryad.q573n5tjh"
+      ],
+      "scope": "OCT ridge sections and active grip/friction records respectively. File inventories only, login to download, no verified paired bone-to-skin angle series. No files reused."
+    }
+  ],
+  "minimum": "Per digit separate bone-skin registration and thickness, fibre direction or independently constrained law, platen fixation and stick/slip, calibrated time-stamped load/displacement with optical projected area and edge strain on both sides, repeated ramp/hold/unload at 30/45 deg, hydration and zero gap. No pooling with pitching or grip controls."
+}
